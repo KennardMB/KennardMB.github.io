@@ -16,6 +16,7 @@ import {
   panelFor,
 } from "@/lib/content/helpers";
 import type { MediaItem, PanelAction, Profile, SiteContent, StoryBlock, TreeNode } from "@/lib/content/types";
+import TargetCursor from "../TargetCursor";
 import { IconArrowUpRight, IconDisclosure, IconDownload } from "../Icons";
 import { BranchGroup } from "./BranchLines";
 import "./BranchedMenu.css";
@@ -70,11 +71,12 @@ function ActionButton({
   const download = action.target === "cv" && !cvIsLink;
   return (
     <a
-      className={`push-button${action.primary ? " is-default" : ""}`}
+      className={`push-button cursor-target${action.primary ? " is-default" : ""}`}
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       download={download ? "" : undefined}
+      data-cursor-label={action.label}
       onClick={(e) => {
         if (!external) return;
         const where = action.label || projectName;
@@ -336,7 +338,8 @@ function TreeItem({
     >
       <div
         ref={headRef}
-        className={`tree-row${isSelected ? " is-selected" : ""}`}
+        className={`tree-row cursor-target${isSelected ? " is-selected" : ""}`}
+        data-cursor-label={node.name}
         onClick={() => onRowClick(node)}
       >
         <ItemIcon
@@ -730,12 +733,23 @@ export function FinderApp({ content }: { content: SiteContent }) {
         if (!hasContent) setContentId(null);
       }}
     >
+      <TargetCursor
+        container={rootRef}
+        spinDuration={2}
+        hideDefaultCursor
+        parallaxOn
+        showLabel={false}
+        clickSqueeze={0.2}
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#0a84ff"
+      />
       <main className="finder-main">
         <div className="hero-row">
           <button
             type="button"
-            className={`root-folder${open && selected === "root" ? " is-selected" : ""}`}
+            className={`root-folder cursor-target${open && selected === "root" ? " is-selected" : ""}`}
             data-flip-id="folder"
+            data-cursor-label={open && selected === "root" ? "Close" : "Open"}
             onClick={onRootFolderClick}
             onKeyDown={onRootKeyDown}
             aria-label={
@@ -760,7 +774,13 @@ export function FinderApp({ content }: { content: SiteContent }) {
                 ) : null}
               </>
             ) : (
-              <button type="button" tabIndex={-1} onClick={enter}>
+              <button
+                type="button"
+                className="cursor-target"
+                data-cursor-label="Enter"
+                tabIndex={-1}
+                onClick={enter}
+              >
                 <span className="hero-name">{profile.name}</span>
               </button>
             )}
