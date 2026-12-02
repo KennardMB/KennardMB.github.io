@@ -25,15 +25,42 @@ function oneOf(v: unknown, options: readonly string[], path: string): void {
   }
 }
 
+function checkArtwork(a: unknown, path: string): void {
+  if (!isObj(a)) throw new ShapeError(`${path} is invalid`);
+  str(a.src, `${path}.src`);
+  str(a.alt, `${path}.alt`);
+}
+
+function checkMedia(m: unknown, path: string): void {
+  if (!isObj(m)) throw new ShapeError(`${path} is invalid`);
+  oneOf(m.type, ["image", "video", "embed"], `${path}.type`);
+  str(m.alt, `${path}.alt`);
+  str(m.caption, `${path}.caption`, true);
+  if (m.type === "embed") str(m.url, `${path}.url`);
+  else str(m.src, `${path}.src`);
+  if (m.type === "video") str(m.poster, `${path}.poster`, true);
+}
+
 function checkPanel(p: unknown, path: string): void {
   if (!isObj(p)) throw new ShapeError(`${path} is missing`);
+  if (p.layout !== undefined) oneOf(p.layout, ["detail", "content"], `${path}.layout`);
+  if (p.story !== undefined) {
+    if (!isObj(p.story)) throw new ShapeError(`${path}.story is invalid`);
+    str(p.story.headline, `${path}.story.headline`);
+    str(p.story.subheadline, `${path}.story.subheadline`);
+    if (p.story.hero !== undefined) checkMedia(p.story.hero, `${path}.story.hero`);
+    arr(p.story.blocks, `${path}.story.blocks`).forEach((b, i) => {
+      const where = `${path}.story.blocks[${i}]`;
+      if (!isObj(b)) throw new ShapeError(`${where} is invalid`);
+      str(b.title, `${where}.title`);
+      str(b.body, `${where}.body`);
+      oneOf(b.imageSide, ["left", "right"], `${where}.imageSide`);
+      if (b.image !== undefined) checkArtwork(b.image, `${where}.image`);
+    });
+  }
   str(p.kind, `${path}.kind`);
   str(p.summary, `${path}.summary`);
-  if (p.artwork !== undefined) {
-    if (!isObj(p.artwork)) throw new ShapeError(`${path}.artwork is invalid`);
-    str(p.artwork.src, `${path}.artwork.src`);
-    str(p.artwork.alt, `${path}.artwork.alt`);
-  }
+  if (p.artwork !== undefined) checkArtwork(p.artwork, `${path}.artwork`);
   arr(p.info, `${path}.info`).forEach((r, i) => {
     if (!isObj(r)) throw new ShapeError(`${path}.info[${i}] is invalid`);
     str(r.label, `${path}.info[${i}].label`);
@@ -46,15 +73,7 @@ function checkPanel(p: unknown, path: string): void {
     str(a.url, `${path}.actions[${i}].url`, true);
     if (typeof a.primary !== "boolean") throw new ShapeError(`${path}.actions[${i}].primary must be true/false`);
   });
-  arr(p.media, `${path}.media`).forEach((m, i) => {
-    if (!isObj(m)) throw new ShapeError(`${path}.media[${i}] is invalid`);
-    oneOf(m.type, ["image", "video", "embed"], `${path}.media[${i}].type`);
-    str(m.alt, `${path}.media[${i}].alt`);
-    str(m.caption, `${path}.media[${i}].caption`, true);
-    if (m.type === "embed") str(m.url, `${path}.media[${i}].url`);
-    else str(m.src, `${path}.media[${i}].src`);
-    if (m.type === "video") str(m.poster, `${path}.media[${i}].poster`, true);
-  });
+  arr(p.media, `${path}.media`).forEach((m, i) => checkMedia(m, `${path}.media[${i}]`));
   const bg = p.background;
   if (!isObj(bg)) throw new ShapeError(`${path}.background is missing`);
   oneOf(bg.mode, ["default", "color", "gradient", "image"], `${path}.background.mode`);
@@ -118,7 +137,30 @@ const isHttpUrl = (s: string | undefined) => {
   }
 };
 
+function mediaIssue(m: Panel["media"][number], name: string, where: string, label: string, out: Issue[]) {
+  if (!m.alt.trim()) out.push({ where, label, message: `“${name}” needs a description (alt text).` });
+  if (m.type === "embed" && !embedSrc(m.url)) {
+    out.push({ where, label, message: `“${name}” must be a YouTube, Vimeo or Cloudflare Stream link.` });
+  }
+}
+
 function panelIssues(p: Panel, where: string, label: string, out: Issue[]) {
+  if (p.layout === "content") {
+    const story = p.story;
+    if (!story?.headline.trim()) {
+      out.push({ where, label, message: "Content panel needs a headline." });
+    }
+    if (story?.hero) mediaIssue(story.hero, "Hero", where, label, out);
+    story?.blocks.forEach((b, i) => {
+      const name = b.title.trim() || `Row ${i + 1}`;
+      if (!b.title.trim() && !b.body.trim() && !b.image) {
+        out.push({ where, label, message: `${name} is empty.` });
+      }
+      if (b.image && !b.image.alt.trim()) {
+        out.push({ where, label, message: `${name} image needs a description (alt text).` });
+      }
+    });
+  }
   if (p.artwork && !p.artwork.alt.trim()) {
     out.push({ where, label, message: "Preview artwork needs a description (alt text)." });
   }
@@ -129,11 +171,7 @@ function panelIssues(p: Panel, where: string, label: string, out: Issue[]) {
     }
   });
   p.media.forEach((m, i) => {
-    const name = m.caption || `item ${i + 1}`;
-    if (!m.alt.trim()) out.push({ where, label, message: `Media “${name}” needs a description (alt text).` });
-    if (m.type === "embed" && !embedSrc(m.url)) {
-      out.push({ where, label, message: `Media “${name}” must be a YouTube, Vimeo or Cloudflare Stream link.` });
-    }
+    mediaIssue(m, m.caption || `Media item ${i + 1}`, where, label, out);
   });
   if (p.background.mode === "image" && !p.background.src) {
     out.push({ where, label, message: "Background image is missing." });

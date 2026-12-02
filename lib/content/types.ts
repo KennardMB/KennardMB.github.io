@@ -40,13 +40,43 @@ export type Background =
 
 export type Artwork = { src: string; alt: string };
 
+/** One text-and-image row inside a content panel. */
+export type StoryBlock = {
+  title: string;
+  body: string;
+  image?: Artwork;
+  /** Which side the image sits on. Ignored when the block has no image. */
+  imageSide: "left" | "right";
+};
+
+/**
+ * Wide story shown instead of the detail column.
+ * Hero, then headline with call-to-action buttons, then text/image rows.
+ */
+export type Story = {
+  hero?: MediaItem;
+  headline: string;
+  subheadline: string;
+  blocks: StoryBlock[];
+};
+
+export type PanelLayout = "detail" | "content";
+
 export type Panel = {
+  /**
+   * "detail" is the Finder column on the right.
+   * "content" is the wide story. Omitted means detail, so older files still load.
+   */
+  layout?: PanelLayout;
+  /** Only read when layout is "content". */
+  story?: Story;
   /** Second line under the name, Finder's "Kind – size" slot. */
   kind: string;
   /** Artwork for the preview stage. Without it the stage shows the folder icon. */
   artwork?: Artwork;
   summary: string;
   info: InfoRow[];
+  /** Detail pane buttons, or the content panel's top-right calls to action. */
   actions: PanelAction[];
   media: MediaItem[];
   /** Background of the media column. */

@@ -5,6 +5,7 @@ import type {
   PanelAction,
   Profile,
   SiteContent,
+  Story,
   TreeNode,
 } from "./types";
 
@@ -25,6 +26,15 @@ export function findNode(nodes: TreeNode[], id: string): TreeNode | null {
 export function panelFor(content: SiteContent, id: string): Panel | null {
   if (id === "root") return content.root;
   return findNode(content.tree, id)?.panel ?? null;
+}
+
+/** Wide story layout. Anything else, including a missing field, is the detail column. */
+export function isContentPanel(panel: Panel | null | undefined): boolean {
+  return panel?.layout === "content";
+}
+
+export function emptyStory(): Story {
+  return { headline: "", subheadline: "", blocks: [] };
 }
 
 export function findParentId(nodes: TreeNode[], id: string, parent: string | null = null): string | null | undefined {
