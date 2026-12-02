@@ -374,7 +374,8 @@ export function FinderApp({ content }: { content: SiteContent }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState("root");
-  // Kept while a side track collapses so the column can animate closed.
+  // Media stays mounted so its track can animate closed.
+  // Content stays one frame so the story track can snap shut, then drops.
   const [mediaId, setMediaId] = useState<string | null>(null);
   const [contentId, setContentId] = useState<string | null>(null);
 
@@ -526,10 +527,13 @@ export function FinderApp({ content }: { content: SiteContent }) {
 
   // Finder: click selects. Here a click on a closed folder also opens it,
   // and a click on the already-selected folder toggles it.
+  // Content-layout folders show the story on select, so scroll them into view
+  // on narrow screens even when they still have children (Role / Try, etc.).
   const onRowClick = (node: TreeNode) => {
     if (node.children.length) {
       setNodeOpen(node.id, selected === node.id ? !expanded.has(node.id) : true);
-    } else {
+    }
+    if (!node.children.length || isContentPanel(node.panel)) {
       revealPreview();
     }
     setSelected(node.id);
@@ -633,10 +637,16 @@ export function FinderApp({ content }: { content: SiteContent }) {
   if (hasMedia && mediaId !== selected) setMediaId(selected);
   if (hasContent && contentId !== selected) setContentId(selected);
 
+  // The story track no longer transitions, so nothing fires transitionend to
+  // drop it. Clear on the frame after the snap.
+  useEffect(() => {
+    if (!hasContent && contentId) setContentId(null);
+  }, [hasContent, contentId]);
+
   return (
     <div
       ref={rootRef}
-      className={`finder${open ? " is-open" : " is-onboard"}${hasMedia ? " has-media" : ""}${hasContent ? " has-content" : ""}`}
+      className={`finder${open ? " is-open" : " is-onboard"}${hasMedia ? " has-media" : ""}${hasContent ? " has-content" : ""}${contentId ? " has-content-pane" : ""}`}
       onTransitionEnd={(e) => {
         if (e.target !== e.currentTarget) return;
         if (!hasMedia) setMediaId(null);

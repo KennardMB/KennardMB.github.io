@@ -114,7 +114,12 @@ button {
   grid-template-columns: minmax(0, 1fr) var(--pane) var(--pane);
 }
 
-/* Content story takes more than half the window. The detail column collapses. */
+/* Content story takes more than half the window. The detail column collapses.
+   The track change snaps: animating it grows the story in place. */
+.finder:is(.has-content, .has-content-pane) {
+  transition: none;
+}
+
 .finder.has-content {
   grid-template-columns: minmax(16rem, 0.62fr) minmax(50%, 1.2fr) 0px;
 }
