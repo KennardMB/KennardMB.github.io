@@ -77,7 +77,8 @@ function ActionButton({
       download={download ? "" : undefined}
       onClick={(e) => {
         if (!external) return;
-        if (!window.confirm(`Open another tab for ${projectName}?`)) {
+        const where = action.label || projectName;
+        if (!window.confirm(`Open “${where}” in a new tab?`)) {
           e.preventDefault();
         }
       }}
@@ -154,7 +155,7 @@ function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: str
         playsInline
         muted
         loop
-        preload="metadata"
+        preload="none"
       />
     );
   } else if (item.type === "embed") {
@@ -237,7 +238,12 @@ function StoryRow({ block }: { block: StoryBlock }) {
       {block.image ? (
         <figure className="content-block-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={block.image.src} alt={block.image.alt} />
+          <img
+            src={block.image.src}
+            alt={block.image.alt}
+            loading="lazy"
+            decoding="async"
+          />
         </figure>
       ) : null}
     </article>
@@ -698,7 +704,12 @@ export function FinderApp({ content }: { content: SiteContent }) {
             {open ? (
               <>
                 <span className="hero-name">{profile.name}</span>
-                {profile.tagline ? <span className="hero-line">{profile.tagline}</span> : null}
+                {profile.tagline ? (
+                  <>
+                    <span className="sr-only"> — </span>
+                    <span className="hero-line">{profile.tagline}</span>
+                  </>
+                ) : null}
               </>
             ) : (
               <button type="button" tabIndex={-1} onClick={enter}>

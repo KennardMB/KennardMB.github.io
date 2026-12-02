@@ -612,7 +612,7 @@
       },
       "children": [
         {
-          "id": "untitled-page",
+          "id": "tech-game-background",
           "name": "Tech & Game Background",
           "type": "page",
           "panel": {
@@ -631,7 +631,7 @@
           }
         },
         {
-          "id": "untitled-page-3",
+          "id": "education-freelance",
           "name": "Education & Freelance",
           "type": "page",
           "panel": {
@@ -650,7 +650,7 @@
           }
         },
         {
-          "id": "untitled-page-4",
+          "id": "studies",
           "name": "Studies",
           "type": "page",
           "panel": {
@@ -669,8 +669,8 @@
           }
         },
         {
-          "id": "untitled-page-2",
-          "name": "Out Of Office (OOO) ",
+          "id": "out-of-office",
+          "name": "Out Of Office (OOO)",
           "type": "page",
           "panel": {
             "kind": "Document",

@@ -1,9 +1,9 @@
 /* React Bits BranchedMenu lines + fold — https://reactbits.dev */
 
 .branched-tree {
-  --bm-ink: #f5f5f5;
-  --bm-accent: #f5f5f5;
-  --bm-line: #3f3f46;
+  --bm-ink: var(--label);
+  --bm-accent: var(--label);
+  --bm-line: var(--tree-line);
   --bm-indent: 40px;
   --bm-line-w: 1.5;
   --bm-draw: 650ms;

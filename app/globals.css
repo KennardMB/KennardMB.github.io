@@ -16,7 +16,9 @@
      a gray selection keep one uniform tone instead of stacking brighter */
   --tree-line: #565658;
 
-  --accent: #0a84ff; /* systemBlue (dark) */
+  --accent: #0a84ff; /* systemBlue (dark) — focus / selection chrome */
+  /* Filled push buttons: darker than systemBlue so white labels clear WCAG AA (~4.7:1) */
+  --accent-fill: #0071e3;
   --selection: #0058d0; /* selectedContentBackgroundColor */
   --selection-inactive: rgba(255, 255, 255, 0.1); /* unemphasizedSelectedContentBackgroundColor */
   --fill: rgba(255, 255, 255, 0.1); /* control fill */
@@ -52,7 +54,7 @@ body {
   background: var(--desk);
   color: var(--label);
   font-family: var(--font-ui);
-  line-height: 1.29412;
+  line-height: 1.35;
   letter-spacing: -0.022em;
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
@@ -95,6 +97,18 @@ button {
 :focus-visible {
   outline: 0.1875rem solid var(--focus-ring);
   outline-offset: 1px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Layout ---------- */
@@ -404,8 +418,9 @@ button {
 .row-accessory {
   display: inline-grid;
   place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
+  /* ≥24×24 CSS px for WCAG 2.5.8; glyph stays small inside */
+  width: 1.5rem;
+  height: 1.5rem;
   margin-left: -0.125rem;
   color: var(--secondary);
   flex-shrink: 0;
@@ -575,7 +590,7 @@ button {
 }
 
 .push-button.is-default {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
 }
 
@@ -956,8 +971,17 @@ button {
   }
 }
 
+/* Prefer calmed motion over a global kill — keep state changes readable */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  .finder,
+  .root-folder,
+  .hero-name,
+  .disclosure,
+  .push-button,
+  .media-backdrop.is-entering,
+  .branched-menu__lines,
+  .branched-menu__reach,
+  .branch-clip {
     animation: none !important;
     transition: none !important;
   }

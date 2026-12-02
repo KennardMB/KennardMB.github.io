@@ -11,7 +11,7 @@ export function FolderIcon({ className, sizes = "36px", priority = false }: Fold
     <img
       className={className}
       src="/macos-folder-256.png"
-      srcSet="/macos-folder-256.png 256w, /macos-folder.png 1024w"
+      srcSet="/macos-folder-256.png 256w, /macos-folder-512.png 512w"
       sizes={sizes}
       alt=""
       draggable={false}

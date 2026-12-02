@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T16:55:00.000Z",
+  "title": "Design System: Kennard Mahib Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "desk": { "role": "neutral", "displayName": "Desk", "canonical": "#2c2c2e" },
+      "preview": { "role": "neutral", "displayName": "Preview Pane", "canonical": "#1e1e1e" },
+      "accent": { "role": "primary", "displayName": "System Blue", "canonical": "#0a84ff" },
+      "accent-fill": { "role": "primary", "displayName": "Accent Fill", "canonical": "#0071e3" },
+      "selection": { "role": "primary", "displayName": "Selection", "canonical": "#0058d0" },
+      "tree-line": { "role": "neutral", "displayName": "Tree Line", "canonical": "#565658" }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Body / UI", "purpose": "Tree labels, chrome, default reading size." },
+      "headline": { "displayName": "Content Headline", "purpose": "Story pane titles." },
+      "title": { "displayName": "Hero Title", "purpose": "Name under the root folder." },
+      "label": { "displayName": "Meta Label", "purpose": "Preview information and media headers." }
+    },
+    "shadows": [
+      {
+        "name": "folder-drop",
+        "value": "drop-shadow(0 0.625rem 1.125rem rgba(0, 0, 0, 0.35))",
+        "purpose": "Root and preview folder icons."
+      },
+      {
+        "name": "row-folder-drop",
+        "value": "drop-shadow(0 0.25rem 0.5rem rgba(0, 0, 0, 0.28))",
+        "purpose": "Outline row icons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default CSS easing for Finder transitions."
+      },
+      {
+        "name": "folder-flip",
+        "value": "GSAP Flip ~0.55s power2.inOut",
+        "purpose": "Onboard folder size/position morph."
+      },
+      {
+        "name": "branch-fold",
+        "value": "grid-template-rows 500ms",
+        "purpose": "Nested folder expand/collapse."
+      }
+    ],
+    "breakpoints": [
+      { "name": "pane-slim", "value": "1279px" },
+      { "name": "stack", "value": "1023px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Push Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled macOS-style pill for primary actions (email, Play, etc.).",
+      "html": "<a class=\"push-button is-default\" href=\"mailto:kennard.mahib@gmail.com\">Get in Touch</a>",
+      "css": ".push-button.is-default { background: var(--accent-fill); color: #fff; min-height: 2rem; padding: 0 0.875rem; border-radius: 62.4375rem; }"
+    },
+    {
+      "name": "Outline Tree Row",
+      "kind": "nav",
+      "refersTo": "tree-row-selected",
+      "description": "Finder outline row with selection and disclosure.",
+      "html": "<li role=\"treeitem\" class=\"tree-item\"><div class=\"tree-row is-selected\"><span class=\"tree-label\">Game Projects</span></div></li>",
+      "css": ".tree:focus-within .tree-row.is-selected { background: var(--selection); color: #fff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Opening his machine",
+    "overview": "Dark-mode Finder desk portfolio. Browse folders and previews instead of a marketing template. Quiet desk, real folder glyph, SF system type, purposeful Flip/fold motion.",
+    "keyCharacteristics": [
+      "Dark-only desk and preview panes",
+      "System San Francisco stack",
+      "systemBlue for focus; darker fill for AA CTAs",
+      "Outline tree with SVG branches"
+    ],
+    "rules": [
+      {
+        "name": "The Focus Accent Rule",
+        "body": "#0A84FF is for focus and selection signaling. Filled CTAs use --accent-fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The System Face Rule",
+        "body": "No Inter, Geist, or decorative display faces on the public Finder.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do treat the first viewport as one Finder composition.",
+      "Do keep desk/preview tokens and the real macOS folder glyph.",
+      "Do prefer rem sizing for fluid root scale."
+    ],
+    "donts": [
+      "Don't add a dock, wallpaper, Apple menu, or window chrome.",
+      "Don't introduce a light theme or purple/black AI portfolio palette.",
+      "Don't self-host SF Pro or revive separate /about and /work marketing pages."
+    ]
+  }
+}
