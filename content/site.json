@@ -334,38 +334,6 @@
                 }
               },
               "children": []
-            },
-            {
-              "id": "fira-try",
-              "name": "Try the game!",
-              "type": "link",
-              "url": "https://seedacademy.itch.io/firas-pursuit",
-              "panel": {
-                "kind": "Web link – itch.io",
-                "summary": "Runs in the browser. Best on a phone or tablet with both thumbs.",
-                "info": [
-                  {
-                    "label": "Where",
-                    "value": "seedacademy.itch.io"
-                  }
-                ],
-                "actions": [
-                  {
-                    "label": "Play on itch.io",
-                    "target": "url",
-                    "url": "https://seedacademy.itch.io/firas-pursuit",
-                    "primary": true
-                  }
-                ],
-                "media": [],
-                "background": {
-                  "mode": "gradient",
-                  "angle": 180,
-                  "from": "#1f4a78",
-                  "to": "#132436"
-                }
-              },
-              "children": []
             }
           ]
         },
