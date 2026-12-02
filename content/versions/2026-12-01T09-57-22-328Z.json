@@ -1,0 +1,572 @@
+{
+  "id": "2026-12-01T09-57-22-328Z",
+  "publishedAt": "2026-12-01T09:57:22.328Z",
+  "note": "Initial content",
+  "content": {
+    "schema": 1,
+    "profile": {
+      "name": "Kennard Mahib",
+      "tagline": "Product, Games, Operations",
+      "email": "kennard.mahib@gmail.com",
+      "linkedin": "https://linkedin.com/in/kennardmahib",
+      "cv": "/kennard-mahib-cv.pdf"
+    },
+    "root": {
+      "kind": "Folder – 4 items",
+      "summary": "PM who codes. I used to write the PRD. Now I ship the build — Swift, React, Godot — at the Apple Developer Academy in Bali.",
+      "info": [
+        {
+          "label": "Based in",
+          "value": "Kuta, Bali"
+        },
+        {
+          "label": "Now",
+          "value": "Apple Developer Academy"
+        },
+        {
+          "label": "Before",
+          "value": "Garena, Tiket.com, Vidio"
+        },
+        {
+          "label": "Open to",
+          "value": "Freelance web and iOS"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Get in Touch",
+          "target": "email",
+          "primary": true
+        },
+        {
+          "label": "LinkedIn",
+          "target": "linkedin",
+          "primary": false
+        },
+        {
+          "label": "Download CV",
+          "target": "cv",
+          "primary": false
+        }
+      ],
+      "media": [],
+      "background": {
+        "mode": "default"
+      }
+    },
+    "tree": [
+      {
+        "id": "projects",
+        "name": "Projects",
+        "type": "folder",
+        "panel": {
+          "kind": "Folder – 4 items",
+          "summary": "Two iOS apps, an event web app and a browser game.",
+          "info": [
+            {
+              "label": "Cara",
+              "value": "iOS app"
+            },
+            {
+              "label": "Robbin",
+              "value": "AR game, iOS"
+            },
+            {
+              "label": "Povvy",
+              "value": "Web app"
+            },
+            {
+              "label": "Fira’s Pursuit",
+              "value": "HTML5 game"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": [
+          {
+            "id": "cara",
+            "name": "Cara",
+            "type": "folder",
+            "panel": {
+              "kind": "iOS app",
+              "summary": "An iOS app for the caregiver, not the patient. Post-stroke home care as a daily checklist with plain-language steps and safety rules inside the step itself.",
+              "info": [
+                {
+                  "label": "Stack",
+                  "value": "SwiftUI, SwiftData, MVVM"
+                },
+                {
+                  "label": "Platform",
+                  "value": "iOS 26+"
+                },
+                {
+                  "label": "Team",
+                  "value": "CH3-PM-Team4"
+                },
+                {
+                  "label": "Context",
+                  "value": "Apple Developer Academy"
+                },
+                {
+                  "label": "Status",
+                  "value": "Academy project, no backend"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "robbin",
+            "name": "Robbin",
+            "type": "folder",
+            "panel": {
+              "kind": "AR game – TestFlight",
+              "summary": "Real-world archery. Point the phone to aim, draw an invisible bowstring with your hand, and survive an escalating horde in your own room.",
+              "info": [
+                {
+                  "label": "Stack",
+                  "value": "ARKit, Vision, SwiftUI"
+                },
+                {
+                  "label": "Loop",
+                  "value": "Aim, draw, release, score"
+                },
+                {
+                  "label": "Team",
+                  "value": "aileen, brent, lilo, gusti, kean"
+                },
+                {
+                  "label": "Status",
+                  "value": "TestFlight beta"
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Join TestFlight",
+                  "target": "url",
+                  "url": "https://testflight.apple.com/join/Qn7sf9zg",
+                  "primary": true
+                },
+                {
+                  "label": "Learn More",
+                  "target": "url",
+                  "url": "https://deverman.org/archery/",
+                  "primary": false
+                }
+              ],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "povvy",
+            "name": "Povvy",
+            "type": "folder",
+            "panel": {
+              "kind": "Web app",
+              "summary": "Memories, kept warm. Guests leave video messages at a celebration through a QR code, and the family keeps them.",
+              "info": [
+                {
+                  "label": "Stack",
+                  "value": "Next.js, Vite, Cloudflare"
+                },
+                {
+                  "label": "Storage",
+                  "value": "Workers + R2"
+                },
+                {
+                  "label": "Setup",
+                  "value": "One app, configured per event"
+                },
+                {
+                  "label": "Status",
+                  "value": "In progress"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "fira",
+            "name": "Fira’s Pursuit",
+            "type": "folder",
+            "panel": {
+              "kind": "Folder – 3 items",
+              "artwork": {
+                "src": "/fira/header-wide.gif",
+                "alt": "Fira’s Pursuit title art"
+              },
+              "summary": "A fast auto-runner. Read the threat, transform into the right animal and act. Too late and the run resets. Drawn like a child’s notebook.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Game Designer"
+                },
+                {
+                  "label": "Studio",
+                  "value": "SeedAcademy"
+                },
+                {
+                  "label": "Engine",
+                  "value": "Godot, HTML5"
+                },
+                {
+                  "label": "Status",
+                  "value": "In development"
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Play on itch.io",
+                  "target": "url",
+                  "url": "https://seedacademy.itch.io/firas-pursuit",
+                  "primary": true
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "src": "/fira/cover.jpg",
+                  "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
+                  "caption": "Cover art"
+                },
+                {
+                  "type": "image",
+                  "src": "/fira/shot-1.png",
+                  "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
+                  "caption": "Main menu"
+                }
+              ],
+              "background": {
+                "mode": "gradient",
+                "angle": 180,
+                "from": "#1f4a78",
+                "to": "#132436"
+              }
+            },
+            "children": [
+              {
+                "id": "fira-overview",
+                "name": "Overview of project",
+                "type": "page",
+                "panel": {
+                  "kind": "Document",
+                  "artwork": {
+                    "src": "/fira/header-wide.gif",
+                    "alt": "Fira’s Pursuit title art"
+                  },
+                  "summary": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
+                  "info": [
+                    {
+                      "label": "Genre",
+                      "value": "2D auto-runner"
+                    },
+                    {
+                      "label": "Left thumb",
+                      "value": "Hold for the form wheel"
+                    },
+                    {
+                      "label": "Right thumb",
+                      "value": "The current form’s action"
+                    },
+                    {
+                      "label": "Art",
+                      "value": "Crayon and pencil"
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "label": "Play on itch.io",
+                      "target": "url",
+                      "url": "https://seedacademy.itch.io/firas-pursuit",
+                      "primary": true
+                    }
+                  ],
+                  "media": [
+                    {
+                      "type": "image",
+                      "src": "/fira/cover.jpg",
+                      "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
+                      "caption": "Cover art"
+                    },
+                    {
+                      "type": "image",
+                      "src": "/fira/shot-1.png",
+                      "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
+                      "caption": "Main menu"
+                    }
+                  ],
+                  "background": {
+                    "mode": "gradient",
+                    "angle": 180,
+                    "from": "#1f4a78",
+                    "to": "#132436"
+                  }
+                },
+                "children": []
+              },
+              {
+                "id": "fira-role",
+                "name": "Role in the project",
+                "type": "page",
+                "panel": {
+                  "kind": "Document",
+                  "artwork": {
+                    "src": "/fira/header-wide.gif",
+                    "alt": "Fira’s Pursuit title art"
+                  },
+                  "summary": "Game Designer: the feel of transform-and-act under pressure, readable threats in each level, and the childhood-notebook framing.",
+                  "info": [
+                    {
+                      "label": "Game Designer",
+                      "value": "Kennard Mahib"
+                    },
+                    {
+                      "label": "Game Artist",
+                      "value": "Danu Raditya"
+                    },
+                    {
+                      "label": "UI/UX & Art",
+                      "value": "Marleen Pangestu"
+                    },
+                    {
+                      "label": "Narrative",
+                      "value": "Anabel Oklana"
+                    },
+                    {
+                      "label": "Developers",
+                      "value": "Owen Limantoro, Mark Lorens"
+                    }
+                  ],
+                  "actions": [],
+                  "media": [
+                    {
+                      "type": "image",
+                      "src": "/fira/cover.jpg",
+                      "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
+                      "caption": "Cover art"
+                    },
+                    {
+                      "type": "image",
+                      "src": "/fira/shot-1.png",
+                      "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
+                      "caption": "Main menu"
+                    }
+                  ],
+                  "background": {
+                    "mode": "gradient",
+                    "angle": 180,
+                    "from": "#1f4a78",
+                    "to": "#132436"
+                  }
+                },
+                "children": []
+              },
+              {
+                "id": "fira-try",
+                "name": "Try the game!",
+                "type": "link",
+                "url": "https://seedacademy.itch.io/firas-pursuit",
+                "panel": {
+                  "kind": "Web link – itch.io",
+                  "artwork": {
+                    "src": "/fira/header-wide.gif",
+                    "alt": "Fira’s Pursuit title art"
+                  },
+                  "summary": "Runs in the browser. Best on a phone or tablet with both thumbs.",
+                  "info": [
+                    {
+                      "label": "Where",
+                      "value": "seedacademy.itch.io"
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "label": "Play on itch.io",
+                      "target": "url",
+                      "url": "https://seedacademy.itch.io/firas-pursuit",
+                      "primary": true
+                    }
+                  ],
+                  "media": [
+                    {
+                      "type": "image",
+                      "src": "/fira/cover.jpg",
+                      "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
+                      "caption": "Cover art"
+                    },
+                    {
+                      "type": "image",
+                      "src": "/fira/shot-1.png",
+                      "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
+                      "caption": "Main menu"
+                    }
+                  ],
+                  "background": {
+                    "mode": "gradient",
+                    "angle": 180,
+                    "from": "#1f4a78",
+                    "to": "#132436"
+                  }
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "name": "About Me",
+        "type": "folder",
+        "panel": {
+          "kind": "Folder",
+          "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product, now building the thing myself. Direct, technical, no padding.",
+          "info": [
+            {
+              "label": "Full name",
+              "value": "Kennard Mahib Bariumanto"
+            },
+            {
+              "label": "Now",
+              "value": "Apple Developer Academy"
+            },
+            {
+              "label": "Stack",
+              "value": "Swift, React, Godot"
+            },
+            {
+              "label": "Next",
+              "value": "Fully funded master’s"
+            }
+          ],
+          "actions": [
+            {
+              "label": "Get in Touch",
+              "target": "email",
+              "primary": true
+            },
+            {
+              "label": "LinkedIn",
+              "target": "linkedin",
+              "primary": false
+            },
+            {
+              "label": "Download CV",
+              "target": "cv",
+              "primary": false
+            }
+          ],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": []
+      },
+      {
+        "id": "background",
+        "name": "Background",
+        "type": "folder",
+        "panel": {
+          "kind": "Folder",
+          "summary": "Talk to users, write the spec, ship with engineering, measure. Same loop at every stop.",
+          "info": [
+            {
+              "label": "2026–now",
+              "value": "Apple Developer Academy, iOS"
+            },
+            {
+              "label": "2024–26",
+              "value": "Garena, Product Associate, Free Fire ID"
+            },
+            {
+              "label": "2024",
+              "value": "Tiket.com, PM Intern"
+            },
+            {
+              "label": "2021–22",
+              "value": "Vidio, PM Intern"
+            },
+            {
+              "label": "2022",
+              "value": "Monash University, IISMA exchange"
+            },
+            {
+              "label": "2019–24",
+              "value": "ITS, BSc Information Systems"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": []
+      },
+      {
+        "id": "achievements",
+        "name": "Achievements & Certifications",
+        "type": "folder",
+        "panel": {
+          "kind": "Folder",
+          "summary": "",
+          "info": [
+            {
+              "label": "IELTS",
+              "value": "8.5"
+            },
+            {
+              "label": "Duolingo English",
+              "value": "145/160"
+            },
+            {
+              "label": "ITS GPA",
+              "value": "3.83/4.00"
+            },
+            {
+              "label": "IISMA, Monash",
+              "value": "High Distinction"
+            },
+            {
+              "label": "Garena",
+              "value": "Weekly QA 3 days to 1"
+            },
+            {
+              "label": "Tiket.com",
+              "value": "+3% CTR on campaigns"
+            },
+            {
+              "label": "Certificates",
+              "value": "AWS Cloud, SAP S/4HANA"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": []
+      }
+    ]
+  }
+}

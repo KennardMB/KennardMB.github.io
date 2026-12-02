@@ -1,0 +1,777 @@
+"use client";
+
+import { useState } from "react";
+import { formatDate } from "@/lib/admin/client";
+import {
+  folderPaths,
+  isInside,
+  moveItem,
+  removeAt,
+  replaceAt,
+  siblingPosition,
+} from "@/lib/admin/tree-ops";
+import { backgroundCss, countDescendants, embedSrc, findParentId } from "@/lib/content/helpers";
+import type {
+  Background,
+  LinkTarget,
+  MediaItem,
+  NodeType,
+  Panel,
+  Profile,
+  SiteContent,
+  TreeNode,
+  VersionMeta,
+} from "@/lib/content/types";
+import {
+  Button,
+  ColorWell,
+  Group,
+  IconButton,
+  Row,
+  Select,
+  TextArea,
+  TextField,
+  Thumb,
+  Toggle,
+  UploadButton,
+  type ConfirmRequest,
+} from "./controls";
+
+export type EditorKit = {
+  confirm: (r: ConfirmRequest) => void;
+  notify: (message: string, tone?: "error" | "info") => void;
+};
+
+const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/avif,image/gif";
+const MEDIA_ACCEPT = `${IMAGE_ACCEPT},video/mp4,video/webm`;
+const ICON_ACCEPT = "image/png,image/webp,image/svg+xml,image/jpeg,image/avif,image/gif";
+
+const isHttpUrl = (s: string | undefined) => {
+  try {
+    const u = new URL(s ?? "");
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+};
+
+const required = (v: string | undefined) =>
+  v?.trim() ? null : "Required. Describes the image for people using screen readers.";
+
+/* ================= Panel (preview pane + media) ================= */
+
+export function PanelEditor({
+  panel,
+  onChange,
+  kit,
+}: {
+  panel: Panel;
+  onChange: (fn: (p: Panel) => Panel) => void;
+  kit: EditorKit;
+}) {
+  const set = <K extends keyof Panel>(key: K, value: Panel[K]) =>
+    onChange((p) => ({ ...p, [key]: value }));
+
+  return (
+    <>
+      <Group
+        title="Preview Pane"
+        footer="Shown in the right-hand column when this item is selected."
+      >
+        <Row label="Kind" hint="The grey line under the name, like “Folder – 3 items”.">
+          {(id) => <TextField id={id} value={panel.kind} onChange={(v) => set("kind", v)} placeholder="Folder" />}
+        </Row>
+        <Row label="Summary" stacked>
+          {(id) => (
+            <TextArea
+              id={id}
+              value={panel.summary}
+              onChange={(v) => set("summary", v)}
+              placeholder="A sentence or two about this item."
+            />
+          )}
+        </Row>
+        <Row label="Artwork" hint="Shown at the top of the pane. Without it, the folder icon is shown.">
+          <div className="adm-inline">
+            {panel.artwork ? <Thumb src={panel.artwork.src} kind="image" /> : null}
+            <UploadButton
+              label={panel.artwork ? "Replace…" : "Choose Image…"}
+              purpose="image"
+              accept={IMAGE_ACCEPT}
+              onError={(m) => kit.notify(m, "error")}
+              onUploaded={(r) => set("artwork", { src: r.src, alt: panel.artwork?.alt ?? "" })}
+            />
+            {panel.artwork ? (
+              <Button variant="plain" onClick={() => set("artwork", undefined)}>
+                Remove
+              </Button>
+            ) : null}
+          </div>
+        </Row>
+        {panel.artwork ? (
+          <Row label="Artwork description" error={required(panel.artwork.alt)}>
+            {(id) => (
+              <TextField
+                id={id}
+                value={panel.artwork!.alt}
+                invalid={!panel.artwork!.alt.trim()}
+                onChange={(v) => set("artwork", { ...panel.artwork!, alt: v })}
+                placeholder="What the image shows"
+              />
+            )}
+          </Row>
+        ) : null}
+      </Group>
+
+      <InfoEditor panel={panel} set={set} />
+      <ButtonsEditor panel={panel} set={set} />
+      <MediaEditor panel={panel} set={set} kit={kit} />
+      <BackgroundEditor panel={panel} set={set} kit={kit} />
+    </>
+  );
+}
+
+type Setter = <K extends keyof Panel>(key: K, value: Panel[K]) => void;
+
+function InfoEditor({ panel, set }: { panel: Panel; set: Setter }) {
+  const rows = panel.info;
+  return (
+    <Group
+      title="Information"
+      footer={
+        <Button variant="plain" onClick={() => set("info", [...rows, { label: "", value: "" }])}>
+          + Add Row
+        </Button>
+      }
+    >
+      {rows.length === 0 ? <p className="adm-empty">No rows. The Information section is hidden.</p> : null}
+      {rows.map((r, i) => (
+        <div className="adm-row adm-listrow" key={i}>
+          <TextField
+            ariaLabel={`Row ${i + 1} label`}
+            value={r.label}
+            placeholder="Label"
+            onChange={(v) => set("info", replaceAt(rows, i, { ...r, label: v }))}
+          />
+          <TextField
+            ariaLabel={`Row ${i + 1} value`}
+            value={r.value}
+            placeholder="Value"
+            wide
+            onChange={(v) => set("info", replaceAt(rows, i, { ...r, value: v }))}
+          />
+          <ListControls
+            index={i}
+            count={rows.length}
+            name={`row ${r.label || i + 1}`}
+            onMove={(d) => set("info", moveItem(rows, i, d))}
+            onRemove={() => set("info", removeAt(rows, i))}
+          />
+        </div>
+      ))}
+    </Group>
+  );
+}
+
+const TARGETS: { value: LinkTarget; label: string }[] = [
+  { value: "email", label: "Email (from Profile)" },
+  { value: "linkedin", label: "LinkedIn (from Profile)" },
+  { value: "cv", label: "CV download (from Profile)" },
+  { value: "url", label: "Web Address…" },
+];
+
+function ButtonsEditor({ panel, set }: { panel: Panel; set: Setter }) {
+  const list = panel.actions;
+  return (
+    <Group
+      title="Buttons"
+      footer={
+        <>
+          <Button
+            variant="plain"
+            onClick={() =>
+              set("actions", [
+                ...list,
+                { label: "", target: "url", url: "https://", primary: list.length === 0 },
+              ])
+            }
+          >
+            + Add Button
+          </Button>
+          <span className="adm-footnote">The default button is blue. Use one per item.</span>
+        </>
+      }
+    >
+      {list.length === 0 ? <p className="adm-empty">No buttons.</p> : null}
+      {list.map((a, i) => (
+        <div className="adm-subgroup" key={i}>
+          <div className="adm-subgroup-head">
+            <span>Button {i + 1}</span>
+            <ListControls
+              index={i}
+              count={list.length}
+              name={`button ${a.label || i + 1}`}
+              onMove={(d) => set("actions", moveItem(list, i, d))}
+              onRemove={() => set("actions", removeAt(list, i))}
+            />
+          </div>
+          <Row label="Label" error={a.label.trim() ? null : "Required."}>
+            {(id) => (
+              <TextField
+                id={id}
+                value={a.label}
+                invalid={!a.label.trim()}
+                placeholder="Play on itch.io"
+                onChange={(v) => set("actions", replaceAt(list, i, { ...a, label: v }))}
+              />
+            )}
+          </Row>
+          <Row label="Opens">
+            {(id) => (
+              <Select
+                id={id}
+                value={a.target}
+                options={TARGETS}
+                onChange={(v) =>
+                  set("actions", replaceAt(list, i, { ...a, target: v, url: v === "url" ? (a.url ?? "https://") : undefined }))
+                }
+              />
+            )}
+          </Row>
+          {a.target === "url" ? (
+            <Row label="Web address" error={isHttpUrl(a.url) ? null : "Enter a full address starting with https://"}>
+              {(id) => (
+                <TextField
+                  id={id}
+                  type="url"
+                  value={a.url ?? ""}
+                  invalid={!isHttpUrl(a.url)}
+                  onChange={(v) => set("actions", replaceAt(list, i, { ...a, url: v }))}
+                />
+              )}
+            </Row>
+          ) : null}
+          <Row label="Default button" hint="Blue fill.">
+            {(id) => (
+              <Toggle
+                id={id}
+                checked={a.primary}
+                onChange={(v) =>
+                  set(
+                    "actions",
+                    list.map((x, j) => (j === i ? { ...x, primary: v } : v ? { ...x, primary: false } : x)),
+                  )
+                }
+              />
+            )}
+          </Row>
+        </div>
+      ))}
+    </Group>
+  );
+}
+
+function MediaEditor({ panel, set, kit }: { panel: Panel; set: Setter; kit: EditorKit }) {
+  const list = panel.media;
+  const [link, setLink] = useState("");
+  const linkOk = Boolean(embedSrc(link));
+
+  const update = (i: number, patch: Partial<MediaItem>) =>
+    set("media", replaceAt(list, i, { ...list[i], ...patch } as MediaItem));
+
+  return (
+    <Group
+      title="Media"
+      footer={
+        <span className="adm-footnote">
+          Shown in the scrolling column beside the preview pane. Images are resized to 2000 px and
+          saved as WebP. Videos: MP4 or WebM, up to 25 MB. Larger videos: add a link instead.
+        </span>
+      }
+    >
+      {list.length === 0 ? (
+        <p className="adm-empty">No images or videos. The media column is hidden for this item.</p>
+      ) : null}
+      {list.map((m, i) => (
+        <div className="adm-media-row" key={`${i}:${m.type === "embed" ? m.url : m.src}`}>
+          <Thumb src={m.type === "embed" ? undefined : m.src} kind={m.type} />
+          <div className="adm-media-fields">
+            <span className="adm-media-type">
+              {m.type === "image" ? "Image" : m.type === "video" ? "Video" : "Video link"}
+              {m.type === "embed" ? ` · ${m.url}` : ""}
+            </span>
+            <TextField
+              ariaLabel={`Media ${i + 1} description`}
+              value={m.alt}
+              invalid={!m.alt.trim()}
+              placeholder="Description (required, for screen readers)"
+              wide
+              onChange={(v) => update(i, { alt: v })}
+            />
+            <TextField
+              ariaLabel={`Media ${i + 1} caption`}
+              value={m.caption ?? ""}
+              placeholder="Caption (optional)"
+              wide
+              onChange={(v) => update(i, { caption: v || undefined })}
+            />
+          </div>
+          <ListControls
+            index={i}
+            count={list.length}
+            name={m.caption || `media item ${i + 1}`}
+            onMove={(d) => set("media", moveItem(list, i, d))}
+            onRemove={() =>
+              kit.confirm({
+                title: `Delete “${m.caption || `media item ${i + 1}`}”?`,
+                message: "It’s removed from this item’s media column. You can bring it back by restoring an earlier version.",
+                confirmLabel: "Delete",
+                destructive: true,
+                onConfirm: () => set("media", removeAt(list, i)),
+              })
+            }
+          />
+        </div>
+      ))}
+      <div className="adm-row adm-media-add">
+        <UploadButton
+          label="Upload Image or Video…"
+          purpose="media"
+          accept={MEDIA_ACCEPT}
+          onError={(msg) => kit.notify(msg, "error")}
+          onUploaded={(r, file) => {
+            const alt = "";
+            const caption = file.name.replace(/\.[^.]+$/, "");
+            set("media", [
+              ...list,
+              r.type === "video"
+                ? { type: "video", src: r.src, alt, caption }
+                : { type: "image", src: r.src, alt, caption },
+            ]);
+            if (r.originalBytes && r.originalBytes > r.bytes * 1.5) {
+              kit.notify(
+                `Resized from ${(r.originalBytes / 1048576).toFixed(1)} MB to ${(r.bytes / 1048576).toFixed(1)} MB. Add a description before publishing.`,
+                "info",
+              );
+            }
+          }}
+        />
+        <form
+          className="adm-inline adm-linkform"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!linkOk) return;
+            set("media", [...list, { type: "embed", url: link.trim(), alt: "" }]);
+            setLink("");
+          }}
+        >
+          <TextField
+            type="url"
+            ariaLabel="Video link"
+            value={link}
+            placeholder="YouTube, Vimeo or Cloudflare Stream link"
+            wide
+            invalid={Boolean(link) && !linkOk}
+            onChange={setLink}
+          />
+          <Button type="submit" disabled={!linkOk}>
+            Add Link
+          </Button>
+        </form>
+      </div>
+    </Group>
+  );
+}
+
+const BG_MODES: { value: Background["mode"]; label: string }[] = [
+  { value: "default", label: "Default" },
+  { value: "color", label: "Color" },
+  { value: "gradient", label: "Gradient" },
+  { value: "image", label: "Image" },
+];
+
+function BackgroundEditor({ panel, set, kit }: { panel: Panel; set: Setter; kit: EditorKit }) {
+  const bg = panel.background;
+  const change = (mode: Background["mode"]) => {
+    if (mode === bg.mode) return;
+    if (mode === "color") set("background", { mode, color: "#1d2b3a" });
+    else if (mode === "gradient") set("background", { mode, from: "#1f4a78", to: "#132436", angle: 180 });
+    else if (mode === "image") set("background", { mode, src: "" });
+    else set("background", { mode: "default" });
+  };
+  return (
+    <Group title="Media Background" footer="Behind the media column. Only visible when this item has media.">
+      <Row label="Style">
+        {(id) => <Select id={id} value={bg.mode} options={BG_MODES} onChange={change} />}
+      </Row>
+      {bg.mode === "color" ? (
+        <Row label="Color">
+          {(id) => <ColorWell id={id} value={bg.color} onChange={(v) => set("background", { ...bg, color: v })} />}
+        </Row>
+      ) : null}
+      {bg.mode === "gradient" ? (
+        <>
+          <Row label="Start color">
+            {(id) => <ColorWell id={id} value={bg.from} onChange={(v) => set("background", { ...bg, from: v })} />}
+          </Row>
+          <Row label="End color">
+            {(id) => <ColorWell id={id} value={bg.to} onChange={(v) => set("background", { ...bg, to: v })} />}
+          </Row>
+          <Row label="Angle">
+            {(id) => (
+              <span className="adm-inline">
+                <input
+                  id={id}
+                  className="adm-slider"
+                  type="range"
+                  min={0}
+                  max={360}
+                  step={15}
+                  value={bg.angle}
+                  onChange={(e) => set("background", { ...bg, angle: Number(e.target.value) })}
+                />
+                <span className="adm-mono">{bg.angle}°</span>
+              </span>
+            )}
+          </Row>
+        </>
+      ) : null}
+      {bg.mode === "image" ? (
+        <Row label="Image" error={bg.src ? null : "Choose an image."}>
+          <div className="adm-inline">
+            {bg.src ? <Thumb src={bg.src} kind="image" /> : null}
+            <UploadButton
+              label={bg.src ? "Replace…" : "Choose Image…"}
+              purpose="image"
+              accept={IMAGE_ACCEPT}
+              onError={(m) => kit.notify(m, "error")}
+              onUploaded={(r) => set("background", { mode: "image", src: r.src })}
+            />
+          </div>
+        </Row>
+      ) : null}
+      <Row label="Preview">
+        <span className="adm-swatch" style={{ background: backgroundCss(bg) }} aria-hidden="true" />
+      </Row>
+    </Group>
+  );
+}
+
+function ListControls({
+  index,
+  count,
+  name,
+  onMove,
+  onRemove,
+}: {
+  index: number;
+  count: number;
+  name: string;
+  onMove: (d: -1 | 1) => void;
+  onRemove: () => void;
+}) {
+  return (
+    <span className="adm-listcontrols">
+      <IconButton icon="up" label={`Move ${name} up`} disabled={index === 0} onClick={() => onMove(-1)} />
+      <IconButton icon="down" label={`Move ${name} down`} disabled={index === count - 1} onClick={() => onMove(1)} />
+      <IconButton icon="minus" label={`Remove ${name}`} onClick={onRemove} />
+    </span>
+  );
+}
+
+/* ================= Item (folder / page / link) ================= */
+
+const TYPE_LABEL: Record<NodeType, string> = { folder: "Folder", page: "Page", link: "Link" };
+
+export function ItemEditor({
+  content,
+  node,
+  focusName,
+  onNodeChange,
+  onPanelChange,
+  onMove,
+  onRelocate,
+  onAddChild,
+  onDelete,
+  kit,
+}: {
+  content: SiteContent;
+  node: TreeNode;
+  focusName: boolean;
+  onNodeChange: (patch: Partial<TreeNode>) => void;
+  onPanelChange: (fn: (p: Panel) => Panel) => void;
+  onMove: (d: -1 | 1) => void;
+  onRelocate: (parentId: string | null) => void;
+  onAddChild: (type: NodeType) => void;
+  onDelete: () => void;
+  kit: EditorKit;
+}) {
+  const parentId = findParentId(content.tree, node.id) ?? null;
+  const pos = siblingPosition(content.tree, node.id);
+  const locations = [
+    { value: "__top", label: "Top Level" },
+    ...folderPaths(content.tree)
+      .filter((f) => !isInside(node, f.id))
+      .map((f) => ({ value: f.id, label: f.label })),
+  ];
+  const kids = node.children.length;
+  const lower = TYPE_LABEL[node.type].toLowerCase();
+
+  return (
+    <>
+      <Group title="General">
+        <Row label="Name" error={node.name.trim() ? null : "Required."}>
+          {(id) => (
+            <TextField
+              id={id}
+              value={node.name}
+              autoFocus={focusName}
+              invalid={!node.name.trim()}
+              onChange={(v) => onNodeChange({ name: v })}
+            />
+          )}
+        </Row>
+        <Row
+          label="Type"
+          hint={kids ? "Folders that contain items can’t change type." : "Folders hold items; pages and links don’t."}
+        >
+          {(id) => (
+            <Select
+              id={id}
+              value={node.type}
+              options={(["folder", "page", "link"] as NodeType[]).map((t) => ({
+                value: t,
+                label: TYPE_LABEL[t],
+                disabled: kids > 0 && t !== "folder",
+              }))}
+              onChange={(t) =>
+                onNodeChange({ type: t, url: t === "link" ? (node.url ?? "https://") : undefined })
+              }
+            />
+          )}
+        </Row>
+        <Row
+          label="Icon"
+          hint="PNG, WebP or SVG with a transparent background looks best. Square, at least 256 px."
+        >
+          <div className="adm-inline">
+            <span className="adm-iconwell" aria-hidden="true">
+              {node.icon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={node.icon.src} alt="" />
+              ) : node.type === "folder" ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/macos-folder-256.png" alt="" />
+              ) : (
+                <span className="adm-iconwell-dot" />
+              )}
+            </span>
+            <UploadButton
+              label={node.icon ? "Replace…" : "Choose Icon…"}
+              purpose="icon"
+              accept={ICON_ACCEPT}
+              onError={(m) => kit.notify(m, "error")}
+              onUploaded={(r) => onNodeChange({ icon: { src: r.src } })}
+            />
+            {node.icon ? (
+              <Button variant="plain" onClick={() => onNodeChange({ icon: undefined })}>
+                Use Default
+              </Button>
+            ) : null}
+          </div>
+        </Row>
+        {node.type === "link" ? (
+          <Row
+            label="Web address"
+            hint="Opens in a new tab when clicked in the tree."
+            error={isHttpUrl(node.url) ? null : "Enter a full address starting with https://"}
+          >
+            {(id) => (
+              <TextField
+                id={id}
+                type="url"
+                value={node.url ?? ""}
+                invalid={!isHttpUrl(node.url)}
+                onChange={(v) => onNodeChange({ url: v })}
+              />
+            )}
+          </Row>
+        ) : null}
+        <Row label="Location">
+          {(id) => (
+            <Select
+              id={id}
+              value={parentId ?? "__top"}
+              options={locations}
+              onChange={(v) => onRelocate(v === "__top" ? null : v)}
+            />
+          )}
+        </Row>
+        <Row label="Order" hint={pos ? `${pos.index + 1} of ${pos.count}` : undefined}>
+          <span className="adm-inline">
+            <Button disabled={!pos || pos.index === 0} onClick={() => onMove(-1)}>
+              Move Up
+            </Button>
+            <Button disabled={!pos || pos.index === pos.count - 1} onClick={() => onMove(1)}>
+              Move Down
+            </Button>
+          </span>
+        </Row>
+      </Group>
+
+      {node.type === "folder" ? (
+        <Group title="Contents" footer={kids ? `${kids} item${kids === 1 ? "" : "s"} inside.` : "Empty folder."}>
+          <Row label="Add inside this folder">
+            <span className="adm-inline">
+              <Button onClick={() => onAddChild("folder")}>New Folder</Button>
+              <Button onClick={() => onAddChild("page")}>New Page</Button>
+              <Button onClick={() => onAddChild("link")}>New Link</Button>
+            </span>
+          </Row>
+        </Group>
+      ) : null}
+
+      <PanelEditor panel={node.panel} onChange={onPanelChange} kit={kit} />
+
+      <Group>
+        <Row label={`Delete this ${lower}`} hint="Asks for confirmation. Earlier versions can bring it back.">
+          <Button
+            variant="danger-plain"
+            onClick={() => {
+              const below = countDescendants(node);
+              kit.confirm({
+                title: `Delete “${node.name || "Untitled"}”?`,
+                message: (
+                  <p>
+                    {below
+                      ? `This also deletes the ${below} item${below === 1 ? "" : "s"} inside it. `
+                      : ""}
+                    The change goes into your draft. It reaches the live site only when you publish, and
+                    you can restore an earlier version from Version History.
+                  </p>
+                ),
+                confirmLabel: "Delete",
+                destructive: true,
+                onConfirm: onDelete,
+              });
+            }}
+          >
+            Delete {TYPE_LABEL[node.type]}…
+          </Button>
+        </Row>
+      </Group>
+    </>
+  );
+}
+
+/* ================= Profile ================= */
+
+export function ProfileEditor({
+  content,
+  onProfileChange,
+  onRootChange,
+  kit,
+}: {
+  content: SiteContent;
+  onProfileChange: (patch: Partial<Profile>) => void;
+  onRootChange: (fn: (p: Panel) => Panel) => void;
+  kit: EditorKit;
+}) {
+  const p = content.profile;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email);
+  return (
+    <>
+      <Group
+        title="Profile"
+        footer="Your name is on the opening screen. The tagline follows it once the folder opens."
+      >
+        <Row label="Name" error={p.name.trim() ? null : "Required."}>
+          {(id) => <TextField id={id} value={p.name} invalid={!p.name.trim()} onChange={(v) => onProfileChange({ name: v })} />}
+        </Row>
+        <Row label="Tagline">
+          {(id) => <TextField id={id} value={p.tagline} placeholder="Product, Games, Operations" onChange={(v) => onProfileChange({ tagline: v })} />}
+        </Row>
+      </Group>
+
+      <Group title="Contact" footer="Buttons set to Email, LinkedIn or CV use these automatically.">
+        <Row label="Email" error={emailOk ? null : "Enter a valid email address."}>
+          {(id) => <TextField id={id} type="email" value={p.email} invalid={!emailOk} onChange={(v) => onProfileChange({ email: v })} />}
+        </Row>
+        <Row label="LinkedIn" error={isHttpUrl(p.linkedin) ? null : "Enter a full address starting with https://"}>
+          {(id) => <TextField id={id} type="url" value={p.linkedin} invalid={!isHttpUrl(p.linkedin)} onChange={(v) => onProfileChange({ linkedin: v })} />}
+        </Row>
+        <Row label="CV" hint={p.cv}>
+          <span className="adm-inline">
+            <a className="adm-button is-plain" href={p.cv} target="_blank" rel="noreferrer">
+              Open
+            </a>
+            <UploadButton
+              label="Replace PDF…"
+              purpose="pdf"
+              accept="application/pdf"
+              onError={(m) => kit.notify(m, "error")}
+              onUploaded={(r) => onProfileChange({ cv: r.src })}
+            />
+          </span>
+        </Row>
+      </Group>
+
+      <h2 className="adm-section-heading">Root Folder</h2>
+      <p className="adm-section-sub">What the preview pane shows when the big folder itself is selected.</p>
+      <PanelEditor panel={content.root} onChange={onRootChange} kit={kit} />
+    </>
+  );
+}
+
+/* ================= Versions ================= */
+
+export function VersionsPane({
+  versions,
+  hasDraft,
+  onRestore,
+}: {
+  versions: VersionMeta[];
+  hasDraft: boolean;
+  onRestore: (v: VersionMeta) => void;
+}) {
+  return (
+    <Group
+      title="Published Versions"
+      footer="Restoring copies a version into your draft. The live site doesn’t change until you publish."
+    >
+      {hasDraft ? (
+        <div className="adm-row adm-version is-draft">
+          <div>
+            <strong>Current draft</strong>
+            <p className="adm-hint">Unpublished changes</p>
+          </div>
+          <a className="adm-button is-default" href="/admin/preview" target="_blank" rel="noreferrer">
+            Preview
+          </a>
+        </div>
+      ) : null}
+      {versions.map((v, i) => (
+        <div className="adm-row adm-version" key={v.id}>
+          <div>
+            <strong>
+              {formatDate(v.publishedAt)}
+              {i === 0 ? <span className="adm-badge">Live</span> : null}
+            </strong>
+            <p className="adm-hint">{v.note || "No description"}</p>
+          </div>
+          <span className="adm-inline">
+            <a
+              className="adm-button is-plain"
+              href={`/admin/preview?version=${encodeURIComponent(v.id)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Preview
+            </a>
+            <Button onClick={() => onRestore(v)}>Restore…</Button>
+          </span>
+        </div>
+      ))}
+    </Group>
+  );
+}

@@ -1,0 +1,85 @@
+/**
+ * Shape of content/site.json (published), content/draft.json and every
+ * content/versions/*.json snapshot. Bump `schema` if this changes incompatibly.
+ */
+
+export type Profile = {
+  name: string;
+  /** Shown after the name: "Kennard Mahib — Product, Games, Operations". */
+  tagline: string;
+  email: string;
+  linkedin: string;
+  /** Path to the CV PDF under public/, e.g. "/kennard-mahib-cv.pdf". */
+  cv: string;
+};
+
+export type InfoRow = { label: string; value: string };
+
+/** Where a preview-pane button goes. email / linkedin / cv follow the Profile. */
+export type LinkTarget = "email" | "linkedin" | "cv" | "url";
+
+export type PanelAction = {
+  label: string;
+  target: LinkTarget;
+  /** Only for target "url". */
+  url?: string;
+  primary: boolean;
+};
+
+export type MediaItem =
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "video"; src: string; alt: string; poster?: string; caption?: string }
+  /** YouTube, Vimeo or Cloudflare Stream link. */
+  | { type: "embed"; url: string; alt: string; caption?: string };
+
+export type Background =
+  | { mode: "default" }
+  | { mode: "color"; color: string }
+  | { mode: "gradient"; from: string; to: string; angle: number }
+  | { mode: "image"; src: string };
+
+export type Artwork = { src: string; alt: string };
+
+export type Panel = {
+  /** Second line under the name, Finder's "Kind – size" slot. */
+  kind: string;
+  /** Artwork for the preview stage. Without it the stage shows the folder icon. */
+  artwork?: Artwork;
+  summary: string;
+  info: InfoRow[];
+  actions: PanelAction[];
+  media: MediaItem[];
+  /** Background of the media column. */
+  background: Background;
+};
+
+/** folder: can hold children. page: a document row. link: opens `url` in a new tab. */
+export type NodeType = "folder" | "page" | "link";
+
+export type TreeNode = {
+  /** Stable id. Generated once; renaming an item doesn't change it. */
+  id: string;
+  name: string;
+  type: NodeType;
+  url?: string;
+  /** Custom icon replacing the folder (or page dot) in the tree and preview pane. */
+  icon?: { src: string };
+  panel: Panel;
+  children: TreeNode[];
+};
+
+export type SiteContent = {
+  schema: 1;
+  profile: Profile;
+  /** Preview for the root folder (the big folder with your name). */
+  root: Panel;
+  tree: TreeNode[];
+};
+
+export type VersionMeta = {
+  id: string;
+  publishedAt: string;
+  note: string;
+};
+
+export type VersionFile = VersionMeta & { content: SiteContent };
