@@ -54,7 +54,15 @@ function visibleRows(
 
 /* ---------- Preview pane (Finder's Preview column) ---------- */
 
-function ActionButton({ action, profile }: { action: PanelAction; profile: Profile }) {
+function ActionButton({
+  action,
+  profile,
+  projectName,
+}: {
+  action: PanelAction;
+  profile: Profile;
+  projectName: string;
+}) {
   const href = actionHref(action, profile);
   // A Drive (or any https) CV is a page, not a file the browser can save.
   const cvIsLink = action.target === "cv" && /^https?:\/\//.test(href);
@@ -67,6 +75,12 @@ function ActionButton({ action, profile }: { action: PanelAction; profile: Profi
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       download={download ? "" : undefined}
+      onClick={(e) => {
+        if (!external) return;
+        if (!window.confirm(`Open another tab for ${projectName}?`)) {
+          e.preventDefault();
+        }
+      }}
     >
       {action.label}
       {external ? <IconArrowUpRight /> : null}
@@ -113,7 +127,12 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
       {panel?.actions.length ? (
         <div className="preview-actions">
           {panel.actions.map((a, i) => (
-            <ActionButton key={`${i}:${a.label}`} action={a} profile={content.profile} />
+            <ActionButton
+              key={`${i}:${a.label}`}
+              action={a}
+              profile={content.profile}
+              projectName={name}
+            />
           ))}
         </div>
       ) : null}
@@ -250,7 +269,12 @@ function ContentPanel({ content, id, hidden }: { content: SiteContent; id: strin
           {panel?.actions.length ? (
             <div className="content-actions">
               {panel.actions.map((a, i) => (
-                <ActionButton key={`${i}:${a.label}`} action={a} profile={content.profile} />
+                <ActionButton
+                  key={`${i}:${a.label}`}
+                  action={a}
+                  profile={content.profile}
+                  projectName={story?.headline || name}
+                />
               ))}
             </div>
           ) : null}
