@@ -27,7 +27,7 @@ content/
   site.json                 published content: what visitors see
   draft.json                unpublished edits (exists only while there is a draft; git-ignored)
   versions/<timestamp>.json snapshot written on every publish
-public/media/               uploaded images (WebP), videos, CV PDFs
+public/media/<project>/     uploaded images (WebP), videos (per project; _shared for site-wide)
 ```
 
 - **Public site.** Built with `npm run build:pages` → static files in `out/`. GitHub Actions deploys `out/` to Pages on every push to `main`.

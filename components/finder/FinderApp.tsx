@@ -17,9 +17,21 @@ import {
 } from "@/lib/content/helpers";
 import type { MediaItem, PanelAction, Profile, SiteContent, StoryBlock, TreeNode } from "@/lib/content/types";
 import { IconArrowUpRight, IconDisclosure, IconDownload } from "../Icons";
-import { CustomIcon, FileDot, FolderIcon } from "./FolderIcon";
+import { BranchGroup } from "./BranchLines";
+import "./BranchedMenu.css";
+import { FolderIcon, ItemIcon } from "./FolderIcon";
 
 gsap.registerPlugin(useGSAP, Flip);
+
+/** True when `id` is this node or any descendant. */
+function nodeContains(node: TreeNode, id: string): boolean {
+  if (node.id === id) return true;
+  return node.children.some((child) => nodeContains(child, id));
+}
+
+function activeChildIndex(nodes: TreeNode[], selected: string) {
+  return nodes.findIndex((node) => nodeContains(node, selected));
+}
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,12 +55,15 @@ function visibleRows(
 /* ---------- Preview pane (Finder's Preview column) ---------- */
 
 function ActionButton({ action, profile }: { action: PanelAction; profile: Profile }) {
-  const external = isExternal(action);
-  const download = action.target === "cv";
+  const href = actionHref(action, profile);
+  // A Drive (or any https) CV is a page, not a file the browser can save.
+  const cvIsLink = action.target === "cv" && /^https?:\/\//.test(href);
+  const external = isExternal(action) || cvIsLink;
+  const download = action.target === "cv" && !cvIsLink;
   return (
     <a
       className={`push-button${action.primary ? " is-default" : ""}`}
-      href={actionHref(action, profile)}
+      href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       download={download ? "" : undefined}
@@ -71,10 +86,8 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
         {panel?.artwork ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={panel.artwork.src} alt={panel.artwork.alt} />
-        ) : node?.icon ? (
-          <CustomIcon className="preview-folder" src={node.icon.src} />
         ) : (
-          <FolderIcon className="preview-folder" sizes="128px" />
+          <ItemIcon icon={node?.icon} className="preview-folder" sizes="128px" />
         )}
       </div>
 
@@ -264,28 +277,21 @@ type TreeProps = {
   onDisclosure: (node: TreeNode) => void;
 };
 
-function TreeItem({ node, level, ...props }: TreeProps & { node: TreeNode; level: number }) {
+function TreeItem({
+  node,
+  level,
+  headRef,
+  ...props
+}: TreeProps & {
+  node: TreeNode;
+  level: number;
+  headRef?: (el: HTMLElement | null) => void;
+}) {
   const { expanded, selected, tabStop, onRowClick, onDisclosure } = props;
   const open = expanded.has(node.id);
   const hasKids = node.children.length > 0;
   const isSelected = selected === node.id;
-  const clipRef = useRef<HTMLDivElement>(null);
   const labelId = `tree-label-${node.id}`;
-
-  useGSAP(
-    () => {
-      if (!hasKids || !open || !clipRef.current || prefersReducedMotion()) return;
-      const rows = clipRef.current.querySelectorAll(
-        ":scope > .branch-clip-inner > .branch > .tree-item > .tree-row",
-      );
-      gsap.fromTo(
-        rows,
-        { opacity: 0, y: -6 },
-        { opacity: 1, y: 0, duration: 0.24, stagger: 0.03, ease: "power2.out" },
-      );
-    },
-    { dependencies: [open], revertOnUpdate: false },
-  );
 
   return (
     <li
@@ -299,16 +305,15 @@ function TreeItem({ node, level, ...props }: TreeProps & { node: TreeNode; level
       data-node={node.id}
     >
       <div
+        ref={headRef}
         className={`tree-row${isSelected ? " is-selected" : ""}`}
         onClick={() => onRowClick(node)}
       >
-        {node.icon ? (
-          <CustomIcon className="row-folder" src={node.icon.src} />
-        ) : node.type === "folder" ? (
-          <FolderIcon className="row-folder" />
-        ) : (
-          <FileDot />
-        )}
+        <ItemIcon
+          icon={node.icon}
+          className="row-folder"
+          fallback={node.type === "folder" ? "folder" : "dot"}
+        />
         <span id={labelId} className="tree-label">
           {node.name}
         </span>
@@ -331,13 +336,25 @@ function TreeItem({ node, level, ...props }: TreeProps & { node: TreeNode; level
         ) : null}
       </div>
       {hasKids ? (
-        <div ref={clipRef} className={`branch-clip${open ? " is-open" : ""}`} inert={!open}>
+        <div className={`branch-clip${open ? " is-open" : ""}`} inert={!open}>
           <div className="branch-clip-inner">
-            <ul className="branch" role="group">
-              {node.children.map((child) => (
-                <TreeItem key={child.id} node={child} level={level + 1} {...props} />
-              ))}
-            </ul>
+            <BranchGroup
+              count={node.children.length}
+              activeIndex={activeChildIndex(node.children, selected)}
+              shown={open}
+            >
+              {(registerHead) =>
+                node.children.map((child, i) => (
+                  <TreeItem
+                    key={child.id}
+                    node={child}
+                    level={level + 1}
+                    headRef={registerHead(i)}
+                    {...props}
+                  />
+                ))
+              }
+            </BranchGroup>
           </div>
         </div>
       ) : null}
@@ -356,7 +373,8 @@ export function FinderApp({ content }: { content: SiteContent }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState("root");
-  // Kept while a side track collapses so the column can animate closed.
+  // Media stays mounted so its track can animate closed.
+  // Content stays one frame so the story track can snap shut, then drops.
   const [mediaId, setMediaId] = useState<string | null>(null);
   const [contentId, setContentId] = useState<string | null>(null);
 
@@ -375,7 +393,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
       if (!reduced && open) {
         // fromTo: exit may have left inline opacity:0 on reused nodes (e.g. .hero-title).
         gsap.fromTo(
-          [".hero-title", ".tree > .tree-item > .tree-row", ".media", ".preview"],
+          [".hero-title", ".tree > .branched-menu__tree > .branch > .tree-item > .tree-row", ".media", ".preview"],
           { opacity: 0 },
           { opacity: 1, duration: 0.35, ease: "power1.out", stagger: 0.03 },
         );
@@ -421,7 +439,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
     }
 
     const targets = rootRef.current?.querySelectorAll(
-      ".hero-title, .tree > .tree-item > .tree-row, .media, .preview, .content-panel",
+      ".hero-title, .tree > .branched-menu__tree > .branch > .tree-item > .tree-row, .media, .preview, .content-panel",
     );
     if (!targets?.length) {
       finish();
@@ -508,10 +526,13 @@ export function FinderApp({ content }: { content: SiteContent }) {
 
   // Finder: click selects. Here a click on a closed folder also opens it,
   // and a click on the already-selected folder toggles it.
+  // Content-layout folders show the story on select, so scroll them into view
+  // on narrow screens even when they still have children (Role / Try, etc.).
   const onRowClick = (node: TreeNode) => {
     if (node.children.length) {
       setNodeOpen(node.id, selected === node.id ? !expanded.has(node.id) : true);
-    } else {
+    }
+    if (!node.children.length || isContentPanel(node.panel)) {
       revealPreview();
     }
     setSelected(node.id);
@@ -615,10 +636,16 @@ export function FinderApp({ content }: { content: SiteContent }) {
   if (hasMedia && mediaId !== selected) setMediaId(selected);
   if (hasContent && contentId !== selected) setContentId(selected);
 
+  // The story track no longer transitions, so nothing fires transitionend to
+  // drop it. Clear on the frame after the snap.
+  useEffect(() => {
+    if (!hasContent && contentId) setContentId(null);
+  }, [hasContent, contentId]);
+
   return (
     <div
       ref={rootRef}
-      className={`finder${open ? " is-open" : " is-onboard"}${hasMedia ? " has-media" : ""}${hasContent ? " has-content" : ""}`}
+      className={`finder${open ? " is-open" : " is-onboard"}${hasMedia ? " has-media" : ""}${hasContent ? " has-content" : ""}${contentId ? " has-content-pane" : ""}`}
       onTransitionEnd={(e) => {
         if (e.target !== e.currentTarget) return;
         if (!hasMedia) setMediaId(null);
@@ -658,26 +685,33 @@ export function FinderApp({ content }: { content: SiteContent }) {
         </div>
 
         {open ? (
-          <ul
-            ref={treeRef}
-            className="tree branch"
-            role="tree"
-            aria-label={profile.name}
-            onKeyDown={onTreeKeyDown}
-          >
-            {tree.map((node) => (
-              <TreeItem
-                key={node.id}
-                node={node}
-                level={1}
-                expanded={expanded}
-                selected={selected}
-                tabStop={tabStop}
-                onRowClick={onRowClick}
-                onDisclosure={onDisclosure}
-              />
-            ))}
-          </ul>
+          <div className="branched-tree tree">
+            <BranchGroup
+              count={tree.length}
+              activeIndex={activeChildIndex(tree, selected)}
+              shown
+              listRef={treeRef}
+              role="tree"
+              aria-label={profile.name}
+              onKeyDown={onTreeKeyDown}
+            >
+              {(registerHead) =>
+                tree.map((node, i) => (
+                  <TreeItem
+                    key={node.id}
+                    node={node}
+                    level={1}
+                    headRef={registerHead(i)}
+                    expanded={expanded}
+                    selected={selected}
+                    tabStop={tabStop}
+                    onRowClick={onRowClick}
+                    onDisclosure={onDisclosure}
+                  />
+                ))
+              }
+            </BranchGroup>
+          </div>
         ) : null}
       </main>
       {open && mediaId && panelFor(content, mediaId) ? (

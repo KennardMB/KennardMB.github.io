@@ -9,7 +9,7 @@ export type Profile = {
   tagline: string;
   email: string;
   linkedin: string;
-  /** Path to the CV PDF under public/, e.g. "/kennard-mahib-cv.pdf". */
+  /** CV link. A full https URL, such as a Google Drive share link. */
   cv: string;
 };
 
@@ -86,6 +86,9 @@ export type Panel = {
 /** folder: can hold children. page: a document row. link: opens `url` in a new tab. */
 export type NodeType = "folder" | "page" | "link";
 
+/** Image upload, or one pasted emoji / SF Symbol character. */
+export type NodeIcon = { src: string } | { glyph: string };
+
 export type TreeNode = {
   /** Stable id. Generated once; renaming an item doesn't change it. */
   id: string;
@@ -93,7 +96,7 @@ export type TreeNode = {
   type: NodeType;
   url?: string;
   /** Custom icon replacing the folder (or page dot) in the tree and preview pane. */
-  icon?: { src: string };
+  icon?: NodeIcon;
   panel: Panel;
   children: TreeNode[];
 };

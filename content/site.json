@@ -5,10 +5,10 @@
     "tagline": "Product, Games, Operations",
     "email": "kennard.mahib@gmail.com",
     "linkedin": "https://linkedin.com/in/kennardmahib",
-    "cv": "/kennard-mahib-cv.pdf"
+    "cv": "https://drive.google.com/file/d/1fMgmD4GvrZ4NC-ddOPu26cWVl_d72qD4/view?usp=sharing"
   },
   "root": {
-    "kind": "Folder – 4 items",
+    "kind": "Folder – 5 items",
     "summary": "PM who codes. I used to write the PRD. Now I ship the build — Swift, React, Godot — at the Apple Developer Academy in Bali.",
     "info": [
       {
@@ -40,7 +40,7 @@
         "primary": false
       },
       {
-        "label": "Download CV",
+        "label": "View CV",
         "target": "cv",
         "primary": false
       }
@@ -52,28 +52,432 @@
   },
   "tree": [
     {
-      "id": "projects",
-      "name": "Projects",
+      "id": "game-projects",
+      "name": "Game Projects",
       "type": "folder",
+      "icon": {
+        "src": "/media/game-projects/icon.webp"
+      },
       "panel": {
-        "kind": "Folder – 4 items",
-        "summary": "Two iOS apps, an event web app and a browser game.",
+        "kind": "Folder – 5 items",
+        "summary": "Live ops on Free Fire, plus AR, HTML5, and illustrated games.",
         "info": [
           {
-            "label": "Cara",
-            "value": "iOS app"
+            "label": "Free Fire",
+            "value": "Garena, live ops"
           },
           {
             "label": "Robbin",
             "value": "AR game, iOS"
           },
           {
-            "label": "Povvy",
-            "value": "Web app"
-          },
-          {
             "label": "Fira’s Pursuit",
             "value": "HTML5 game"
+          },
+          {
+            "label": "Space Opurrator",
+            "value": "Pixel game"
+          },
+          {
+            "label": "WoohooLand",
+            "value": "Illustrated game"
+          }
+        ],
+        "actions": [],
+        "media": [],
+        "background": {
+          "mode": "default"
+        }
+      },
+      "children": [
+        {
+          "id": "free-fire",
+          "name": "Free Fire",
+          "type": "folder",
+          "panel": {
+            "layout": "content",
+            "story": {
+              "headline": "Free Fire",
+              "subheadline": "Game ops for Indonesia",
+              "blocks": [
+                {
+                  "title": "The job",
+                  "body": "Product Associate on Free Fire Indonesia at Garena. Talk to players, write the spec, ship with engineering, measure — same loop, live game scale.",
+                  "imageSide": "right"
+                },
+                {
+                  "title": "What shipped",
+                  "body": "Notion ops and bots for asset publishing. FGDs and data work on new-user experience. A newbie AI-tips bot. Anti-cheat monitoring for the Indonesian community.",
+                  "imageSide": "left"
+                },
+                {
+                  "title": "Proof",
+                  "body": "Weekly QA went from 3 days to 1 (−70%). About 65% fewer human errors on the asset pipeline.",
+                  "imageSide": "right"
+                }
+              ]
+            },
+            "kind": "Document",
+            "summary": "Product Associate, Game Operation, Free Fire Indonesia at Garena. Live ops, new-user experience, and anti-cheat for the Indonesian community.",
+            "info": [
+              {
+                "label": "Role",
+                "value": "Product Associate"
+              },
+              {
+                "label": "Team",
+                "value": "Game Operation, Free Fire ID"
+              },
+              {
+                "label": "Company",
+                "value": "Garena"
+              },
+              {
+                "label": "When",
+                "value": "2024–26"
+              }
+            ],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "🎮"
+          }
+        },
+        {
+          "id": "robbin",
+          "name": "Robbin",
+          "type": "folder",
+          "icon": {
+            "src": "/media/robbin/icon.webp"
+          },
+          "panel": {
+            "layout": "content",
+            "story": {
+              "headline": "Robbin",
+              "subheadline": "Real archery in your room",
+              "blocks": [
+                {
+                  "title": "The loop",
+                  "body": "Point the phone to aim, draw an invisible bowstring with your hand, and survive an escalating horde in your own room.",
+                  "image": {
+                    "src": "/media/robbin/icon.webp",
+                    "alt": "App icon of a red apple pierced by an arrow, ringed with leaves"
+                  },
+                  "imageSide": "right"
+                }
+              ]
+            },
+            "kind": "Document",
+            "summary": "Real-world archery. Point the phone to aim, draw an invisible bowstring with your hand, and survive an escalating horde in your own room.",
+            "info": [
+              {
+                "label": "Stack",
+                "value": "ARKit, Vision, SwiftUI"
+              },
+              {
+                "label": "Loop",
+                "value": "Aim, draw, release, score"
+              },
+              {
+                "label": "Team",
+                "value": "aileen, brent, lilo, gusti, kean"
+              },
+              {
+                "label": "Status",
+                "value": "TestFlight beta"
+              }
+            ],
+            "actions": [
+              {
+                "label": "Join TestFlight",
+                "target": "url",
+                "url": "https://testflight.apple.com/join/Qn7sf9zg",
+                "primary": true
+              },
+              {
+                "label": "Learn More",
+                "target": "url",
+                "url": "https://deverman.org/archery/",
+                "primary": false
+              }
+            ],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": []
+        },
+        {
+          "id": "fira",
+          "name": "Fira’s Pursuit",
+          "type": "folder",
+          "icon": {
+            "src": "/media/fira/icon.webp"
+          },
+          "panel": {
+            "layout": "content",
+            "story": {
+              "hero": {
+                "type": "video",
+                "src": "/media/fira/demo.mp4",
+                "poster": "/media/fira/gameplay.webp",
+                "alt": "Gameplay demo of Fira’s Pursuit"
+              },
+              "headline": "Fira’s Pursuit",
+              "subheadline": "A fast auto-runner",
+              "blocks": [
+                {
+                  "title": "The run",
+                  "body": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
+                  "image": {
+                    "src": "/media/fira/gameplay.webp",
+                    "alt": "Fira as a green frog gliding between brick platforms, with a frog-form button on the right"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "How you play",
+                  "body": "Hold with the left thumb to open the form wheel. The right thumb triggers the current form’s action. The world is drawn in crayon and pencil.",
+                  "image": {
+                    "src": "/media/fira/armadillo.webp",
+                    "alt": "Fira curled into an armadillo rolling toward a log, with a roll-form button on the right"
+                  },
+                  "imageSide": "left"
+                },
+                {
+                  "title": "Logo",
+                  "body": "The wooden title sign.",
+                  "image": {
+                    "src": "/media/fira/logo.webp",
+                    "alt": "Wooden sign reading Fira’s Pursuit"
+                  },
+                  "imageSide": "right"
+                }
+              ]
+            },
+            "kind": "Document",
+            "summary": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
+            "info": [
+              {
+                "label": "Genre",
+                "value": "2D auto-runner"
+              },
+              {
+                "label": "Left thumb",
+                "value": "Hold for the form wheel"
+              },
+              {
+                "label": "Right thumb",
+                "value": "The current form’s action"
+              },
+              {
+                "label": "Art",
+                "value": "Crayon and pencil"
+              }
+            ],
+            "actions": [
+              {
+                "label": "Play on itch.io",
+                "target": "url",
+                "url": "https://seedacademy.itch.io/firas-pursuit",
+                "primary": true
+              }
+            ],
+            "media": [],
+            "background": {
+              "mode": "gradient",
+              "angle": 180,
+              "from": "#1f4a78",
+              "to": "#132436"
+            }
+          },
+          "children": [
+            {
+              "id": "fira-role",
+              "name": "Role in the project",
+              "type": "page",
+              "panel": {
+                "kind": "Document",
+                "summary": "Game Designer: the feel of transform-and-act under pressure, readable threats in each level, and the childhood-notebook framing.",
+                "info": [
+                  {
+                    "label": "Game Designer",
+                    "value": "Kennard Mahib"
+                  },
+                  {
+                    "label": "Game Artist",
+                    "value": "Danu Raditya"
+                  },
+                  {
+                    "label": "UI/UX & Art",
+                    "value": "Marleen Pangestu"
+                  },
+                  {
+                    "label": "Narrative",
+                    "value": "Anabel Oklana"
+                  },
+                  {
+                    "label": "Developers",
+                    "value": "Owen Limantoro, Mark Lorens"
+                  }
+                ],
+                "actions": [],
+                "media": [],
+                "background": {
+                  "mode": "gradient",
+                  "angle": 180,
+                  "from": "#1f4a78",
+                  "to": "#132436"
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "space-opurrator",
+          "name": "Space Opurrator",
+          "type": "folder",
+          "icon": {
+            "src": "/media/space-opurrator/icon.webp"
+          },
+          "panel": {
+            "layout": "content",
+            "story": {
+              "hero": {
+                "type": "video",
+                "src": "/media/space-opurrator/demo.mp4",
+                "poster": "/media/space-opurrator/splash.webp",
+                "alt": "Gameplay demo of Space Opurrator"
+              },
+              "headline": "Space Opurrator",
+              "subheadline": "A pixel-art space flight",
+              "blocks": [
+                {
+                  "title": "Title screen",
+                  "body": "A cat pilots a purple ship. The button says Play.",
+                  "image": {
+                    "src": "/media/space-opurrator/splash.webp",
+                    "alt": "Title screen with a cat in a purple spaceship beside the words Space Opurrator and a Play button"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Mission failed",
+                  "body": "Nod off and the run ends. The screen says you got really bored and sleepy.",
+                  "image": {
+                    "src": "/media/space-opurrator/game-over.webp",
+                    "alt": "Mission failed screen reading you got really bored and sleepy, with Play Again and Exit"
+                  },
+                  "imageSide": "left"
+                }
+              ]
+            },
+            "kind": "Document",
+            "summary": "A cat pilots a purple ship and shoots targets. Nod off, and the mission fails.",
+            "info": [
+              {
+                "label": "Art",
+                "value": "Pixel"
+              },
+              {
+                "label": "Fail state",
+                "value": "Bored and sleepy"
+              }
+            ],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": []
+        },
+        {
+          "id": "woohoo-land",
+          "name": "WoohooLand",
+          "type": "folder",
+          "icon": {
+            "src": "/media/woohoo/icon.webp"
+          },
+          "panel": {
+            "layout": "content",
+            "story": {
+              "hero": {
+                "type": "video",
+                "src": "/media/woohoo/demo.mp4",
+                "poster": "/media/woohoo/midway.webp",
+                "alt": "Demo of WoohooLand"
+              },
+              "headline": "WoohooLand",
+              "subheadline": "A hand-drawn park at night",
+              "blocks": [
+                {
+                  "title": "The midway",
+                  "body": "A ferris wheel, a Woohoo unicorn, and a crowd under the lights.",
+                  "image": {
+                    "src": "/media/woohoo/midway.webp",
+                    "alt": "Night carnival with a ferris wheel, a crowd, and a unicorn sign spelling Woohoo"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Photo frame",
+                  "body": "A frame burns in front of the wheel.",
+                  "image": {
+                    "src": "/media/woohoo/frame.webp",
+                    "alt": "A photo frame burning in front of a ferris wheel, with a wide-eyed character in the corner"
+                  },
+                  "imageSide": "left"
+                }
+              ]
+            },
+            "kind": "Document",
+            "summary": "A hand-drawn amusement park at night. Ferris wheel, a Woohoo unicorn, and a crowd on the midway.",
+            "info": [
+              {
+                "label": "Art",
+                "value": "Hand-drawn"
+              },
+              {
+                "label": "Setting",
+                "value": "A park at night"
+              }
+            ],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "software-projects",
+      "name": "Software Projects",
+      "type": "folder",
+      "icon": {
+        "src": "/media/software-projects/icon.webp"
+      },
+      "panel": {
+        "kind": "Folder – 2 items",
+        "summary": "iOS and web products.",
+        "info": [
+          {
+            "label": "Cara",
+            "value": "iOS app"
+          },
+          {
+            "label": "Povvy",
+            "value": "Web app"
           }
         ],
         "actions": [],
@@ -121,52 +525,6 @@
           "children": []
         },
         {
-          "id": "robbin",
-          "name": "Robbin",
-          "type": "folder",
-          "panel": {
-            "kind": "AR game – TestFlight",
-            "summary": "Real-world archery. Point the phone to aim, draw an invisible bowstring with your hand, and survive an escalating horde in your own room.",
-            "info": [
-              {
-                "label": "Stack",
-                "value": "ARKit, Vision, SwiftUI"
-              },
-              {
-                "label": "Loop",
-                "value": "Aim, draw, release, score"
-              },
-              {
-                "label": "Team",
-                "value": "aileen, brent, lilo, gusti, kean"
-              },
-              {
-                "label": "Status",
-                "value": "TestFlight beta"
-              }
-            ],
-            "actions": [
-              {
-                "label": "Join TestFlight",
-                "target": "url",
-                "url": "https://testflight.apple.com/join/Qn7sf9zg",
-                "primary": true
-              },
-              {
-                "label": "Learn More",
-                "target": "url",
-                "url": "https://deverman.org/archery/",
-                "primary": false
-              }
-            ],
-            "media": [],
-            "background": {
-              "mode": "default"
-            }
-          },
-          "children": []
-        },
-        {
           "id": "povvy",
           "name": "Povvy",
           "type": "folder",
@@ -198,263 +556,6 @@
             }
           },
           "children": []
-        },
-        {
-          "id": "fira",
-          "name": "Fira’s Pursuit",
-          "type": "folder",
-          "panel": {
-            "kind": "Folder – 3 items",
-            "artwork": {
-              "src": "/fira/header-wide.gif",
-              "alt": "Fira’s Pursuit title art"
-            },
-            "summary": "A fast auto-runner. Read the threat, transform into the right animal and act. Too late and the run resets. Drawn like a child’s notebook.",
-            "info": [
-              {
-                "label": "Role",
-                "value": "Game Designer"
-              },
-              {
-                "label": "Studio",
-                "value": "SeedAcademy"
-              },
-              {
-                "label": "Engine",
-                "value": "Godot, HTML5"
-              },
-              {
-                "label": "Status",
-                "value": "In development"
-              }
-            ],
-            "actions": [
-              {
-                "label": "Play on itch.io",
-                "target": "url",
-                "url": "https://seedacademy.itch.io/firas-pursuit",
-                "primary": true
-              }
-            ],
-            "media": [
-              {
-                "type": "image",
-                "src": "/fira/cover.jpg",
-                "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
-                "caption": "Cover art"
-              },
-              {
-                "type": "image",
-                "src": "/fira/shot-1.png",
-                "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
-                "caption": "Main menu"
-              }
-            ],
-            "background": {
-              "mode": "gradient",
-              "angle": 180,
-              "from": "#1f4a78",
-              "to": "#132436"
-            }
-          },
-          "children": [
-            {
-              "id": "fira-overview",
-              "name": "Overview of project",
-              "type": "page",
-              "panel": {
-                "layout": "content",
-                "story": {
-                  "hero": {
-                    "type": "image",
-                    "src": "/fira/cover.jpg",
-                    "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo"
-                  },
-                  "headline": "Fira’s Pursuit",
-                  "subheadline": "A fast auto-runner",
-                  "blocks": [
-                    {
-                      "title": "The run",
-                      "body": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
-                      "image": {
-                        "src": "/fira/header-wide.gif",
-                        "alt": "Fira, frog, rhino and armadillo cards, each with the action that form clears"
-                      },
-                      "imageSide": "right"
-                    },
-                    {
-                      "title": "How you play",
-                      "body": "Hold with the left thumb to open the form wheel. The right thumb triggers the current form’s action. The world is drawn in crayon and pencil.",
-                      "image": {
-                        "src": "/fira/shot-1.png",
-                        "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons"
-                      },
-                      "imageSide": "left"
-                    }
-                  ]
-                },
-                "kind": "Document",
-                "artwork": {
-                  "src": "/fira/header-wide.gif",
-                  "alt": "Fira’s Pursuit title art"
-                },
-                "summary": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
-                "info": [
-                  {
-                    "label": "Genre",
-                    "value": "2D auto-runner"
-                  },
-                  {
-                    "label": "Left thumb",
-                    "value": "Hold for the form wheel"
-                  },
-                  {
-                    "label": "Right thumb",
-                    "value": "The current form’s action"
-                  },
-                  {
-                    "label": "Art",
-                    "value": "Crayon and pencil"
-                  }
-                ],
-                "actions": [
-                  {
-                    "label": "Play on itch.io",
-                    "target": "url",
-                    "url": "https://seedacademy.itch.io/firas-pursuit",
-                    "primary": true
-                  }
-                ],
-                "media": [
-                  {
-                    "type": "image",
-                    "src": "/fira/cover.jpg",
-                    "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
-                    "caption": "Cover art"
-                  },
-                  {
-                    "type": "image",
-                    "src": "/fira/shot-1.png",
-                    "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
-                    "caption": "Main menu"
-                  }
-                ],
-                "background": {
-                  "mode": "gradient",
-                  "angle": 180,
-                  "from": "#1f4a78",
-                  "to": "#132436"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "fira-role",
-              "name": "Role in the project",
-              "type": "page",
-              "panel": {
-                "kind": "Document",
-                "artwork": {
-                  "src": "/fira/header-wide.gif",
-                  "alt": "Fira’s Pursuit title art"
-                },
-                "summary": "Game Designer: the feel of transform-and-act under pressure, readable threats in each level, and the childhood-notebook framing.",
-                "info": [
-                  {
-                    "label": "Game Designer",
-                    "value": "Kennard Mahib"
-                  },
-                  {
-                    "label": "Game Artist",
-                    "value": "Danu Raditya"
-                  },
-                  {
-                    "label": "UI/UX & Art",
-                    "value": "Marleen Pangestu"
-                  },
-                  {
-                    "label": "Narrative",
-                    "value": "Anabel Oklana"
-                  },
-                  {
-                    "label": "Developers",
-                    "value": "Owen Limantoro, Mark Lorens"
-                  }
-                ],
-                "actions": [],
-                "media": [
-                  {
-                    "type": "image",
-                    "src": "/fira/cover.jpg",
-                    "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
-                    "caption": "Cover art"
-                  },
-                  {
-                    "type": "image",
-                    "src": "/fira/shot-1.png",
-                    "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
-                    "caption": "Main menu"
-                  }
-                ],
-                "background": {
-                  "mode": "gradient",
-                  "angle": 180,
-                  "from": "#1f4a78",
-                  "to": "#132436"
-                }
-              },
-              "children": []
-            },
-            {
-              "id": "fira-try",
-              "name": "Try the game!",
-              "type": "link",
-              "url": "https://seedacademy.itch.io/firas-pursuit",
-              "panel": {
-                "kind": "Web link – itch.io",
-                "artwork": {
-                  "src": "/fira/header-wide.gif",
-                  "alt": "Fira’s Pursuit title art"
-                },
-                "summary": "Runs in the browser. Best on a phone or tablet with both thumbs.",
-                "info": [
-                  {
-                    "label": "Where",
-                    "value": "seedacademy.itch.io"
-                  }
-                ],
-                "actions": [
-                  {
-                    "label": "Play on itch.io",
-                    "target": "url",
-                    "url": "https://seedacademy.itch.io/firas-pursuit",
-                    "primary": true
-                  }
-                ],
-                "media": [
-                  {
-                    "type": "image",
-                    "src": "/fira/cover.jpg",
-                    "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo",
-                    "caption": "Cover art"
-                  },
-                  {
-                    "type": "image",
-                    "src": "/fira/shot-1.png",
-                    "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons",
-                    "caption": "Main menu"
-                  }
-                ],
-                "background": {
-                  "mode": "gradient",
-                  "angle": 180,
-                  "from": "#1f4a78",
-                  "to": "#132436"
-                }
-              },
-              "children": []
-            }
-          ]
         }
       ]
     },
@@ -464,15 +565,11 @@
       "type": "folder",
       "panel": {
         "kind": "Folder",
-        "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product, now building the thing myself. Direct, technical, no padding.",
+        "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product, now building the thing myself. Talk to users, write the spec, ship with engineering, measure — same loop at every stop.",
         "info": [
           {
             "label": "Full name",
             "value": "Kennard Mahib Bariumanto"
-          },
-          {
-            "label": "Now",
-            "value": "Apple Developer Academy"
           },
           {
             "label": "Stack",
@@ -481,40 +578,7 @@
           {
             "label": "Next",
             "value": "Fully funded master’s"
-          }
-        ],
-        "actions": [
-          {
-            "label": "Get in Touch",
-            "target": "email",
-            "primary": true
           },
-          {
-            "label": "LinkedIn",
-            "target": "linkedin",
-            "primary": false
-          },
-          {
-            "label": "Download CV",
-            "target": "cv",
-            "primary": false
-          }
-        ],
-        "media": [],
-        "background": {
-          "mode": "default"
-        }
-      },
-      "children": []
-    },
-    {
-      "id": "background",
-      "name": "Background",
-      "type": "folder",
-      "panel": {
-        "kind": "Folder",
-        "summary": "Talk to users, write the spec, ship with engineering, measure. Same loop at every stop.",
-        "info": [
           {
             "label": "2026–now",
             "value": "Apple Developer Academy, iOS"
@@ -546,7 +610,84 @@
           "mode": "default"
         }
       },
-      "children": []
+      "children": [
+        {
+          "id": "untitled-page",
+          "name": "Tech & Game Background",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "🖥️"
+          }
+        },
+        {
+          "id": "untitled-page-3",
+          "name": "Education & Freelance",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "👨‍🏫"
+          }
+        },
+        {
+          "id": "untitled-page-4",
+          "name": "Studies",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "📚"
+          }
+        },
+        {
+          "id": "untitled-page-2",
+          "name": "Out Of Office (OOO) ",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "✈️"
+          }
+        }
+      ]
     },
     {
       "id": "achievements",
@@ -586,6 +727,54 @@
           }
         ],
         "actions": [],
+        "media": [],
+        "background": {
+          "mode": "default"
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "type": "folder",
+      "icon": {
+        "src": "/media/contact/icon.webp"
+      },
+      "panel": {
+        "kind": "Folder",
+        "summary": "Email, LinkedIn, or the CV.",
+        "info": [
+          {
+            "label": "Email",
+            "value": "kennard.mahib@gmail.com"
+          },
+          {
+            "label": "LinkedIn",
+            "value": "kennardmahib"
+          },
+          {
+            "label": "Open to",
+            "value": "Freelance web and iOS"
+          }
+        ],
+        "actions": [
+          {
+            "label": "Get in Touch",
+            "target": "email",
+            "primary": true
+          },
+          {
+            "label": "LinkedIn",
+            "target": "linkedin",
+            "primary": false
+          },
+          {
+            "label": "View CV",
+            "target": "cv",
+            "primary": false
+          }
+        ],
         "media": [],
         "background": {
           "mode": "default"

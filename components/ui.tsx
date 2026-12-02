@@ -99,7 +99,7 @@ export function PlaceholderShot({
 
 export function DownloadCv() {
   return (
-    <a className="btn-ghost" href="/kennard-mahib-cv.pdf">
+    <a className="btn-ghost" href="https://drive.google.com/file/d/1fMgmD4GvrZ4NC-ddOPu26cWVl_d72qD4/view?usp=sharing" target="_blank" rel="noopener noreferrer">
       <IconDownload />
       Download CV
     </a>

@@ -47,3 +47,7 @@ next-env.d.ts
 /content/draft.json
 /content/*.tmp
 /content/versions/*.tmp
+
+# CV is a Drive link, never a file in this repo
+/public/kennard-mahib-cv.pdf
+/context/kennard-mahib-cv.pdf

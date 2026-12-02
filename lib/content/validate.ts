@@ -1,4 +1,4 @@
-import { embedSrc } from "./helpers";
+import { embedSrc, glyphProblem } from "./helpers";
 import type { Panel, SiteContent, TreeNode } from "./types";
 
 /* ---------- Structure: run on every save so bad data never reaches disk ---------- */
@@ -96,7 +96,15 @@ function checkNode(n: unknown, path: string, depth: number): void {
   str(n.url, `${path}.url`, true);
   if (n.icon !== undefined) {
     if (!isObj(n.icon)) throw new ShapeError(`${path}.icon is invalid`);
-    str(n.icon.src, `${path}.icon.src`);
+    const hasSrc = n.icon.src !== undefined;
+    const hasGlyph = n.icon.glyph !== undefined;
+    if (hasSrc === hasGlyph) throw new ShapeError(`${path}.icon needs an image or one symbol`);
+    if (hasSrc) str(n.icon.src, `${path}.icon.src`);
+    if (hasGlyph) {
+      str(n.icon.glyph, `${path}.icon.glyph`);
+      const problem = glyphProblem(n.icon.glyph as string);
+      if (problem) throw new ShapeError(`${path}.icon: ${problem}`);
+    }
   }
   checkPanel(n.panel, `${path}.panel`);
   const kids = arr(n.children, `${path}.children`);
