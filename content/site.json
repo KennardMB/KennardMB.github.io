@@ -564,12 +564,16 @@
       "name": "About Me",
       "type": "folder",
       "panel": {
-        "kind": "Folder",
-        "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product, now building the thing myself. Talk to users, write the spec, ship with engineering, measure — same loop at every stop.",
+        "kind": "Folder – 4 items",
+        "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product — Vidio, Tiket.com, then Free Fire Indonesia at Garena — now building the thing myself at the Apple Developer Academy. Talk to users, write the spec, ship with engineering, measure — same loop at every stop.",
         "info": [
           {
             "label": "Full name",
             "value": "Kennard Mahib Bariumanto"
+          },
+          {
+            "label": "Based in",
+            "value": "Kuta, Bali"
           },
           {
             "label": "Stack",
@@ -581,7 +585,7 @@
           },
           {
             "label": "2026–now",
-            "value": "Apple Developer Academy, iOS"
+            "value": "Apple Developer Academy — Game Designer, PM, iOS"
           },
           {
             "label": "2024–26",
@@ -616,8 +620,56 @@
           "name": "Tech & Game Background",
           "type": "page",
           "panel": {
+            "layout": "content",
+            "story": {
+              "hero": {
+                "type": "image",
+                "src": "/media/about/placeholder.webp",
+                "alt": "Placeholder — replace with a photo or still from your work"
+              },
+              "headline": "Tech & Game Background",
+              "subheadline": "PM who codes — Free Fire ops to Academy builds",
+              "blocks": [
+                {
+                  "title": "Garena · Free Fire Indonesia",
+                  "body": "Product Associate, Game Operation. Notion workflows and AI bots that cut weekly QA from 3 days to 1 (−66%), ~65% fewer human errors on the asset pipeline. FGDs and research on new-user retention. End-to-end QA on up to 150 in-game assets a week.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — Free Fire / Garena work photo or asset still"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Apple Developer Academy",
+                  "body": "Game designer, product manager, and iOS developer in Bali. Stack: Swift / SwiftUI, React, Godot. Robbin — AR + Vision archery, showcased at IGDE 2026. With a team of six: Fira’s Pursuit, Space Opurrator, and WoohooLand — Compfest 2026 finalist.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — Academy, Robbin, or team build photo"
+                  },
+                  "imageSide": "left"
+                },
+                {
+                  "title": "Before that",
+                  "body": "Tiket.com PM Intern: homepage and campaign CTR (+3%, Rp 7.8B through landing pages), internal tools for A/B testing. Vidio PM Intern: 8+ products including referral, CTA, and gamification.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — Tiket.com or Vidio era photo"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "[TODO] Why ship",
+                  "body": "One sentence on why you moved from writing PRDs to shipping builds — e.g. the first time shipping code felt better than handing off a spec.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — a still that shows you building, not presenting"
+                  },
+                  "imageSide": "left"
+                }
+              ]
+            },
             "kind": "Document",
-            "summary": "",
+            "summary": "From Free Fire ops at Garena to shipping games and iOS at the Apple Developer Academy. Same loop: talk to users, write the spec, ship, measure.",
             "info": [],
             "actions": [],
             "media": [],
@@ -635,8 +687,56 @@
           "name": "Education & Freelance",
           "type": "page",
           "panel": {
+            "layout": "content",
+            "story": {
+              "hero": {
+                "type": "image",
+                "src": "/media/about/placeholder.webp",
+                "alt": "Placeholder — replace with campus, Melburne, or studio photo"
+              },
+              "headline": "Education & Freelance",
+              "subheadline": "ITS · Monash IISMA · open to scoped work",
+              "blocks": [
+                {
+                  "title": "Degree",
+                  "body": "BSc Information Systems at ITS Surabaya, 2019–2024. GPA 3.74/4.00.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — ITS campus or graduation photo"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Exchange",
+                  "body": "Monash University, Melbourne under IISMA, Jul–Nov 2022. GPA 3.50, High Distinction.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — Monash / Melbourne exchange photo"
+                  },
+                  "imageSide": "left"
+                },
+                {
+                  "title": "What’s next",
+                  "body": "IELTS 8.5 in hand. Applying for fully funded international master’s programs. [TODO: name the target field and countries — e.g. HCI / product / game tech · AU / EU / US.]",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — study or application context photo"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Freelance",
+                  "body": "Open when the scope is clear — web, iOS, and scoped product work. [TODO: list 2–3 offer types you’d actually take, with a rough scope example each — e.g. “landing page + CMS handoff,” “SwiftUI MVP,” “voiceover for a product video.” Drop anything you don’t want.]",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — a shipped freelance deliverable still"
+                  },
+                  "imageSide": "left"
+                }
+              ]
+            },
             "kind": "Document",
-            "summary": "",
+            "summary": "ITS Information Systems (GPA 3.74), Monash IISMA exchange (High Distinction), IELTS 8.5. Master’s applications and freelance when scope is clear.",
             "info": [],
             "actions": [],
             "media": [],
@@ -654,8 +754,65 @@
           "name": "Studies",
           "type": "page",
           "panel": {
+            "layout": "content",
+            "story": {
+              "hero": {
+                "type": "image",
+                "src": "/media/about/placeholder.webp",
+                "alt": "Placeholder — replace with TEDx, MUN, or alumni event photo"
+              },
+              "headline": "Studies",
+              "subheadline": "Scholarships, leadership, and what came of them",
+              "blocks": [
+                {
+                  "title": "Monash · IISMA",
+                  "body": "Courses: Leadership Principles and Practices, Organisations and Society, Managing Intercultural Communication, Media Foundation. Built a platform that connected 1500+ students to scholarship awardees for knowledge transfer.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — Monash or IISMA cohort photo"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "At ITS",
+                  "body": "TEDxITS local speaker (2023). XL Future Leaders by XL Axiata — 190 of 41,000+. Singapore MUN 2021 award. Most Outstanding Delegate, Ethics MUN 2021. International Summit Scholarship. Featured in Kumparan and Jawa Pos.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — TEDxITS or award moment"
+                  },
+                  "imageSide": "left"
+                },
+                {
+                  "title": "Leadership",
+                  "body": "President, ITS Model United Nations Club — 47 staff across six departments, 19 programs, 40+ national and international awards. Community Engagement Director, IISMA Alumni Club — 4500+ alumni, events across 23 cities, 1000+ gathered.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — MUN or IISMA alumni event"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Certificates",
+                  "body": "AWS Cloud Computing Graduate. SAP Introduction S/4HANA.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — certificate or badge still (optional)"
+                  },
+                  "imageSide": "left"
+                },
+                {
+                  "title": "[TODO] Toward",
+                  "body": "One sentence on what you’re studying toward next — master’s focus, research interest, or the problem space you want depth in.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — image for where you’re headed next"
+                  },
+                  "imageSide": "right"
+                }
+              ]
+            },
             "kind": "Document",
-            "summary": "",
+            "summary": "IISMA at Monash, TEDxITS, XL Future Leaders, MUN leadership, IISMA alumni community work.",
             "info": [],
             "actions": [],
             "media": [],
@@ -673,8 +830,65 @@
           "name": "Out Of Office (OOO)",
           "type": "page",
           "panel": {
+            "layout": "content",
+            "story": {
+              "hero": {
+                "type": "image",
+                "src": "/media/about/placeholder.webp",
+                "alt": "Placeholder — replace with a personal photo from Bali or Jakarta"
+              },
+              "headline": "Out Of Office",
+              "subheadline": "What isn’t on the CV",
+              "blocks": [
+                {
+                  "title": "Home base",
+                  "body": "Grew up in Jakarta. Live in Kuta, Bali.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — Jakarta or Kuta life photo"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "[TODO] Weekend",
+                  "body": "What a good weekend in Bali or Jakarta actually looks like — specific, not generic.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — a real weekend moment"
+                  },
+                  "imageSide": "left"
+                },
+                {
+                  "title": "[TODO] Hobby",
+                  "body": "One thing you do weekly: games you play, sport, music, film, cooking. Name it.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — hobby in action"
+                  },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "[TODO] Away",
+                  "body": "A travel or community thing you’re proud of outside work.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — travel or community still"
+                  },
+                  "imageSide": "left"
+                },
+                {
+                  "title": "[TODO] Recharge",
+                  "body": "How you reset before a hard week. Keep the voice direct — no “passionate about.” Skip anything you wouldn’t say to a hiring manager. Optional side craft (voiceover, writing) can live here too.",
+                  "image": {
+                    "src": "/media/about/placeholder.webp",
+                    "alt": "Placeholder — how you recharge"
+                  },
+                  "imageSide": "right"
+                }
+              ]
+            },
             "kind": "Document",
-            "summary": "",
+            "summary": "Jakarta-born, based in Kuta. Personal beats still to fill in.",
             "info": [],
             "actions": [],
             "media": [],
@@ -707,7 +921,7 @@
           },
           {
             "label": "ITS GPA",
-            "value": "3.83/4.00"
+            "value": "3.74/4.00"
           },
           {
             "label": "IISMA, Monash",

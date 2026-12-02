@@ -834,8 +834,13 @@ button {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 0.75rem;
-  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--separator);
+  background: #fff;
   -webkit-user-drag: none;
+}
+
+.content-hero.is-image img {
+  background: #fff;
 }
 
 /* ---------- Narrow screens: stack the preview under the outline ---------- */
