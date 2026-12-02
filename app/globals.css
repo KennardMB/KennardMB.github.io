@@ -753,7 +753,7 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem 2rem;
-  align-items: center;
+  align-items: start;
 }
 
 .content-block.is-text {
