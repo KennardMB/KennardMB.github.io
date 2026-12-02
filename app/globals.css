@@ -216,20 +216,6 @@ button {
   outline: none;
 }
 
-.finder.is-open .root-folder::after {
-  content: "";
-  position: absolute;
-  /* Same x as the trunk below (folder center .. +1px). Runs from the bottom of
-     the folder art (~0.3125rem above the img edge) to the img edge, where the tree
-     begins, so it meets the first elbow without overlapping it. */
-  left: 50%;
-  top: calc(100% - 0.6875rem);
-  width: 1px;
-  height: 0.3125rem;
-  background: var(--tree-line);
-  pointer-events: none;
-}
-
 /* Onboard: giant folder centered, behaves like a Finder icon */
 
 .finder.is-onboard {
@@ -294,9 +280,6 @@ button {
 /* ---------- Outline view ---------- */
 
 .tree {
-  --elbow: 2rem;
-  --radius: 1rem;
-  --row-mid: 1.625rem;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -310,74 +293,14 @@ button {
 
 .finder-main > .tree {
   margin-left: 2.25rem;
-  /* Reads as one Finder column rather than a full-bleed list */
-  max-width: 35rem;
-}
-
-.branch-clip {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.42s var(--ease);
-}
-
-.branch-clip.is-open {
-  grid-template-rows: 1fr;
-}
-
-.branch-clip-inner {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.tree-item > .branch-clip > .branch-clip-inner > .branch {
-  margin-left: 1.125rem;
-  padding-top: 0.5rem;
 }
 
 .tree-item {
   position: relative;
-  padding-left: var(--elbow);
 }
 
 .tree-item:focus-visible {
   outline: none;
-}
-
-/* Rounded L from the parent trunk into this row */
-.tree-item::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--elbow);
-  height: var(--row-mid);
-  border-left: 1px solid var(--tree-line);
-  border-bottom: 1px solid var(--tree-line);
-  border-bottom-left-radius: var(--radius);
-  pointer-events: none;
-}
-
-/* Keep the trunk going for every sibling except the last. Starts where the
-   elbow's straight edge turns into its curve, so the trunk has no notch. */
-.tree-item:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(var(--row-mid) - var(--radius));
-  bottom: 0;
-  border-left: 1px solid var(--tree-line);
-  pointer-events: none;
-}
-
-.tree-item > .branch-clip > .branch-clip-inner > .branch::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1px;
-  height: 0.5rem;
-  background: var(--tree-line);
-  pointer-events: none;
 }
 
 .tree-row {
@@ -385,41 +308,17 @@ button {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  width: calc(100% + 0.25rem);
+  /* Margin (not padding) so selection bg starts at the folder, not over the SVG lines. */
+  width: calc(100% - var(--bm-indent, 40px));
   min-height: 3.25rem;
+  margin-left: var(--bm-indent, 40px);
   padding: 0.25rem 0.75rem 0.25rem 0.25rem;
-  margin-left: -0.25rem;
   border-radius: 0.625rem;
   font-size: 1.0625rem;
   line-height: 1.375rem;
   letter-spacing: -0.022em;
   color: var(--label);
-}
-
-/* Bridge from the bottom of the folder art down to the child trunk, so parent
-   and children read as one connected line. Lives on the row because
-   .branch-clip-inner clips anything drawn above the child list.
-   Folder is 2.25rem, centered in the row; its opaque art ends ~0.9375rem below center. */
-.tree-row::after {
-  content: "";
-  position: absolute;
-  left: 1.375rem; /* 0.25rem row padding + half the 2.25rem icon */
-  top: calc(50% + 0.9375rem);
-  bottom: 0;
-  width: 1px;
-  background: var(--tree-line);
-  opacity: 0;
-  transition: opacity 0.2s var(--ease);
-  pointer-events: none;
-}
-
-.tree-item[aria-expanded="true"] > .tree-row::after {
-  opacity: 1;
-}
-
-/* On the accent fill the gray line vanishes, so lift it */
-.tree:focus-within .tree-row.is-selected::after {
-  background: rgba(255, 255, 255, 0.55);
+  box-sizing: border-box;
 }
 
 /* Selection: accent when the outline has focus, gray when it doesn't (key vs. inactive) */
