@@ -55,6 +55,9 @@
       "id": "game-projects",
       "name": "Game Projects",
       "type": "folder",
+      "icon": {
+        "src": "/media/game-projects/icon.webp"
+      },
       "panel": {
         "kind": "Folder – 5 items",
         "summary": "Live ops on Free Fire, plus AR, HTML5, and illustrated games.",
@@ -211,6 +214,9 @@
           "id": "fira",
           "name": "Fira’s Pursuit",
           "type": "folder",
+          "icon": {
+            "src": "/media/fira/icon.webp"
+          },
           "panel": {
             "layout": "content",
             "story": {
@@ -487,6 +493,9 @@
       "id": "software-projects",
       "name": "Software Projects",
       "type": "folder",
+      "icon": {
+        "src": "/media/software-projects/icon.webp"
+      },
       "panel": {
         "kind": "Folder – 2 items",
         "summary": "iOS and web products.",
@@ -636,6 +645,9 @@
       "id": "contact",
       "name": "Contact",
       "type": "folder",
+      "icon": {
+        "src": "/media/contact/icon.webp"
+      },
       "panel": {
         "kind": "Folder",
         "summary": "Email, LinkedIn, or the CV.",
