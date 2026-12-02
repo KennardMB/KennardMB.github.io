@@ -1,21 +1,237 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T16:55:00.000Z",
+  "generatedAt": "2026-12-02T17:31:01.000Z",
   "title": "Design System: Kennard Mahib Portfolio",
   "extensions": {
     "colorMeta": {
-      "desk": { "role": "neutral", "displayName": "Desk", "canonical": "#2c2c2e" },
-      "preview": { "role": "neutral", "displayName": "Preview Pane", "canonical": "#1e1e1e" },
-      "accent": { "role": "primary", "displayName": "System Blue", "canonical": "#0a84ff" },
-      "accent-fill": { "role": "primary", "displayName": "Accent Fill", "canonical": "#0071e3" },
-      "selection": { "role": "primary", "displayName": "Selection", "canonical": "#0058d0" },
-      "tree-line": { "role": "neutral", "displayName": "Tree Line", "canonical": "#565658" }
+      "desk": {
+        "role": "neutral",
+        "displayName": "Desk",
+        "canonical": "#2c2c2e",
+        "tonalRamp": [
+          "#121214",
+          "#1c1c1e",
+          "#2c2c2e",
+          "#3a3a3c",
+          "#48484a",
+          "#636366",
+          "#8e8e93",
+          "#ebebf0"
+        ]
+      },
+      "preview": {
+        "role": "neutral",
+        "displayName": "Preview Pane",
+        "canonical": "#1e1e1e",
+        "tonalRamp": [
+          "#0c0c0c",
+          "#141414",
+          "#1e1e1e",
+          "#2a2a2a",
+          "#3a3a3a",
+          "#525252",
+          "#7a7a7a",
+          "#e5e5e5"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Label",
+        "canonical": "rgba(255, 255, 255, 0.85)",
+        "tonalRamp": [
+          "#2a2a2c",
+          "#3f3f42",
+          "#5c5c60",
+          "#7a7a7e",
+          "#9a9a9e",
+          "#b8b8bc",
+          "#d6d6d8",
+          "#f2f2f3"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Label",
+        "canonical": "rgba(255, 255, 255, 0.55)",
+        "tonalRamp": [
+          "#2a2a2c",
+          "#3a3a3c",
+          "#4e4e52",
+          "#66666a",
+          "#808084",
+          "#9e9ea2",
+          "#c0c0c4",
+          "#e6e6e8"
+        ]
+      },
+      "tertiary": {
+        "role": "neutral",
+        "displayName": "Tertiary Label",
+        "canonical": "rgba(255, 255, 255, 0.25)",
+        "tonalRamp": [
+          "#2a2a2c",
+          "#343436",
+          "#424246",
+          "#525256",
+          "#66666a",
+          "#7e7e82",
+          "#a0a0a4",
+          "#d0d0d2"
+        ]
+      },
+      "separator": {
+        "role": "neutral",
+        "displayName": "Separator",
+        "canonical": "rgba(255, 255, 255, 0.1)",
+        "tonalRamp": [
+          "#2a2a2c",
+          "#303032",
+          "#38383a",
+          "#424244",
+          "#505052",
+          "#666668",
+          "#8a8a8c",
+          "#c8c8ca"
+        ]
+      },
+      "tree-line": {
+        "role": "neutral",
+        "displayName": "Tree Line",
+        "canonical": "#565658",
+        "tonalRamp": [
+          "#1c1c1e",
+          "#2c2c2e",
+          "#3a3a3c",
+          "#48484a",
+          "#565658",
+          "#6e6e70",
+          "#8e8e90",
+          "#d0d0d2"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "System Blue",
+        "canonical": "#0a84ff",
+        "tonalRamp": [
+          "#00254d",
+          "#003d80",
+          "#0055b3",
+          "#0071e3",
+          "#0a84ff",
+          "#409cff",
+          "#70b8ff",
+          "#cce6ff"
+        ]
+      },
+      "accent-fill": {
+        "role": "primary",
+        "displayName": "Accent Fill",
+        "canonical": "#0071e3",
+        "tonalRamp": [
+          "#001f40",
+          "#003366",
+          "#004d99",
+          "#0066cc",
+          "#0071e3",
+          "#1a8cff",
+          "#66b3ff",
+          "#cce0ff"
+        ]
+      },
+      "selection": {
+        "role": "primary",
+        "displayName": "Selection",
+        "canonical": "#0058d0",
+        "tonalRamp": [
+          "#001a3d",
+          "#002e6b",
+          "#004299",
+          "#0058d0",
+          "#1a6fe0",
+          "#4d94eb",
+          "#8fb8f5",
+          "#d6e6fc"
+        ]
+      },
+      "selection-inactive": {
+        "role": "neutral",
+        "displayName": "Inactive Selection",
+        "canonical": "rgba(255, 255, 255, 0.1)",
+        "tonalRamp": [
+          "#2a2a2c",
+          "#303032",
+          "#38383a",
+          "#424244",
+          "#505052",
+          "#666668",
+          "#8a8a8c",
+          "#c8c8ca"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Control Fill",
+        "canonical": "rgba(255, 255, 255, 0.1)",
+        "tonalRamp": [
+          "#2a2a2c",
+          "#303032",
+          "#38383a",
+          "#424244",
+          "#505052",
+          "#666668",
+          "#8a8a8c",
+          "#c8c8ca"
+        ]
+      },
+      "fill-hover": {
+        "role": "neutral",
+        "displayName": "Control Fill Hover",
+        "canonical": "rgba(255, 255, 255, 0.15)",
+        "tonalRamp": [
+          "#2a2a2c",
+          "#323234",
+          "#3c3c3e",
+          "#48484a",
+          "#58585a",
+          "#707072",
+          "#949496",
+          "#d0d0d2"
+        ]
+      },
+      "focus-ring": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "rgba(10, 132, 255, 0.5)",
+        "tonalRamp": [
+          "#00254d",
+          "#003d80",
+          "#0055b3",
+          "#0a84ff",
+          "#409cff",
+          "#70b8ff",
+          "#a8d4ff",
+          "#e0f0ff"
+        ]
+      }
     },
     "typographyMeta": {
-      "body": { "displayName": "Body / UI", "purpose": "Tree labels, chrome, default reading size." },
-      "headline": { "displayName": "Content Headline", "purpose": "Story pane titles." },
-      "title": { "displayName": "Hero Title", "purpose": "Name under the root folder." },
-      "label": { "displayName": "Meta Label", "purpose": "Preview information and media headers." }
+      "body": {
+        "displayName": "Body / UI",
+        "purpose": "Tree labels, chrome, and default reading size on the Finder desk."
+      },
+      "title": {
+        "displayName": "Hero Title",
+        "purpose": "Name stack under the root folder; onboard scales to 1.75rem, name span uses weight 590."
+      },
+      "headline": {
+        "displayName": "Content Headline",
+        "purpose": "Story pane titles in the content column."
+      },
+      "label": {
+        "displayName": "Meta Label",
+        "purpose": "Preview information headers and compact meta rows."
+      }
     },
     "shadows": [
       {
@@ -26,29 +242,67 @@
       {
         "name": "row-folder-drop",
         "value": "drop-shadow(0 0.25rem 0.5rem rgba(0, 0, 0, 0.28))",
-        "purpose": "Outline row icons."
+        "purpose": "Outline row folder icons."
+      },
+      {
+        "name": "media-frame",
+        "value": "0 0 0 1px rgba(255, 255, 255, 0.08)",
+        "purpose": "Hairline frame on media figures."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Default CSS easing for Finder transitions."
+        "purpose": "Default CSS easing for Finder transitions (--ease)."
       },
       {
         "name": "folder-flip",
-        "value": "GSAP Flip ~0.55s power2.inOut",
-        "purpose": "Onboard folder size/position morph."
+        "value": "GSAP Flip 0.55s power2.inOut",
+        "purpose": "Onboard \u2194 open folder size/position morph."
+      },
+      {
+        "name": "chrome-fade",
+        "value": "GSAP opacity 0.28s",
+        "purpose": "Tree/preview chrome fade after folder Flip settles."
       },
       {
         "name": "branch-fold",
-        "value": "grid-template-rows 500ms",
-        "purpose": "Nested folder expand/collapse."
+        "value": "grid-template-rows 500ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Nested folder expand/collapse (--bm-fold)."
+      },
+      {
+        "name": "branch-draw",
+        "value": "650ms",
+        "purpose": "SVG branch path draw-in (--bm-draw)."
+      },
+      {
+        "name": "grid-columns",
+        "value": "grid-template-columns 0.4s var(--ease)",
+        "purpose": "Media pane track open/close."
       }
     ],
     "breakpoints": [
-      { "name": "pane-slim", "value": "1279px" },
-      { "name": "stack", "value": "1023px" }
+      {
+        "name": "pane-slim",
+        "value": "1279px",
+        "purpose": "Side panes lock to 17.5rem; main padding tightens."
+      },
+      {
+        "name": "stack",
+        "value": "1023px",
+        "purpose": "Columns stack; media becomes a horizontal snap strip."
+      },
+      {
+        "name": "fluid-root-start",
+        "value": "1512px",
+        "purpose": "Root font-size begins scaling above 100%."
+      },
+      {
+        "name": "fluid-root-cap",
+        "value": "2560px",
+        "purpose": "Root font-size caps at 135%."
+      }
     ]
   },
   "components": [
@@ -56,32 +310,77 @@
       "name": "Primary Push Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Filled macOS-style pill for primary actions (email, Play, etc.).",
-      "html": "<a class=\"push-button is-default\" href=\"mailto:kennard.mahib@gmail.com\">Get in Touch</a>",
-      "css": ".push-button.is-default { background: var(--accent-fill); color: #fff; min-height: 2rem; padding: 0 0.875rem; border-radius: 62.4375rem; }"
+      "description": "Filled macOS-style capsule for primary actions (email, Play, external confirms).",
+      "html": "<a class=\"ds-push-primary\" href=\"mailto:kennard.mahib@gmail.com\">Get in Touch</a>",
+      "css": ".ds-push-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 2rem; padding: 0 0.875rem; border-radius: 62.4375rem; background: var(--accent-fill); color: #fff; font-family: var(--font-ui); font-size: 0.875rem; line-height: 1.125rem; letter-spacing: -0.016em; font-weight: 500; text-decoration: none; white-space: nowrap; border: 0; cursor: default; transition: background-color 0.15s var(--ease), filter 0.15s var(--ease); } .ds-push-primary:hover { filter: brightness(1.08); } .ds-push-primary:active { filter: brightness(0.85); } .ds-push-primary:focus-visible { outline: 0.1875rem solid var(--focus-ring); outline-offset: 1px; }"
+    },
+    {
+      "name": "Secondary Push Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Translucent fill capsule for secondary actions (LinkedIn, CV, Open).",
+      "html": "<a class=\"ds-push-secondary\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-push-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 2rem; padding: 0 0.875rem; border-radius: 62.4375rem; background: var(--fill); color: var(--label); font-family: var(--font-ui); font-size: 0.875rem; line-height: 1.125rem; letter-spacing: -0.016em; font-weight: 500; text-decoration: none; white-space: nowrap; border: 0; cursor: default; transition: background-color 0.15s var(--ease), filter 0.15s var(--ease); } .ds-push-secondary:hover { background: var(--fill-hover); } .ds-push-secondary:active { filter: brightness(0.85); } .ds-push-secondary:focus-visible { outline: 0.1875rem solid var(--focus-ring); outline-offset: 1px; }"
     },
     {
       "name": "Outline Tree Row",
       "kind": "nav",
       "refersTo": "tree-row-selected",
-      "description": "Finder outline row with selection and disclosure.",
-      "html": "<li role=\"treeitem\" class=\"tree-item\"><div class=\"tree-row is-selected\"><span class=\"tree-label\">Game Projects</span></div></li>",
-      "css": ".tree:focus-within .tree-row.is-selected { background: var(--selection); color: #fff; }"
+      "description": "Finder outline row: accent selection when the tree has focus, inactive gray when not.",
+      "html": "<div class=\"ds-tree\" tabindex=\"0\"><div class=\"ds-tree-row is-selected\"><span class=\"ds-tree-label\">Game Projects</span></div></div>",
+      "css": ".ds-tree { font-family: var(--font-ui); color: var(--label); } .ds-tree-row { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.25rem 0.75rem 0.25rem 0.25rem; border-radius: 0.625rem; font-size: 1.0625rem; line-height: 1.375rem; letter-spacing: -0.022em; box-sizing: border-box; } .ds-tree-row.is-selected { background: var(--selection-inactive); } .ds-tree:focus-within .ds-tree-row.is-selected { background: var(--selection); color: #fff; } .ds-tree-row:focus-visible { outline: 0.1875rem solid var(--focus-ring); outline-offset: -1px; } .ds-tree-label { min-width: 0; }"
+    },
+    {
+      "name": "Preview Pane",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Sticky detail column: artwork stage, name, kind, summary, Information rows, actions.",
+      "html": "<aside class=\"ds-preview\"><div class=\"ds-preview-stage\"><div class=\"ds-preview-folder\" aria-hidden=\"true\"></div></div><div class=\"ds-preview-name\">Robbin</div><div class=\"ds-preview-kind\">Game \u2014 Godot</div><p class=\"ds-preview-summary\">A short summary of the selected item.</p><dl class=\"ds-info-row\"><dt>Kind</dt><dd>Folder</dd></dl></aside>",
+      "css": ".ds-preview { background: var(--preview); color: var(--label); font-family: var(--font-ui); padding: 1.75rem 1.375rem 2rem; border-left: 1px solid var(--separator); } .ds-preview-stage { width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; margin-bottom: 1.125rem; } .ds-preview-folder { width: 5rem; height: 4rem; border-radius: 0.5rem; background: linear-gradient(180deg, #5ac8fa, #0a84ff); filter: drop-shadow(0 0.625rem 1.125rem rgba(0, 0, 0, 0.35)); } .ds-preview-name { font-size: 1.0625rem; line-height: 1.375rem; letter-spacing: -0.022em; font-weight: 590; } .ds-preview-kind { margin-top: 0.125rem; font-size: 0.75rem; line-height: 1rem; color: var(--secondary); } .ds-preview-summary { margin-top: 0.875rem; font-size: 0.875rem; line-height: 1.25rem; } .ds-info-row { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.375rem; padding: 0.4375rem 0; border-top: 1px solid var(--separator); font-size: 0.8125rem; } .ds-info-row dt { color: var(--secondary); } .ds-info-row dd { margin: 0; color: var(--label); }"
+    },
+    {
+      "name": "Content Hero",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Wide story hero media with ~0.85rem corners and 2.35:1 cinematic crop.",
+      "html": "<div class=\"ds-content-hero\"><div class=\"ds-content-hero-media\" role=\"img\" aria-label=\"Story hero\"></div></div>",
+      "css": ".ds-content-hero { margin: 0; border-radius: 0.85rem; overflow: hidden; background: #000; } .ds-content-hero-media { display: block; width: 100%; aspect-ratio: 2.35 / 1; background: linear-gradient(135deg, #1e1e1e, #0058d0 60%, #0a84ff); }"
+    },
+    {
+      "name": "Content Headline",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Story pane title + secondary deck used in the content column head.",
+      "html": "<div class=\"ds-content-titles\"><h2>Fira\u2019s Pursuit</h2><p>A short deck for the story.</p></div>",
+      "css": ".ds-content-titles { font-family: var(--font-ui); color: var(--label); } .ds-content-titles h2 { margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 650; letter-spacing: -0.024em; } .ds-content-titles p { margin: 0.2rem 0 0; color: var(--secondary); font-size: 1rem; line-height: 1.35; }"
+    },
+    {
+      "name": "Media Frame",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Media-column figure with soft corner radius and hairline white frame.",
+      "html": "<figure class=\"ds-media-item\"><div class=\"ds-media-frame\" role=\"img\" aria-label=\"Project still\"></div></figure>",
+      "css": ".ds-media-item { margin: 0; } .ds-media-frame { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 0.625rem; background: linear-gradient(160deg, #2c2c2e, #1e1e1e); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }"
     }
   ],
   "narrative": {
     "northStar": "Opening his machine",
-    "overview": "Dark-mode Finder desk portfolio. Browse folders and previews instead of a marketing template. Quiet desk, real folder glyph, SF system type, purposeful Flip/fold motion.",
+    "overview": "The public site is a dark-mode Finder desk, not a marketing landing page and not a costume OS. You open a folder, expand a tree, and read a preview \u2014 recognition through browsing. Atmosphere is a quiet MacBook desk: charcoal surfaces, real folder glyph, thin tree lines, SF system type.\n\nDepth comes from tonal panes (desk vs preview) and soft drop-shadows on icons, not glass kits or docks. Motion is purposeful (folder Flip, fold, fade) and respects reduced motion without erasing state.",
     "keyCharacteristics": [
-      "Dark-only desk and preview panes",
-      "System San Francisco stack",
-      "systemBlue for focus; darker fill for AA CTAs",
-      "Outline tree with SVG branches"
+      "Dark-only Finder canvas (desk `#2C2C2E`, preview `#1E1E1E`)",
+      "System San Francisco stack; rem-based fluid scale",
+      "`systemBlue` for focus; darker fill blue for AA primary buttons",
+      "Outline tree with SVG branch lines; preview / media / content panes"
     ],
     "rules": [
       {
         "name": "The Focus Accent Rule",
-        "body": "#0A84FF is for focus and selection signaling. Filled CTAs use --accent-fill.",
+        "body": "`#0A84FF` is for focus and selection signaling. Filled CTAs use `--accent-fill`, not decorative blue washes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Desk Rule",
+        "body": "Not OLED pure black as the whole page; desk and preview stay distinct.",
         "section": "colors"
       },
       {
@@ -91,14 +390,15 @@
       }
     ],
     "dos": [
-      "Do treat the first viewport as one Finder composition.",
+      "Do treat the first viewport as one Finder composition (folder + name onboard).",
       "Do keep desk/preview tokens and the real macOS folder glyph.",
-      "Do prefer rem sizing for fluid root scale."
+      "Do prefer rem sizing so zoom and fluid root scale stay coherent."
     ],
     "donts": [
-      "Don't add a dock, wallpaper, Apple menu, or window chrome.",
-      "Don't introduce a light theme or purple/black AI portfolio palette.",
-      "Don't self-host SF Pro or revive separate /about and /work marketing pages."
+      "Don't add a dock, desktop wallpaper, Apple menu, or window traffic-lights chrome.",
+      "Don't introduce a light theme or purple/black \u201cAI portfolio\u201d palette.",
+      "Don't self-host SF Pro or swap the UI to Inter/Geist.",
+      "Don't revive separate `/about` or `/work/*` marketing pages \u2014 content belongs in the tree."
     ]
   }
 }
