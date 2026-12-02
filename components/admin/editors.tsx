@@ -10,15 +10,18 @@ import {
   replaceAt,
   siblingPosition,
 } from "@/lib/admin/tree-ops";
-import { backgroundCss, countDescendants, embedSrc, findParentId } from "@/lib/content/helpers";
+import { backgroundCss, countDescendants, embedSrc, emptyStory, findParentId } from "@/lib/content/helpers";
 import type {
   Background,
   LinkTarget,
   MediaItem,
   NodeType,
   Panel,
+  PanelLayout,
   Profile,
   SiteContent,
+  Story,
+  StoryBlock,
   TreeNode,
   VersionMeta,
 } from "@/lib/content/types";
@@ -60,6 +63,11 @@ const required = (v: string | undefined) =>
 
 /* ================= Panel (preview pane + media) ================= */
 
+const LAYOUTS: { value: PanelLayout; label: string }[] = [
+  { value: "detail", label: "Detail" },
+  { value: "content", label: "Content" },
+];
+
 export function PanelEditor({
   panel,
   onChange,
@@ -71,67 +79,378 @@ export function PanelEditor({
 }) {
   const set = <K extends keyof Panel>(key: K, value: Panel[K]) =>
     onChange((p) => ({ ...p, [key]: value }));
+  const layout = panel.layout ?? "detail";
 
   return (
     <>
       <Group
-        title="Preview Pane"
-        footer="Shown in the right-hand column when this item is selected."
+        title="Panel"
+        footer={
+          layout === "content"
+            ? "The wide story. It takes more than half the window and replaces the detail column."
+            : "The column on the right: artwork, summary, information and buttons."
+        }
       >
-        <Row label="Kind" hint="The grey line under the name, like “Folder – 3 items”.">
-          {(id) => <TextField id={id} value={panel.kind} onChange={(v) => set("kind", v)} placeholder="Folder" />}
-        </Row>
-        <Row label="Summary" stacked>
+        <Row label="Type">
           {(id) => (
-            <TextArea
+            <Select
               id={id}
-              value={panel.summary}
-              onChange={(v) => set("summary", v)}
-              placeholder="A sentence or two about this item."
+              value={layout}
+              options={LAYOUTS}
+              onChange={(v) =>
+                onChange((p) =>
+                  v === "content"
+                    ? { ...p, layout: "content", story: p.story ?? emptyStory() }
+                    : { ...p, layout: "detail" },
+                )
+              }
             />
           )}
         </Row>
-        <Row label="Artwork" hint="Shown at the top of the pane. Without it, the folder icon is shown.">
-          <div className="adm-inline">
-            {panel.artwork ? <Thumb src={panel.artwork.src} kind="image" /> : null}
-            <UploadButton
-              label={panel.artwork ? "Replace…" : "Choose Image…"}
-              purpose="image"
-              accept={IMAGE_ACCEPT}
-              onError={(m) => kit.notify(m, "error")}
-              onUploaded={(r) => set("artwork", { src: r.src, alt: panel.artwork?.alt ?? "" })}
-            />
-            {panel.artwork ? (
-              <Button variant="plain" onClick={() => set("artwork", undefined)}>
-                Remove
-              </Button>
-            ) : null}
-          </div>
-        </Row>
-        {panel.artwork ? (
-          <Row label="Artwork description" error={required(panel.artwork.alt)}>
-            {(id) => (
-              <TextField
-                id={id}
-                value={panel.artwork!.alt}
-                invalid={!panel.artwork!.alt.trim()}
-                onChange={(v) => set("artwork", { ...panel.artwork!, alt: v })}
-                placeholder="What the image shows"
-              />
-            )}
-          </Row>
-        ) : null}
       </Group>
 
-      <InfoEditor panel={panel} set={set} />
-      <ButtonsEditor panel={panel} set={set} />
-      <MediaEditor panel={panel} set={set} kit={kit} />
-      <BackgroundEditor panel={panel} set={set} kit={kit} />
+      {layout === "content" ? (
+        <>
+          <StoryEditor panel={panel} onChange={onChange} kit={kit} />
+          <ButtonsEditor
+            panel={panel}
+            set={set}
+            note="Shown at the top right of the content panel, beside the headline."
+          />
+        </>
+      ) : (
+        <>
+          <Group
+            title="Preview Pane"
+            footer="Shown in the right-hand column when this item is selected."
+          >
+            <Row label="Kind" hint="The grey line under the name, like “Folder – 3 items”.">
+              {(id) => <TextField id={id} value={panel.kind} onChange={(v) => set("kind", v)} placeholder="Folder" />}
+            </Row>
+            <Row label="Summary" stacked>
+              {(id) => (
+                <TextArea
+                  id={id}
+                  value={panel.summary}
+                  onChange={(v) => set("summary", v)}
+                  placeholder="A sentence or two about this item."
+                />
+              )}
+            </Row>
+            <Row label="Artwork" hint="Shown at the top of the pane. Without it, the folder icon is shown.">
+              <div className="adm-inline">
+                {panel.artwork ? <Thumb src={panel.artwork.src} kind="image" /> : null}
+                <UploadButton
+                  label={panel.artwork ? "Replace…" : "Choose Image…"}
+                  purpose="image"
+                  accept={IMAGE_ACCEPT}
+                  onError={(m) => kit.notify(m, "error")}
+                  onUploaded={(r) => set("artwork", { src: r.src, alt: panel.artwork?.alt ?? "" })}
+                />
+                {panel.artwork ? (
+                  <Button variant="plain" onClick={() => set("artwork", undefined)}>
+                    Remove
+                  </Button>
+                ) : null}
+              </div>
+            </Row>
+            {panel.artwork ? (
+              <Row label="Artwork description" error={required(panel.artwork.alt)}>
+                {(id) => (
+                  <TextField
+                    id={id}
+                    value={panel.artwork!.alt}
+                    invalid={!panel.artwork!.alt.trim()}
+                    onChange={(v) => set("artwork", { ...panel.artwork!, alt: v })}
+                    placeholder="What the image shows"
+                  />
+                )}
+              </Row>
+            ) : null}
+          </Group>
+
+          <InfoEditor panel={panel} set={set} />
+          <ButtonsEditor panel={panel} set={set} />
+          <MediaEditor panel={panel} set={set} kit={kit} />
+          <BackgroundEditor panel={panel} set={set} kit={kit} />
+        </>
+      )}
     </>
   );
 }
 
 type Setter = <K extends keyof Panel>(key: K, value: Panel[K]) => void;
+
+const SIDES: { value: StoryBlock["imageSide"]; label: string }[] = [
+  { value: "right", label: "Image on the right" },
+  { value: "left", label: "Image on the left" },
+];
+
+type StoryPatch = (fn: (story: Story) => Story) => void;
+
+function StoryEditor({
+  panel,
+  onChange,
+  kit,
+}: {
+  panel: Panel;
+  onChange: (fn: (p: Panel) => Panel) => void;
+  kit: EditorKit;
+}) {
+  const story = panel.story ?? emptyStory();
+  // Read the latest story inside the update. A keystroke must not clobber a
+  // headline that was typed a moment earlier and not re-rendered yet.
+  const patch: StoryPatch = (fn) =>
+    onChange((p) => ({ ...p, story: fn(p.story ?? emptyStory()) }));
+
+  return (
+    <>
+      <Group title="Story" footer="Headline under the hero. The subheadline is the smaller grey line.">
+        <Row label="Headline" error={story.headline.trim() ? null : "Required before publishing."}>
+          {(id) => (
+            <TextField
+              id={id}
+              value={story.headline}
+              invalid={!story.headline.trim()}
+              placeholder="Headline"
+              onChange={(v) => patch((s) => ({ ...s, headline: v }))}
+            />
+          )}
+        </Row>
+        <Row label="Subheadline">
+          {(id) => (
+            <TextField
+              id={id}
+              value={story.subheadline}
+              placeholder="Subheading"
+              onChange={(v) => patch((s) => ({ ...s, subheadline: v }))}
+            />
+          )}
+        </Row>
+      </Group>
+      <HeroEditor story={story} patch={patch} kit={kit} />
+      <BlocksEditor story={story} patch={patch} kit={kit} />
+    </>
+  );
+}
+
+function HeroEditor({
+  story,
+  patch,
+  kit,
+}: {
+  story: Story;
+  patch: StoryPatch;
+  kit: EditorKit;
+}) {
+  const [link, setLink] = useState("");
+  const linkOk = Boolean(embedSrc(link));
+  const hero = story.hero;
+
+  return (
+    <Group title="Hero" footer="The wide image or video at the top. One is enough.">
+      {hero ? (
+        <>
+          <div className="adm-row adm-media-row">
+            <Thumb src={hero.type === "embed" ? undefined : hero.src} kind={hero.type} />
+            <div className="adm-media-fields">
+              <span className="adm-media-type">
+                {hero.type === "image" ? "Image" : hero.type === "video" ? "Video" : "Video link"}
+                {hero.type === "embed" ? ` · ${hero.url}` : ""}
+              </span>
+              <TextField
+                ariaLabel="Hero description"
+                value={hero.alt}
+                invalid={!hero.alt.trim()}
+                placeholder="Description (required, for screen readers)"
+                wide
+                onChange={(v) =>
+                  patch((s) => (s.hero ? { ...s, hero: { ...s.hero, alt: v } } : s))
+                }
+              />
+            </div>
+            <Button variant="plain" onClick={() => patch((s) => ({ ...s, hero: undefined }))}>
+              Remove
+            </Button>
+          </div>
+        </>
+      ) : (
+        <div className="adm-row adm-media-add">
+          <UploadButton
+            label="Upload Image or Video…"
+            purpose="media"
+            accept={MEDIA_ACCEPT}
+            onError={(msg) => kit.notify(msg, "error")}
+            onUploaded={(r) =>
+              patch((s) => ({
+                ...s,
+                hero:
+                  r.type === "video"
+                    ? { type: "video", src: r.src, alt: "" }
+                    : { type: "image", src: r.src, alt: "" },
+              }))
+            }
+          />
+          <form
+            className="adm-inline adm-linkform"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!linkOk) return;
+              patch((s) => ({ ...s, hero: { type: "embed", url: link.trim(), alt: "" } }));
+              setLink("");
+            }}
+          >
+            <TextField
+              type="url"
+              ariaLabel="Hero video link"
+              value={link}
+              placeholder="YouTube, Vimeo or Cloudflare Stream link"
+              wide
+              invalid={Boolean(link) && !linkOk}
+              onChange={setLink}
+            />
+            <Button type="submit" disabled={!linkOk}>
+              Add Link
+            </Button>
+          </form>
+        </div>
+      )}
+    </Group>
+  );
+}
+
+function BlocksEditor({
+  story,
+  patch,
+  kit,
+}: {
+  story: Story;
+  patch: StoryPatch;
+  kit: EditorKit;
+}) {
+  const blocks = story.blocks;
+  const setBlocks = (fn: (blocks: StoryBlock[]) => StoryBlock[]) =>
+    patch((s) => ({ ...s, blocks: fn(s.blocks) }));
+
+  return (
+    <Group
+      title="Rows"
+      footer={
+        <Button
+          variant="plain"
+          onClick={() =>
+            setBlocks((list) => [
+              ...list,
+              { title: "", body: "", imageSide: list.length % 2 === 0 ? "right" : "left" },
+            ])
+          }
+        >
+          + Add Row
+        </Button>
+      }
+    >
+      {blocks.length === 0 ? (
+        <p className="adm-empty">No rows yet. Each row is a title, a paragraph, and an image.</p>
+      ) : null}
+      {blocks.map((b, i) => (
+        <div className="adm-subgroup" key={i}>
+          <div className="adm-subgroup-head">
+            <span>Row {i + 1}</span>
+            <ListControls
+              index={i}
+              count={blocks.length}
+              name={b.title || `row ${i + 1}`}
+              onMove={(d) => setBlocks((list) => moveItem(list, i, d))}
+              onRemove={() =>
+                kit.confirm({
+                  title: `Delete “${b.title || `row ${i + 1}`}”?`,
+                  message: "It’s removed from this content panel. You can bring it back by restoring an earlier version.",
+                  confirmLabel: "Delete",
+                  destructive: true,
+                  onConfirm: () => setBlocks((list) => removeAt(list, i)),
+                })
+              }
+            />
+          </div>
+          <Row label="Title">
+            {(id) => (
+              <TextField
+                id={id}
+                value={b.title}
+                placeholder="Title"
+                onChange={(v) => setBlocks((list) => replaceAt(list, i, { ...list[i], title: v }))}
+              />
+            )}
+          </Row>
+          <Row label="Text" stacked>
+            {(id) => (
+              <TextArea
+                id={id}
+                value={b.body}
+                placeholder="A short paragraph."
+                onChange={(v) => setBlocks((list) => replaceAt(list, i, { ...list[i], body: v }))}
+              />
+            )}
+          </Row>
+          <Row label="Image side">
+            {(id) => (
+              <Select
+                id={id}
+                value={b.imageSide}
+                options={SIDES}
+                onChange={(v) => setBlocks((list) => replaceAt(list, i, { ...list[i], imageSide: v }))}
+              />
+            )}
+          </Row>
+          <Row label="Image">
+            <div className="adm-inline">
+              {b.image ? <Thumb src={b.image.src} kind="image" /> : null}
+              <UploadButton
+                label={b.image ? "Replace…" : "Choose Image…"}
+                purpose="image"
+                accept={IMAGE_ACCEPT}
+                onError={(m) => kit.notify(m, "error")}
+                onUploaded={(r) =>
+                  setBlocks((list) =>
+                    replaceAt(list, i, { ...list[i], image: { src: r.src, alt: list[i].image?.alt ?? "" } }),
+                  )
+                }
+              />
+              {b.image ? (
+                <Button
+                  variant="plain"
+                  onClick={() => setBlocks((list) => replaceAt(list, i, { ...list[i], image: undefined }))}
+                >
+                  Remove
+                </Button>
+              ) : null}
+            </div>
+          </Row>
+          {b.image ? (
+            <Row label="Image description" error={required(b.image.alt)}>
+              {(id) => (
+                <TextField
+                  id={id}
+                  value={b.image!.alt}
+                  invalid={!b.image!.alt.trim()}
+                  placeholder="What the image shows"
+                  onChange={(v) =>
+                    setBlocks((list) =>
+                      replaceAt(list, i, {
+                        ...list[i],
+                        image: list[i].image ? { ...list[i].image!, alt: v } : undefined,
+                      }),
+                    )
+                  }
+                />
+              )}
+            </Row>
+          ) : null}
+        </div>
+      ))}
+    </Group>
+  );
+}
 
 function InfoEditor({ panel, set }: { panel: Panel; set: Setter }) {
   const rows = panel.info;
@@ -180,7 +499,7 @@ const TARGETS: { value: LinkTarget; label: string }[] = [
   { value: "url", label: "Web Address…" },
 ];
 
-function ButtonsEditor({ panel, set }: { panel: Panel; set: Setter }) {
+function ButtonsEditor({ panel, set, note }: { panel: Panel; set: Setter; note?: string }) {
   const list = panel.actions;
   return (
     <Group
@@ -198,7 +517,7 @@ function ButtonsEditor({ panel, set }: { panel: Panel; set: Setter }) {
           >
             + Add Button
           </Button>
-          <span className="adm-footnote">The default button is blue. Use one per item.</span>
+          <span className="adm-footnote">{note ?? "The default button is blue. Use one per item."}</span>
         </>
       }
     >
@@ -683,7 +1002,7 @@ export function ProfileEditor({
     <>
       <Group
         title="Profile"
-        footer="Your name is on the opening screen. The tagline follows it once the folder opens."
+        footer="Your name is on the opening screen. Once the folder opens, the tagline sits under it in italic."
       >
         <Row label="Name" error={p.name.trim() ? null : "Required."}>
           {(id) => <TextField id={id} value={p.name} invalid={!p.name.trim()} onChange={(v) => onProfileChange({ name: v })} />}
