@@ -16,6 +16,7 @@ import type { NodeType, Panel, SiteContent, TreeNode, VersionMeta } from "@/lib/
 import { publishIssues, type Issue } from "@/lib/content/validate";
 import { Button, ConfirmDialog, Dialog, AppIcon, type ConfirmRequest } from "./controls";
 import { ItemEditor, ProfileEditor, VersionsPane, type EditorKit } from "./editors";
+import { ItemIcon } from "../finder/FolderIcon";
 
 type Selection = "profile" | "versions" | string;
 type SaveState = "idle" | "pending" | "saving" | "saved" | "error" | "published";
@@ -491,8 +492,7 @@ function Sidebar({
               )}
               <button type="button" className="adm-side-select" onClick={() => onSelect(n.id)} aria-current={selection === n.id ? "page" : undefined}>
                 {n.icon || n.type === "folder" ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className="adm-side-icon" src={n.icon?.src ?? "/macos-folder-256.png"} alt="" width={18} height={18} />
+                  <ItemIcon icon={n.icon} className="adm-side-icon" />
                 ) : (
                   <span className={`adm-side-glyph is-${n.type}`} aria-hidden="true" />
                 )}

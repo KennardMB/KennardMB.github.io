@@ -173,8 +173,14 @@
 }
 
 .adm-side-icon {
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.adm-side-icon.icon-glyph {
+  font-size: 16px;
 }
 
 .adm-side-glyph {
@@ -597,10 +603,15 @@
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-.adm-iconwell img {
+.adm-iconwell img,
+.adm-iconwell .adm-iconwell-mark {
   width: 34px;
   height: 34px;
   object-fit: contain;
+}
+
+.adm-iconwell .icon-glyph {
+  font-size: 28px;
 }
 
 .adm-iconwell-dot {

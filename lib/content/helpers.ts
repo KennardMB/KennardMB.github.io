@@ -1,6 +1,7 @@
 import type {
   Background,
   MediaItem,
+  NodeIcon,
   Panel,
   PanelAction,
   Profile,
@@ -139,6 +140,26 @@ export function slugId(name: string, taken: Set<string>): string {
   let id = base;
   for (let i = 2; taken.has(id); i++) id = `${base}-${i}`;
   return id;
+}
+
+/* ---------- Folder icons ---------- */
+
+/** The pasted emoji or SF Symbol, when the icon isn't an uploaded image. */
+export function iconGlyph(icon: NodeIcon | undefined): string {
+  return icon && "glyph" in icon ? icon.glyph : "";
+}
+
+/**
+ * One pasted character is an icon. A typed name like `folder.fill` is not:
+ * the SF Symbols app has to be copied as the glyph, not the name.
+ */
+export function glyphProblem(value: string): string | null {
+  const v = value.trim();
+  if (!v) return null;
+  if (/^[A-Za-z0-9. _-]+$/.test(v)) return "Paste the symbol itself, not its name.";
+  const count = [...new Intl.Segmenter().segment(v)].length;
+  if (count > 1) return "Use one emoji or symbol.";
+  return null;
 }
 
 export function allIds(nodes: TreeNode[], out = new Set<string>()): Set<string> {

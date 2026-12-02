@@ -19,7 +19,7 @@ import type { MediaItem, PanelAction, Profile, SiteContent, StoryBlock, TreeNode
 import { IconArrowUpRight, IconDisclosure, IconDownload } from "../Icons";
 import { BranchGroup } from "./BranchLines";
 import "./BranchedMenu.css";
-import { CustomIcon, FileDot, FolderIcon } from "./FolderIcon";
+import { FolderIcon, ItemIcon } from "./FolderIcon";
 
 gsap.registerPlugin(useGSAP, Flip);
 
@@ -86,10 +86,8 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
         {panel?.artwork ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={panel.artwork.src} alt={panel.artwork.alt} />
-        ) : node?.icon ? (
-          <CustomIcon className="preview-folder" src={node.icon.src} />
         ) : (
-          <FolderIcon className="preview-folder" sizes="128px" />
+          <ItemIcon icon={node?.icon} className="preview-folder" sizes="128px" />
         )}
       </div>
 
@@ -311,13 +309,11 @@ function TreeItem({
         className={`tree-row${isSelected ? " is-selected" : ""}`}
         onClick={() => onRowClick(node)}
       >
-        {node.icon ? (
-          <CustomIcon className="row-folder" src={node.icon.src} />
-        ) : node.type === "folder" ? (
-          <FolderIcon className="row-folder" />
-        ) : (
-          <FileDot />
-        )}
+        <ItemIcon
+          icon={node.icon}
+          className="row-folder"
+          fallback={node.type === "folder" ? "folder" : "dot"}
+        />
         <span id={labelId} className="tree-label">
           {node.name}
         </span>
