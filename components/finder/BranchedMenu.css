@@ -43,6 +43,12 @@
   transition: opacity 250ms ease 100ms;
 }
 
+/* First open: GSAP owns line opacity with the chrome fade — don't CSS-pop early */
+.finder.is-entering .branched-menu__lines {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
 .branched-menu__base,
 .branched-menu__reach {
   fill: none;

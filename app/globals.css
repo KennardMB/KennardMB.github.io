@@ -134,6 +134,11 @@ button {
   transition: none;
 }
 
+/* Onboard → open: snap the grid so only the folder Flip moves; chrome fades after */
+.finder.is-entering {
+  transition: none;
+}
+
 .finder.has-content {
   grid-template-columns: minmax(16rem, 0.62fr) minmax(50%, 1.2fr) 0px;
 }

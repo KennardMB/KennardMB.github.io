@@ -401,6 +401,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
   const flipState = useRef<ReturnType<typeof Flip.getState> | null>(null);
   const leavePending = useRef(false);
   const [open, setOpen] = useState(false);
+  const [entering, setEntering] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState("root");
   // Media stays mounted so its track can animate closed.
@@ -412,25 +413,67 @@ export function FinderApp({ content }: { content: SiteContent }) {
     () => {
       if (!flipState.current) return;
       const reduced = prefersReducedMotion();
+      const state = flipState.current;
+      flipState.current = null;
+
       // Layout is already at the destination. Only the folder FLIPs between sizes.
-      Flip.from(flipState.current, {
-        duration: reduced ? 0 : 0.55,
+      // Include root branch lines so they fade with the rows, not via their own CSS.
+      const chrome =
+        ".hero-title, .tree > .branched-menu__tree > .branched-menu__lines, .tree > .branched-menu__tree > .branch > .tree-item > .tree-row, .media, .preview";
+
+      if (reduced) {
+        setEntering(false);
+        Flip.from(state, {
+          duration: 0,
+          absolute: false,
+          simple: true,
+          targets: '[data-flip-id="folder"]',
+        });
+        return;
+      }
+
+      if (open) {
+        // Hold chrome invisible until the folder settles, then opacity-only fade in place.
+        gsap.set(chrome, { opacity: 0 });
+        Flip.from(state, {
+          duration: 0.55,
+          ease: "power2.inOut",
+          absolute: false,
+          simple: true,
+          targets: '[data-flip-id="folder"]',
+          onComplete: () => {
+            gsap.to(chrome, {
+              opacity: 1,
+              duration: 0.28,
+              ease: "power1.out",
+              overwrite: "auto",
+              onComplete: () => setEntering(false),
+            });
+          },
+        });
+        return;
+      }
+
+      // Closing: Flip with grid snapped, then fade the centered name in.
+      // Hero may still carry opacity:0 from the exit fade — keep it hidden until Flip settles.
+      gsap.set(".hero-title", { opacity: 0 });
+      Flip.from(state, {
+        duration: 0.55,
         ease: "power2.inOut",
         absolute: false,
         simple: true,
         targets: '[data-flip-id="folder"]',
+        onComplete: () => {
+          setEntering(false);
+          gsap.to(".hero-title", {
+            opacity: 1,
+            duration: 0.28,
+            ease: "power1.out",
+            overwrite: "auto",
+            onComplete: () => gsap.set(".hero-title", { clearProps: "opacity" }),
+          });
+        },
       });
-      if (!reduced && open) {
-        // fromTo: exit may have left inline opacity:0 on reused nodes (e.g. .hero-title).
-        gsap.fromTo(
-          [".hero-title", ".tree > .branched-menu__tree > .branch > .tree-item > .tree-row", ".media", ".preview"],
-          { opacity: 0 },
-          { opacity: 1, duration: 0.35, ease: "power1.out", stagger: 0.03 },
-        );
-      } else if (!reduced && !open) {
-        gsap.fromTo(".hero-title", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" });
-      }
-      flipState.current = null;
     },
     { dependencies: [open], scope: rootRef },
   );
@@ -443,6 +486,8 @@ export function FinderApp({ content }: { content: SiteContent }) {
     if (open || leavePending.current) return;
     if (!prefersReducedMotion()) {
       flipState.current = Flip.getState('[data-flip-id="folder"]');
+      // Snap grid for the Flip beat so the preview column doesn't grow under the folder.
+      setEntering(true);
     }
     setOpen(true);
   };
@@ -455,6 +500,8 @@ export function FinderApp({ content }: { content: SiteContent }) {
     const finish = () => {
       if (!reduced) {
         flipState.current = Flip.getState('[data-flip-id="folder"]');
+        // Snap grid while Flip runs back to center — avoids fighting column collapse.
+        setEntering(true);
       }
       setSelected("root");
       setExpanded(new Set());
@@ -469,7 +516,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
     }
 
     const targets = rootRef.current?.querySelectorAll(
-      ".hero-title, .tree > .branched-menu__tree > .branch > .tree-item > .tree-row, .media, .preview, .content-panel",
+      ".hero-title, .tree > .branched-menu__tree > .branched-menu__lines, .tree > .branched-menu__tree > .branch > .tree-item > .tree-row, .media, .preview, .content-panel",
     );
     if (!targets?.length) {
       finish();
@@ -479,9 +526,10 @@ export function FinderApp({ content }: { content: SiteContent }) {
       opacity: 0,
       duration: 0.2,
       ease: "power1.in",
+      overwrite: "auto",
       onComplete: () => {
-        // Drop inline opacity so React-reused nodes (hero title) aren't stuck at 0.
-        gsap.set(targets, { clearProps: "opacity" });
+        // Keep opacity:0. clearProps here used to flash the open UI back on before unmount.
+        // Tree/preview unmount while hidden; the reused hero-title stays at 0 into the Flip.
         finish();
       },
     });
@@ -675,7 +723,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
   return (
     <div
       ref={rootRef}
-      className={`finder${open ? " is-open" : " is-onboard"}${hasMedia ? " has-media" : ""}${hasContent ? " has-content" : ""}${contentId ? " has-content-pane" : ""}`}
+      className={`finder${open ? " is-open" : " is-onboard"}${entering ? " is-entering" : ""}${hasMedia ? " has-media" : ""}${hasContent ? " has-content" : ""}${contentId ? " has-content-pane" : ""}`}
       onTransitionEnd={(e) => {
         if (e.target !== e.currentTarget) return;
         if (!hasMedia) setMediaId(null);
