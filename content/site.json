@@ -5,7 +5,7 @@
     "tagline": "Product, Games, Operations",
     "email": "kennard.mahib@gmail.com",
     "linkedin": "https://linkedin.com/in/kennardmahib",
-    "cv": "/kennard-mahib-cv.pdf"
+    "cv": "https://drive.google.com/file/d/1fMgmD4GvrZ4NC-ddOPu26cWVl_d72qD4/view?usp=sharing"
   },
   "root": {
     "kind": "Folder – 5 items",
@@ -40,7 +40,7 @@
         "primary": false
       },
       {
-        "label": "Download CV",
+        "label": "View CV",
         "target": "cv",
         "primary": false
       }
@@ -645,7 +645,7 @@
             "primary": false
           },
           {
-            "label": "Download CV",
+            "label": "View CV",
             "target": "cv",
             "primary": false
           }

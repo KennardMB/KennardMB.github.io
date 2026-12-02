@@ -9,7 +9,7 @@ export type Profile = {
   tagline: string;
   email: string;
   linkedin: string;
-  /** Path to the CV PDF under public/, e.g. "/kennard-mahib-cv.pdf". */
+  /** CV link. A full https URL, such as a Google Drive share link. */
   cv: string;
 };
 

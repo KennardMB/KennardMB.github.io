@@ -55,12 +55,15 @@ function visibleRows(
 /* ---------- Preview pane (Finder's Preview column) ---------- */
 
 function ActionButton({ action, profile }: { action: PanelAction; profile: Profile }) {
-  const external = isExternal(action);
-  const download = action.target === "cv";
+  const href = actionHref(action, profile);
+  // A Drive (or any https) CV is a page, not a file the browser can save.
+  const cvIsLink = action.target === "cv" && /^https?:\/\//.test(href);
+  const external = isExternal(action) || cvIsLink;
+  const download = action.target === "cv" && !cvIsLink;
   return (
     <a
       className={`push-button${action.primary ? " is-default" : ""}`}
-      href={actionHref(action, profile)}
+      href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       download={download ? "" : undefined}
