@@ -269,6 +269,7 @@ export function UploadButton({
   label,
   purpose,
   accept,
+  project,
   onUploaded,
   onError,
   variant = "default",
@@ -276,6 +277,8 @@ export function UploadButton({
   label: string;
   purpose: UploadPurpose;
   accept: string;
+  /** Published media folder slug; omit for site-wide → `_shared`. */
+  project?: string;
   onUploaded: (r: UploadResult, file: File) => void;
   onError: (message: string) => void;
   variant?: "default" | "primary";
@@ -295,7 +298,7 @@ export function UploadButton({
           if (!file) return;
           setBusy(true);
           try {
-            onUploaded(await upload(file, purpose), file);
+            onUploaded(await upload(file, purpose, project), file);
           } catch (err) {
             onError(err instanceof Error ? err.message : "Upload failed.");
           } finally {

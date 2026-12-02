@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatDate } from "@/lib/admin/client";
+import { mediaSlug } from "@/lib/admin/media-slug";
 import {
   folderPaths,
   isInside,
@@ -72,10 +73,12 @@ export function PanelEditor({
   panel,
   onChange,
   kit,
+  project,
 }: {
   panel: Panel;
   onChange: (fn: (p: Panel) => Panel) => void;
   kit: EditorKit;
+  project?: string;
 }) {
   const set = <K extends keyof Panel>(key: K, value: Panel[K]) =>
     onChange((p) => ({ ...p, [key]: value }));
@@ -111,7 +114,7 @@ export function PanelEditor({
 
       {layout === "content" ? (
         <>
-          <StoryEditor panel={panel} onChange={onChange} kit={kit} />
+          <StoryEditor panel={panel} onChange={onChange} kit={kit} project={project} />
           <ButtonsEditor
             panel={panel}
             set={set}
@@ -144,6 +147,7 @@ export function PanelEditor({
                   label={panel.artwork ? "Replace…" : "Choose Image…"}
                   purpose="image"
                   accept={IMAGE_ACCEPT}
+                  project={project}
                   onError={(m) => kit.notify(m, "error")}
                   onUploaded={(r) => set("artwork", { src: r.src, alt: panel.artwork?.alt ?? "" })}
                 />
@@ -171,8 +175,8 @@ export function PanelEditor({
 
           <InfoEditor panel={panel} set={set} />
           <ButtonsEditor panel={panel} set={set} />
-          <MediaEditor panel={panel} set={set} kit={kit} />
-          <BackgroundEditor panel={panel} set={set} kit={kit} />
+          <MediaEditor panel={panel} set={set} kit={kit} project={project} />
+          <BackgroundEditor panel={panel} set={set} kit={kit} project={project} />
         </>
       )}
     </>
@@ -192,10 +196,12 @@ function StoryEditor({
   panel,
   onChange,
   kit,
+  project,
 }: {
   panel: Panel;
   onChange: (fn: (p: Panel) => Panel) => void;
   kit: EditorKit;
+  project?: string;
 }) {
   const story = panel.story ?? emptyStory();
   // Read the latest story inside the update. A keystroke must not clobber a
@@ -228,8 +234,8 @@ function StoryEditor({
           )}
         </Row>
       </Group>
-      <HeroEditor story={story} patch={patch} kit={kit} />
-      <BlocksEditor story={story} patch={patch} kit={kit} />
+      <HeroEditor story={story} patch={patch} kit={kit} project={project} />
+      <BlocksEditor story={story} patch={patch} kit={kit} project={project} />
     </>
   );
 }
@@ -238,10 +244,12 @@ function HeroEditor({
   story,
   patch,
   kit,
+  project,
 }: {
   story: Story;
   patch: StoryPatch;
   kit: EditorKit;
+  project?: string;
 }) {
   const [link, setLink] = useState("");
   const linkOk = Boolean(embedSrc(link));
@@ -280,6 +288,7 @@ function HeroEditor({
             label="Upload Image or Video…"
             purpose="media"
             accept={MEDIA_ACCEPT}
+            project={project}
             onError={(msg) => kit.notify(msg, "error")}
             onUploaded={(r) =>
               patch((s) => ({
@@ -323,10 +332,12 @@ function BlocksEditor({
   story,
   patch,
   kit,
+  project,
 }: {
   story: Story;
   patch: StoryPatch;
   kit: EditorKit;
+  project?: string;
 }) {
   const blocks = story.blocks;
   const setBlocks = (fn: (blocks: StoryBlock[]) => StoryBlock[]) =>
@@ -409,6 +420,7 @@ function BlocksEditor({
                 label={b.image ? "Replace…" : "Choose Image…"}
                 purpose="image"
                 accept={IMAGE_ACCEPT}
+                project={project}
                 onError={(m) => kit.notify(m, "error")}
                 onUploaded={(r) =>
                   setBlocks((list) =>
@@ -590,7 +602,17 @@ function ButtonsEditor({ panel, set, note }: { panel: Panel; set: Setter; note?:
   );
 }
 
-function MediaEditor({ panel, set, kit }: { panel: Panel; set: Setter; kit: EditorKit }) {
+function MediaEditor({
+  panel,
+  set,
+  kit,
+  project,
+}: {
+  panel: Panel;
+  set: Setter;
+  kit: EditorKit;
+  project?: string;
+}) {
   const list = panel.media;
   const [link, setLink] = useState("");
   const linkOk = Boolean(embedSrc(link));
@@ -657,6 +679,7 @@ function MediaEditor({ panel, set, kit }: { panel: Panel; set: Setter; kit: Edit
           label="Upload Image or Video…"
           purpose="media"
           accept={MEDIA_ACCEPT}
+          project={project}
           onError={(msg) => kit.notify(msg, "error")}
           onUploaded={(r, file) => {
             const alt = "";
@@ -709,7 +732,17 @@ const BG_MODES: { value: Background["mode"]; label: string }[] = [
   { value: "image", label: "Image" },
 ];
 
-function BackgroundEditor({ panel, set, kit }: { panel: Panel; set: Setter; kit: EditorKit }) {
+function BackgroundEditor({
+  panel,
+  set,
+  kit,
+  project,
+}: {
+  panel: Panel;
+  set: Setter;
+  kit: EditorKit;
+  project?: string;
+}) {
   const bg = panel.background;
   const change = (mode: Background["mode"]) => {
     if (mode === bg.mode) return;
@@ -763,6 +796,7 @@ function BackgroundEditor({ panel, set, kit }: { panel: Panel; set: Setter; kit:
               label={bg.src ? "Replace…" : "Choose Image…"}
               purpose="image"
               accept={IMAGE_ACCEPT}
+              project={project}
               onError={(m) => kit.notify(m, "error")}
               onUploaded={(r) => set("background", { mode: "image", src: r.src })}
             />
@@ -835,6 +869,7 @@ export function ItemEditor({
   ];
   const kids = node.children.length;
   const lower = TYPE_LABEL[node.type].toLowerCase();
+  const project = mediaSlug(node.id);
 
   return (
     <>
@@ -889,6 +924,7 @@ export function ItemEditor({
               label={node.icon ? "Replace…" : "Choose Icon…"}
               purpose="icon"
               accept={ICON_ACCEPT}
+              project={project}
               onError={(m) => kit.notify(m, "error")}
               onUploaded={(r) => onNodeChange({ icon: { src: r.src } })}
             />
@@ -950,7 +986,7 @@ export function ItemEditor({
         </Group>
       ) : null}
 
-      <PanelEditor panel={node.panel} onChange={onPanelChange} kit={kit} />
+      <PanelEditor panel={node.panel} onChange={onPanelChange} kit={kit} project={project} />
 
       <Group>
         <Row label={`Delete this ${lower}`} hint="Asks for confirmation. Earlier versions can bring it back.">

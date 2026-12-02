@@ -51,7 +51,11 @@ export type UploadResult = {
 export type UploadPurpose = "image" | "media" | "icon" | "pdf";
 
 /** image = images only, media = images or videos, icon = small square image (SVG allowed), pdf = CV. */
-export async function upload(file: File, purpose: UploadPurpose): Promise<UploadResult> {
+export async function upload(
+  file: File,
+  purpose: UploadPurpose,
+  project?: string,
+): Promise<UploadResult> {
   if (file.size > MAX_UPLOAD_BYTES) {
     throw new ApiError(
       `“${file.name}” is ${(file.size / 1024 / 1024).toFixed(1)} MB. Files must be 25 MB or smaller — compress it, or add a video as a YouTube/Vimeo link instead.`,
@@ -60,6 +64,7 @@ export async function upload(file: File, purpose: UploadPurpose): Promise<Upload
   const form = new FormData();
   form.set("file", file);
   form.set("purpose", purpose);
+  if (project) form.set("project", project);
   return call<UploadResult>("/api/admin/upload", { method: "POST", body: form });
 }
 
