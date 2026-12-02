@@ -7,7 +7,7 @@
   --bm-indent: 40px;
   --bm-line-w: 1.5;
   --bm-draw: 650ms;
-  --bm-fold: 300ms;
+  --bm-fold: 500ms;
   --bm-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --bm-nest: 2.75rem;
 
