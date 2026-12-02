@@ -114,11 +114,20 @@ button {
   grid-template-columns: minmax(0, 1fr) var(--pane) var(--pane);
 }
 
+/* Content story takes more than half the window. The detail column collapses. */
+.finder.has-content {
+  grid-template-columns: minmax(16rem, 0.62fr) minmax(50%, 1.2fr) 0px;
+}
+
 .finder-main {
   grid-column: 1;
 }
 
 .media {
+  grid-column: 2;
+}
+
+.content-panel {
   grid-column: 2;
 }
 
@@ -171,6 +180,22 @@ button {
 
 .hero-line {
   color: var(--secondary);
+}
+
+.finder.is-open .hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+
+.finder.is-open .hero-line {
+  font-size: 0.875rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.006em;
 }
 
 /* Open state: small folder at top left, trunk drops from its base */
@@ -739,6 +764,132 @@ button {
   color: var(--secondary);
 }
 
+/* ---------- Content panel ---------- */
+
+.content-panel {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-width: 0;
+  background: var(--preview);
+  border-left: 1px solid var(--separator);
+  overflow: hidden;
+}
+
+.finder:not(.has-content) .content-panel {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.content-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.5rem 2.75rem;
+}
+
+.content-hero {
+  margin: 0 0 1.35rem;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: #000;
+}
+
+.content-hero :is(img, video, iframe) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.35 / 1;
+  object-fit: cover;
+  border: 0;
+  background: #000;
+  -webkit-user-drag: none;
+}
+
+.content-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 1.75rem;
+}
+
+.content-titles {
+  min-width: 0;
+}
+
+.content-titles h2 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.024em;
+}
+
+.content-titles p {
+  margin-top: 0.2rem;
+  color: var(--secondary);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.content-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.content-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+
+.content-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  align-items: center;
+}
+
+.content-block.is-text {
+  grid-template-columns: 1fr;
+}
+
+.content-block.is-image-left .content-block-media {
+  order: -1;
+}
+
+.content-copy h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45rem;
+}
+
+.content-copy p {
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  letter-spacing: -0.011em;
+  white-space: pre-wrap;
+}
+
+.content-block-media {
+  margin: 0;
+}
+
+.content-block-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.25);
+  -webkit-user-drag: none;
+}
+
 /* ---------- Narrow screens: stack the preview under the outline ---------- */
 
 /* Small laptops and iPad landscape: slimmer side panes so the outline keeps room */
@@ -769,8 +920,39 @@ button {
 
   .finder-main,
   .media,
+  .content-panel,
   .preview {
     grid-column: 1;
+  }
+
+  .finder:not(.has-content) .content-panel {
+    display: none;
+  }
+
+  .finder.has-content .content-panel {
+    visibility: visible;
+    pointer-events: auto;
+    position: relative;
+    height: auto;
+    border-left: 0;
+    border-top: 1px solid var(--separator);
+  }
+
+  .content-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .content-actions {
+    justify-content: flex-start;
+  }
+
+  .content-block {
+    grid-template-columns: 1fr;
+  }
+
+  .content-block .content-block-media {
+    order: -1;
   }
 
   .finder:not(.has-media) .media {

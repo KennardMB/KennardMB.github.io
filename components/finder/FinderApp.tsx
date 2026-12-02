@@ -9,11 +9,13 @@ import {
   backgroundCss,
   embedSrc,
   findNode,
+  findParentId,
+  isContentPanel,
   isExternal,
   mediaKey,
   panelFor,
 } from "@/lib/content/helpers";
-import type { MediaItem, PanelAction, Profile, SiteContent, TreeNode } from "@/lib/content/types";
+import type { MediaItem, PanelAction, Profile, SiteContent, StoryBlock, TreeNode } from "@/lib/content/types";
 import { IconArrowUpRight, IconDisclosure, IconDownload } from "../Icons";
 import { CustomIcon, FileDot, FolderIcon } from "./FolderIcon";
 
@@ -108,7 +110,7 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
 
 /* ---------- Media column (scrolling images and videos) ---------- */
 
-function MediaFigure({ item }: { item: MediaItem }) {
+function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: string }) {
   let body: React.ReactNode;
   if (item.type === "video") {
     body = (
@@ -141,7 +143,7 @@ function MediaFigure({ item }: { item: MediaItem }) {
   }
   if (!body) return null;
   return (
-    <figure className={`media-item is-${item.type}`}>
+    <figure className={figureClass ?? `media-item is-${item.type}`}>
       {body}
       {item.caption ? <figcaption>{item.caption}</figcaption> : null}
     </figure>
@@ -186,6 +188,67 @@ function MediaColumn({ content, id, hidden }: { content: SiteContent; id: string
             <MediaFigure key={mediaKey(item, i)} item={item} />
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Content panel (wide story) ---------- */
+
+function StoryRow({ block }: { block: StoryBlock }) {
+  return (
+    <article className={`content-block${block.image ? ` is-image-${block.imageSide}` : " is-text"}`}>
+      <div className="content-copy">
+        {block.title ? <h3>{block.title}</h3> : null}
+        {block.body ? <p>{block.body}</p> : null}
+      </div>
+      {block.image ? (
+        <figure className="content-block-media">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={block.image.src} alt={block.image.alt} />
+        </figure>
+      ) : null}
+    </article>
+  );
+}
+
+function ContentPanel({ content, id, hidden }: { content: SiteContent; id: string; hidden: boolean }) {
+  const node = id === "root" ? null : findNode(content.tree, id);
+  const panel = panelFor(content, id);
+  const story = panel?.story;
+  const name = node ? node.name : content.profile.name;
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [id]);
+
+  return (
+    <section className="content-panel" aria-label="Content" inert={hidden}>
+      <div ref={scrollRef} className="content-scroll">
+        {story?.hero ? (
+          <MediaFigure item={story.hero} figureClass={`content-hero is-${story.hero.type}`} />
+        ) : null}
+        <header className="content-head">
+          <div className="content-titles">
+            <h2>{story?.headline || name}</h2>
+            {story?.subheadline ? <p>{story.subheadline}</p> : null}
+          </div>
+          {panel?.actions.length ? (
+            <div className="content-actions">
+              {panel.actions.map((a, i) => (
+                <ActionButton key={`${i}:${a.label}`} action={a} profile={content.profile} />
+              ))}
+            </div>
+          ) : null}
+        </header>
+        {story?.blocks.length ? (
+          <div className="content-blocks">
+            {story.blocks.map((block, i) => (
+              <StoryRow key={`${i}:${block.title}`} block={block} />
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );
@@ -289,15 +352,19 @@ export function FinderApp({ content }: { content: SiteContent }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const treeRef = useRef<HTMLUListElement>(null);
   const flipState = useRef<ReturnType<typeof Flip.getState> | null>(null);
+  const leavePending = useRef(false);
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState("root");
+  // Kept while a side track collapses so the column can animate closed.
+  const [mediaId, setMediaId] = useState<string | null>(null);
+  const [contentId, setContentId] = useState<string | null>(null);
 
   useGSAP(
     () => {
-      if (!open || !flipState.current) return;
+      if (!flipState.current) return;
       const reduced = prefersReducedMotion();
-      // Title, tree and preview are already in their final layout. Only the folder FLIPs.
+      // Layout is already at the destination. Only the folder FLIPs between sizes.
       Flip.from(flipState.current, {
         duration: reduced ? 0 : 0.55,
         ease: "power2.inOut",
@@ -305,25 +372,71 @@ export function FinderApp({ content }: { content: SiteContent }) {
         simple: true,
         targets: '[data-flip-id="folder"]',
       });
-      if (!reduced) {
-        gsap.from([".hero-title", ".tree > .tree-item > .tree-row", ".media", ".preview"], {
-          opacity: 0,
-          duration: 0.35,
-          ease: "power1.out",
-          stagger: 0.03,
-        });
+      if (!reduced && open) {
+        // fromTo: exit may have left inline opacity:0 on reused nodes (e.g. .hero-title).
+        gsap.fromTo(
+          [".hero-title", ".tree > .tree-item > .tree-row", ".media", ".preview"],
+          { opacity: 0 },
+          { opacity: 1, duration: 0.35, ease: "power1.out", stagger: 0.03 },
+        );
+      } else if (!reduced && !open) {
+        gsap.fromTo(".hero-title", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" });
       }
       flipState.current = null;
     },
     { dependencies: [open], scope: rootRef },
   );
 
+  useEffect(() => {
+    if (!open) leavePending.current = false;
+  }, [open]);
+
   const enter = () => {
-    if (open) return;
+    if (open || leavePending.current) return;
     if (!prefersReducedMotion()) {
       flipState.current = Flip.getState('[data-flip-id="folder"]');
     }
     setOpen(true);
+  };
+
+  const exit = () => {
+    if (!open || leavePending.current) return;
+    leavePending.current = true;
+    const reduced = prefersReducedMotion();
+
+    const finish = () => {
+      if (!reduced) {
+        flipState.current = Flip.getState('[data-flip-id="folder"]');
+      }
+      setSelected("root");
+      setExpanded(new Set());
+      setMediaId(null);
+      setContentId(null);
+      setOpen(false);
+    };
+
+    if (reduced) {
+      finish();
+      return;
+    }
+
+    const targets = rootRef.current?.querySelectorAll(
+      ".hero-title, .tree > .tree-item > .tree-row, .media, .preview, .content-panel",
+    );
+    if (!targets?.length) {
+      finish();
+      return;
+    }
+    gsap.to(targets, {
+      opacity: 0,
+      duration: 0.2,
+      ease: "power1.in",
+      onComplete: () => {
+        // Drop inline opacity so React-reused nodes (hero title) aren't stuck at 0.
+        gsap.set(targets, { clearProps: "opacity" });
+        finish();
+      },
+    });
   };
 
   const setNodeOpen = (id: string, value: boolean) =>
@@ -339,17 +452,58 @@ export function FinderApp({ content }: { content: SiteContent }) {
     treeRef.current?.querySelector<HTMLElement>(`[data-node="${id}"]`)?.focus();
   };
 
+  const focusRoot = () => {
+    rootRef.current?.querySelector<HTMLElement>(".root-folder")?.focus();
+  };
+
+  const selectRoot = () => {
+    setSelected("root");
+    focusRoot();
+  };
+
+  const enterFirstChild = () => {
+    const first = tree[0];
+    if (!first) return;
+    setSelected(first.id);
+    focusNode(first.id);
+  };
+
+  /** Collapse the focused folder, its parent, or leave to onboard when nothing remains. */
+  const collapseOrExit = () => {
+    if (!open) return;
+    if (selected !== "root") {
+      const node = findNode(tree, selected);
+      if (node && node.children.length && expanded.has(node.id)) {
+        setNodeOpen(node.id, false);
+        return;
+      }
+      const parentId = findParentId(tree, selected);
+      if (parentId) {
+        setNodeOpen(parentId, false);
+        setSelected(parentId);
+        focusNode(parentId);
+        return;
+      }
+    }
+    exit();
+  };
+  const collapseOrExitRef = useRef(collapseOrExit);
+  collapseOrExitRef.current = collapseOrExit;
+
   /** On a narrow screen media and preview sit below the tree, so bring them into view. */
   const revealPreview = () => {
     if (!window.matchMedia("(max-width: 1023px)").matches) return;
-    rootRef.current?.querySelector(".media, .preview")?.scrollIntoView({
+    rootRef.current?.querySelector(".content-panel, .media, .preview")?.scrollIntoView({
       behavior: prefersReducedMotion() ? "auto" : "smooth",
       block: "start",
     });
   };
 
   const openLink = (node: TreeNode) => {
-    if (node.type === "link" && node.url) window.open(node.url, "_blank", "noopener,noreferrer");
+    // A content panel carries its own buttons, so the row click opens the story.
+    if (node.type === "link" && node.url && !isContentPanel(node.panel)) {
+      window.open(node.url, "_blank", "noopener,noreferrer");
+    }
   };
 
   // Finder: click selects. Here a click on a closed folder also opens it,
@@ -365,6 +519,36 @@ export function FinderApp({ content }: { content: SiteContent }) {
   };
 
   const onDisclosure = (node: TreeNode) => setNodeOpen(node.id, !expanded.has(node.id));
+
+  const onRootFolderClick = () => {
+    if (!open) enter();
+    else if (selected === "root") exit();
+    else setSelected("root");
+  };
+
+  // From the root folder, → / ↓ move into the first child like a Finder outline.
+  const onRootKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (!open) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      if (!tree[0]) return;
+      e.preventDefault();
+      enterFirstChild();
+    }
+  };
+
+  // Esc works from the tree or root folder — not only when a row is focused.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable]")) return;
+      e.preventDefault();
+      collapseOrExitRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   // macOS outline-view keyboard model.
   const onTreeKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
@@ -388,6 +572,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
         break;
       case "ArrowUp":
         if (index > 0) move(rows[index - 1].node.id);
+        else selectRoot();
         break;
       case "ArrowRight":
         if (hasKids && !isOpen) setNodeOpen(node.id, true);
@@ -396,6 +581,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
       case "ArrowLeft":
         if (hasKids && isOpen) setNodeOpen(node.id, false);
         else if (parentId) move(parentId);
+        else selectRoot();
         break;
       case "Home":
         move(rows[0].node.id);
@@ -403,8 +589,12 @@ export function FinderApp({ content }: { content: SiteContent }) {
       case "End":
         move(rows[rows.length - 1].node.id);
         break;
-      case "Enter":
       case " ":
+        // Space selects (and opens links). Expand/collapse stays on ←→ / disclosure.
+        setSelected(node.id);
+        openLink(node);
+        break;
+      case "Enter":
         setSelected(node.id);
         if (hasKids) setNodeOpen(node.id, !isOpen);
         else openLink(node);
@@ -415,21 +605,24 @@ export function FinderApp({ content }: { content: SiteContent }) {
     e.preventDefault();
   };
 
+  // When root is selected, keep roving tabindex off the tree so focus stays on the folder.
   const tabStop =
-    selected !== "root" && findNode(tree, selected) ? selected : (tree[0]?.id ?? "");
-  const hasMedia = Boolean(panelFor(content, selected)?.media.length);
+    selected !== "root" && findNode(tree, selected) ? selected : "";
+  const selectedPanel = panelFor(content, selected);
+  const hasContent = isContentPanel(selectedPanel);
+  const hasMedia = !hasContent && Boolean(selectedPanel?.media.length);
 
-  // The media column keeps showing the last item with media while its track
-  // animates closed, then unmounts once the collapse finishes.
-  const [mediaId, setMediaId] = useState<string | null>(null);
   if (hasMedia && mediaId !== selected) setMediaId(selected);
+  if (hasContent && contentId !== selected) setContentId(selected);
 
   return (
     <div
       ref={rootRef}
-      className={`finder${open ? " is-open" : " is-onboard"}${hasMedia ? " has-media" : ""}`}
+      className={`finder${open ? " is-open" : " is-onboard"}${hasMedia ? " has-media" : ""}${hasContent ? " has-content" : ""}`}
       onTransitionEnd={(e) => {
-        if (e.target === e.currentTarget && !hasMedia) setMediaId(null);
+        if (e.target !== e.currentTarget) return;
+        if (!hasMedia) setMediaId(null);
+        if (!hasContent) setContentId(null);
       }}
     >
       <main className="finder-main">
@@ -438,8 +631,15 @@ export function FinderApp({ content }: { content: SiteContent }) {
             type="button"
             className={`root-folder${open && selected === "root" ? " is-selected" : ""}`}
             data-flip-id="folder"
-            onClick={() => (open ? setSelected("root") : enter())}
-            aria-label={open ? `${profile.name}, folder` : `Open ${profile.name}`}
+            onClick={onRootFolderClick}
+            onKeyDown={onRootKeyDown}
+            aria-label={
+              open
+                ? selected === "root"
+                  ? `Close ${profile.name}`
+                  : `${profile.name}, folder`
+                : `Open ${profile.name}`
+            }
           >
             <FolderIcon sizes="176px" priority />
           </button>
@@ -447,7 +647,7 @@ export function FinderApp({ content }: { content: SiteContent }) {
             {open ? (
               <>
                 <span className="hero-name">{profile.name}</span>
-                {profile.tagline ? <span className="hero-line"> — {profile.tagline}</span> : null}
+                {profile.tagline ? <span className="hero-line">{profile.tagline}</span> : null}
               </>
             ) : (
               <button type="button" tabIndex={-1} onClick={enter}>
@@ -483,7 +683,10 @@ export function FinderApp({ content }: { content: SiteContent }) {
       {open && mediaId && panelFor(content, mediaId) ? (
         <MediaColumn content={content} id={mediaId} hidden={!hasMedia} />
       ) : null}
-      {open ? <Preview content={content} id={selected} /> : null}
+      {open && contentId && panelFor(content, contentId) ? (
+        <ContentPanel content={content} id={contentId} hidden={!hasContent} />
+      ) : null}
+      {open && !hasContent ? <Preview content={content} id={selected} /> : null}
     </div>
   );
 }
