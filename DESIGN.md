@@ -26,8 +26,9 @@ typography:
   title:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", system-ui, \"Segoe UI\", sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 590
+    fontWeight: 400
     lineHeight: 1.16667
+    letterSpacing: "0.009em"
   headline:
     fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Helvetica Neue\", system-ui, \"Segoe UI\", sans-serif"
     fontSize: "1.75rem"
@@ -108,7 +109,7 @@ macOS dark semantic colors as CSS variables in `app/globals.css`. One accent fam
 **Character:** System UI type — weight and opacity carry hierarchy more than size jumps.
 
 ### Hierarchy
-- **Onboard / hero name** (~1.5–1.75rem, weight 590): brand signal under the folder.
+- **Hero title** (1.5rem open / 1.75rem onboard, weight 400): stack under the folder; the name span inside is weight 590.
 - **Content headline** (1.75rem, weight 650): story titles in the content pane.
 - **Body** (1.0625rem, line-height 1.35): UI chrome and tree labels.
 - **Story copy** (~0.9375rem, line-height ~1.45, secondary color): long reading in content blocks.
