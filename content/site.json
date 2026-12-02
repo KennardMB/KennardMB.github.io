@@ -143,7 +143,10 @@
               "mode": "default"
             }
           },
-          "children": []
+          "children": [],
+          "icon": {
+            "glyph": "🎮"
+          }
         },
         {
           "id": "robbin",
@@ -607,6 +610,128 @@
           "mode": "default"
         }
       },
+      "children": [
+        {
+          "id": "untitled-page",
+          "name": "Tech & Game Background",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "🖥️"
+          }
+        },
+        {
+          "id": "untitled-page-3",
+          "name": "Education & Freelance",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "👨‍🏫"
+          }
+        },
+        {
+          "id": "untitled-page-4",
+          "name": "Studies",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "📚"
+          }
+        },
+        {
+          "id": "untitled-page-2",
+          "name": "Out Of Office (OOO) ",
+          "type": "page",
+          "panel": {
+            "kind": "Document",
+            "summary": "",
+            "info": [],
+            "actions": [],
+            "media": [],
+            "background": {
+              "mode": "default"
+            }
+          },
+          "children": [],
+          "icon": {
+            "glyph": "✈️"
+          }
+        }
+      ]
+    },
+    {
+      "id": "achievements",
+      "name": "Achievements & Certifications",
+      "type": "folder",
+      "panel": {
+        "kind": "Folder",
+        "summary": "",
+        "info": [
+          {
+            "label": "IELTS",
+            "value": "8.5"
+          },
+          {
+            "label": "Duolingo English",
+            "value": "145/160"
+          },
+          {
+            "label": "ITS GPA",
+            "value": "3.83/4.00"
+          },
+          {
+            "label": "IISMA, Monash",
+            "value": "High Distinction"
+          },
+          {
+            "label": "Garena",
+            "value": "Weekly QA 3 days to 1"
+          },
+          {
+            "label": "Tiket.com",
+            "value": "+3% CTR on campaigns"
+          },
+          {
+            "label": "Certificates",
+            "value": "AWS Cloud, SAP S/4HANA"
+          }
+        ],
+        "actions": [],
+        "media": [],
+        "background": {
+          "mode": "default"
+        }
+      },
       "children": []
     },
     {
@@ -650,51 +775,6 @@
             "primary": false
           }
         ],
-        "media": [],
-        "background": {
-          "mode": "default"
-        }
-      },
-      "children": []
-    },
-    {
-      "id": "achievements",
-      "name": "Achievements & Certifications",
-      "type": "folder",
-      "panel": {
-        "kind": "Folder",
-        "summary": "",
-        "info": [
-          {
-            "label": "IELTS",
-            "value": "8.5"
-          },
-          {
-            "label": "Duolingo English",
-            "value": "145/160"
-          },
-          {
-            "label": "ITS GPA",
-            "value": "3.83/4.00"
-          },
-          {
-            "label": "IISMA, Monash",
-            "value": "High Distinction"
-          },
-          {
-            "label": "Garena",
-            "value": "Weekly QA 3 days to 1"
-          },
-          {
-            "label": "Tiket.com",
-            "value": "+3% CTR on campaigns"
-          },
-          {
-            "label": "Certificates",
-            "value": "AWS Cloud, SAP S/4HANA"
-          }
-        ],
-        "actions": [],
         "media": [],
         "background": {
           "mode": "default"
