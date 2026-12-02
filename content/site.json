@@ -263,6 +263,36 @@
               "name": "Overview of project",
               "type": "page",
               "panel": {
+                "layout": "content",
+                "story": {
+                  "hero": {
+                    "type": "image",
+                    "src": "/fira/cover.jpg",
+                    "alt": "Fira running with her rhino, armadillo and frog forms under the Fira’s Pursuit logo"
+                  },
+                  "headline": "Fira’s Pursuit",
+                  "subheadline": "A fast auto-runner",
+                  "blocks": [
+                    {
+                      "title": "The run",
+                      "body": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
+                      "image": {
+                        "src": "/fira/header-wide.gif",
+                        "alt": "Fira, frog, rhino and armadillo cards, each with the action that form clears"
+                      },
+                      "imageSide": "right"
+                    },
+                    {
+                      "title": "How you play",
+                      "body": "Hold with the left thumb to open the form wheel. The right thumb triggers the current form’s action. The world is drawn in crayon and pencil.",
+                      "image": {
+                        "src": "/fira/shot-1.png",
+                        "alt": "Main menu drawn as a notebook, with Stats, Play and About buttons"
+                      },
+                      "imageSide": "left"
+                    }
+                  ]
+                },
                 "kind": "Document",
                 "artwork": {
                   "src": "/fira/header-wide.gif",
