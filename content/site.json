@@ -563,6 +563,9 @@
       "id": "about",
       "name": "About Me",
       "type": "folder",
+      "icon": {
+        "src": "/media/about/icon.webp"
+      },
       "panel": {
         "kind": "Folder – 4 items",
         "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product — Vidio, Tiket.com, then Free Fire Indonesia at Garena — now building the thing myself at the Apple Developer Academy. Talk to users, write the spec, ship with engineering, measure — same loop at every stop.",
