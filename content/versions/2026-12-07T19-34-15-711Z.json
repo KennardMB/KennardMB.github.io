@@ -1,0 +1,1167 @@
+{
+  "id": "2026-12-07T19-34-15-711Z",
+  "publishedAt": "2026-12-07T19:34:15.711Z",
+  "note": "Space Opurrator: local network as the Godot way to mimic two-phone play",
+  "content": {
+    "schema": 1,
+    "profile": {
+      "name": "Kennard Mahib",
+      "tagline": "Product, Games, Operations",
+      "email": "kennard.mahib@gmail.com",
+      "linkedin": "https://linkedin.com/in/kennardmahib",
+      "cv": "https://drive.google.com/file/d/1fMgmD4GvrZ4NC-ddOPu26cWVl_d72qD4/view?usp=sharing"
+    },
+    "root": {
+      "kind": "Folder – 5 items",
+      "summary": "Hi! You can call me Kean. I am a Product Manager who also builds. Developed games and apps using Swift, and game engines such as Godot, and Unity.\n\n**Product & Live-Ops**: Scaled game operations at Garena Indonesia.\n**Hands-On Dev**: Developed apps and games in Swift, Unity, and Godot via the Apple Developer Academy. Shipped a game on App Store.\n**Communication**: TEDx Speaker (2023). Former English Teacher & MUN Debate Mentor. \n\nExplore more about me in these folders.",
+      "info": [
+        {
+          "label": "Based in",
+          "value": "Jakarta & Bali"
+        },
+        {
+          "label": "Now",
+          "value": "Apple Developer Academy @ Binus, Bali"
+        },
+        {
+          "label": "Before",
+          "value": "Garena, Tiket.com, Vidio.com"
+        },
+        {
+          "label": "Open to",
+          "value": "Product Management & Game Design Roles"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Get in Touch",
+          "target": "email",
+          "primary": false
+        },
+        {
+          "label": "LinkedIn",
+          "target": "linkedin",
+          "primary": true
+        },
+        {
+          "label": "View CV",
+          "target": "cv",
+          "primary": false
+        }
+      ],
+      "media": [],
+      "background": {
+        "mode": "default"
+      }
+    },
+    "tree": [
+      {
+        "id": "game-projects",
+        "name": "Game Projects",
+        "type": "folder",
+        "icon": {
+          "src": "/media/game-projects/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder – 5 items",
+          "summary": "Worked professionally as Product & Operations for a major international game company.\n\nContinued to build 4 other games, that became finalist for competitions and showcased at the biggest game exchange event in Indonesia. ",
+          "info": [
+            {
+              "label": "Free Fire",
+              "value": "Garena, Product & Ops"
+            },
+            {
+              "label": "Robbin",
+              "value": "AR Game, showcased at IGDX"
+            },
+            {
+              "label": "Fira’s Pursuit",
+              "value": "Top 10 Mobile Gameseed 2026, Finalist & showcased Compfest 2026"
+            },
+            {
+              "label": "Space Opurrator",
+              "value": "2-player co-op, one panel across both phones"
+            },
+            {
+              "label": "WoohooLand",
+              "value": "2.5D possession puzzle, Academy capstone"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": [
+          {
+            "id": "free-fire",
+            "name": "Free Fire",
+            "type": "folder",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "headline": "Free Fire Product & Operations Associate, Garena Indonesia",
+                "subheadline": "Product and operations for one of Indonesia's biggest mobile games, played by tens of millions of people every month.",
+                "blocks": [
+                  {
+                    "title": "What I owned",
+                    "body": "I worked on the Product & Operations team for Free Fire Indonesia. The team owned the local game end to end: gameplay, live operations, and the numbers behind them, including monthly and daily active users, retention, and churn. I worked on both the product and the operations side.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Product side",
+                    "body": "## Research\n\n- Ran player research: focus groups, user interviews, and talking to players at tournaments.\n- Worked daily with the regional Product and Developer team at HQ in Shanghai.\n\nBefore launch, I found out how features would land with Indonesian players and brought what I learned back to HQ. I ran focus groups and user interviews, talked to players in person at competitions and tournaments, and stayed in touch with players constantly.\n\nI was heavily involved in research for the new-player experience. The data showed when new players churned, and the focus groups showed why. New players were leaving for opposite reasons. Some weren't challenged enough, while others were overwhelmed by how many mechanics there are to learn, so a single fixed difficulty couldn't work for both groups.",
+                    "imageSide": "left",
+                    "image": {
+                      "src": "/media/free-fire/img-7106-aad837.webp",
+                      "alt": "Local tournament meet up"
+                    }
+                  },
+                  {
+                    "title": "",
+                    "body": "## Feature improvement\n\n- Gave local input on features coming from HQ in Shanghai.\n- Supported difficulty that adjusts to each new player's skill, from research through launch.\n- Tested rewards for new players and worked on an AI tips bot.\n\nFeature proposals ran on a quarterly cycle, and each one started from the data: who was churning, who was coming back, and where players dropped off. This included features with IP collab, new map, new meta changes, and others.\n\nThat research fed into difficulty that adjusts to each player's skill, so beginners aren't crushed and strong players aren't bored. It wasn't my proposal, but I supported it from research through launch. I also tested which rewards work for new players, to make the first days feel rewarding, and worked on an AI tips bot that helps new players learn the game.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "",
+                    "body": "## Patch communications\n\n- Ran quarterly patch communications across marketing, community, and the global dev team.\n\nEvery quarter, I ran communications for the patch update, so local marketing, community, and the global dev team told players the same thing on update day.",
+                    "imageSide": "left",
+                    "image": {
+                      "src": "/media/free-fire/img-6729-2d7918.webp",
+                      "alt": "Flame Arena Patch Update for Free Fire"
+                    }
+                  },
+                  {
+                    "title": "Operations side",
+                    "body": "## Asset QA\n\n- Did QA on every asset that went into the game, up to 150 a week.\n\nI did quality assurance on every asset that went into the game, from my first week to my last. Each one had to match what marketing needed, what players expected, and the release schedule.",
+                    "imageSide": "right",
+                    "image": {
+                      "src": "/media/free-fire/img-5835-733629.webp",
+                      "alt": "Did QA for Naruto IP Collab implementation in FF Indonesia"
+                    }
+                  },
+                  {
+                    "title": "",
+                    "body": "## Streamlining the workflow\n\n- Cut weekly QA from 3 days to 1 with a Notion workspace and automation.\n- Cut human errors on the asset pipeline by 70%.\n\nWhen I joined, weekly QA took 3 days, and most of that time went to miscommunication. Teams worked across different platforms and schedules and expected different things, so assets shipped with errors, and some weren't checked at all.\n\nI interviewed people from every team involved to find where the waiting happened. Then I moved the whole process into one Notion workspace that holds the schedule, marketing's requirements, and QA status. I added automation that made assets easier to download, organize, and check one by one, and that followed up with anyone running late. Weekly QA dropped to 1 day, which left time to catch errors before release, and human errors on the asset pipeline fell by 70%.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "",
+                    "body": "## Bugs & Hack\n- Collected bugs every day and after every patch, and kept communication going for hotfixes.\n- Stopped hundreds of hacks and took down hundreds of social media accounts promoting cheats.\n\nI tracked which hacks were spreading in Indonesia and which loopholes they used. I built a team to collect these hacks and cheats, and sent each finding to the developers to fix as fast as possible. I stopped hundreds of hacks from reaching the game, got existing ones removed, and took down hundreds of social media accounts promoting Free Fire cheats.",
+                    "imageSide": "right"
+                  }
+                ],
+                "hero": {
+                  "type": "image",
+                  "src": "/media/free-fire/headline-720320.webp",
+                  "alt": "Free Fire World Series 2025 in Jakarta, Indonesia, where I worked on the activation booths."
+                }
+              },
+              "kind": "Document",
+              "summary": "Product and operations for Free Fire Indonesia at Garena: player research, the new-player experience, weekly asset QA, and anti-cheat.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Product & Operations Associate"
+                },
+                {
+                  "label": "Team",
+                  "value": "Game Operation, Free Fire ID"
+                },
+                {
+                  "label": "Company",
+                  "value": "Garena"
+                },
+                {
+                  "label": "When",
+                  "value": "2024–26"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "🎮"
+            }
+          },
+          {
+            "id": "robbin",
+            "name": "Robbin",
+            "type": "folder",
+            "icon": {
+              "src": "/media/robbin/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "headline": "Robbin",
+                "subheadline": "AR archery where your real hand draws the bow",
+                "blocks": [
+                  {
+                    "title": "My role",
+                    "body": "- Game designer and iOS developer, with some product management.\n- Owned the core arrow shooting mechanic, haptics, and tutorial on the development side.\n- Wrote the game design document and the game's setting.\n\nI joined Robbin as a Swift developer. As the project grew, my role shifted to a mix of game design and development, with some product management along the way. By the end, I was responsible for the core mechanic of the game in development.",
+                    "image": {
+                      "src": "/media/robbin/robbin-1-e9faa9.webp",
+                      "alt": "miro research robbin"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Showcase and recognition",
+                    "body": "- Showcased for 3 days at IGDX (Indonesia Game Developer Exchange), the biggest game developer exchange in Indonesia.\n- Hundreds of people played it, and it collected 140 wishlists.\n- 150 pre-orders on the App Store so far.\n- Reviewed by Mohamed Samir, Lead Designer for Apple's Human Interface Guidelines, and by mentors from the Apple Developer Academy.\n- Covered by Komdigi, Indonesia's Ministry of Communication and Digital Affairs, during IGDX.\n\nWe brought Robbin to IGDX, the Indonesia Game Developer Exchange. Over 3 days, hundreds of people played it, and it collected 140 wishlists. Komdigi, Indonesia's Ministry of Communication and Digital Affairs, covered the game during the event. Robbin now has 150 pre-orders on the App Store.\n\nDuring development, the game was reviewed by Mohamed Samir, Lead Designer for Apple's Human Interface Guidelines, and by mentors from the Apple Developer Academy. When Mohamed tried it, he asked: *\"So, how would I know that I have to do that? I've never done this in my life.\"* That told us the gesture controls weren't clear enough, and that the tutorial needed to guide players much more. Which led us to making an interactive tutorial level.",
+                    "imageSide": "left",
+                    "image": {
+                      "src": "/media/robbin/header-b19740.webp",
+                      "alt": "team at IGDX"
+                    }
+                  },
+                  {
+                    "title": "Why we made it: An experiment on AR and MR",
+                    "body": "My first prototypes were small tests of what felt fun, like shooting a box at a circle flying around in AR, or using LiDAR on iPad to place virtual objects among real ones.\n\nWe then looked at the newest features we could build on. iPhones can capture from the front and back cameras at the same time, and the front camera can recognize hand gestures. That gave us the idea of gesturing at the front camera while looking at the world through the back one. Pulling a bow fit: it's fun, and the hand that draws the string sits in front of the phone while the target sits behind it. Gusti, Lilo, and I then built the first bow prototypes.",
+                    "imageSide": "right",
+                    "image": {
+                      "src": "/media/robbin/screenshot-2026-12-07-at-17-09-06-b37c79.webp",
+                      "alt": "playing robbin"
+                    }
+                  },
+                  {
+                    "title": "Case study: Pivoting to make the bow work",
+                    "body": "Our first plan was multiplayer, with several people sharing one AR space and shooting at each other. The phones have no shared reference point, so that isn't possible yet. We scaled down to single player.\n\nWe stopped scanning the room with LiDAR and switched to dual-camera capture, with the phone itself as the reference point: gesture recognition on the front camera, surface detection on the back. ARKit couldn't run alongside that, so the gameplay moved to RealityKit and Vision. The back camera still shows the world around you and detects surfaces. Objects fly around you, even when something real is in the way.\n\nOn the front camera, hand tracking reads your palm and finger joints. When your index finger touches your thumb, you grab the bowstring, and pulling further draws the bow. It takes a little practice, but it feels like grabbing a real string and pulling it back.",
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Other aspects of the game I worked on",
+                    "body": "I wrote the **game design document** and the game's scenarios. The first version had an archer fighting demons. We later changed it to a magical kingdom that you steal from. Crows are the main targets, and apples are a bonus.\n\nI built the haptics for the pull of the bow and the hit on a target. I animated the bow in code, and experimented with scoring, spawn rate, and difficulty. How far you've drawn used to be a meter on the left of the screen. Now you feel it through haptics and see it in the bow as you pull back.\n\nLater, I took over the tutorial and turned the slideshow into an interactive one, where you shoot targets and try the gesture yourself. I also built a practice mode with stationary targets, alongside the main mode's moving targets.",
+                    "imageSide": "right"
+                  }
+                ],
+                "hero": {
+                  "type": "image",
+                  "src": "/media/robbin/robbin-pitch-deck-igdx-320a72.webp",
+                  "alt": "Robbin hero"
+                }
+              },
+              "kind": "Document",
+              "summary": "AR archery on iPhone. Pinch the air to grab an invisible bowstring, pull back to draw, and shoot the crows flying around your room, with apples as a bonus objective.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Game Designer & iOS Developer"
+                },
+                {
+                  "label": "Stack",
+                  "value": "RealityKit, Vision, Swift"
+                },
+                {
+                  "label": "Loop",
+                  "value": "Aim, draw, release, score"
+                },
+                {
+                  "label": "Team",
+                  "value": "Aileen, Brent, Lilo, Gusti, Kean"
+                },
+                {
+                  "label": "Status",
+                  "value": "150 App Store pre-orders"
+                },
+                {
+                  "label": "Showcase",
+                  "value": "IGDX, 3 days, 140 wishlists"
+                }
+              ],
+              "actions": [
+                {
+                  "label": "App Store",
+                  "target": "url",
+                  "url": "https://apps.apple.com/us/app/robbin-immersive-archery/id6817290880",
+                  "primary": true
+                },
+                {
+                  "label": "Instagram",
+                  "target": "url",
+                  "url": "https://www.instagram.com/robbin.game/",
+                  "primary": false
+                }
+              ],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "fira",
+            "name": "Fira’s Pursuit",
+            "type": "folder",
+            "icon": {
+              "src": "/media/fira/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "video",
+                  "src": "/media/fira/demo.mp4",
+                  "poster": "/media/fira/gameplay.webp",
+                  "alt": "Gameplay demo of Fira’s Pursuit"
+                },
+                "headline": "Fira’s Pursuit",
+                "subheadline": "A two-thumb shapeshifting platformer for mobile, made in a two-week game jam",
+                "blocks": [
+                  {
+                    "title": "My role",
+                    "body": "- Game designer and product manager on a team of six.\n- My concept was the one the team chose to build.\n- Designed the two-thumb controls and all three levels.\n- Ran the prototyping, from paper to code.\n\nWe made Fira’s Pursuit in two weeks for GameSeed 2026, one of the biggest game jams in Indonesia, and entered the mobile category. It was our first game jam, and for many of us it was our first game.\n\nI worked as game designer and product manager. The rest of the team was Danu Raditya (game artist), Marleen Pangestu (UI/UX and art), Anabel Oklana (narrative), and Owen Limantoro and Mark Lorens (developers).",
+                    "image": {
+                      "src": "/media/fira/logo.webp",
+                      "alt": "Wooden sign reading Fira’s Pursuit"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Results and recognition",
+                    "body": "- Top 10 in the mobile category at GameSeed 2026, and top 60 overall across PC and mobile, on our first game jam.\n- Top 12 finalist at Indie Game Ignite, COMPFEST, Universitas Indonesia.\n- Exhibited to the public at Universitas Indonesia in Jakarta, where I set up and ran our booth.\n- Reviewed by people from the game industry, including Garena and game studios in Indonesia.\n\nAt GameSeed 2026, Fira’s Pursuit placed in the top 60 overall, counting PC and mobile entries together. In the mobile category, it made the top 10, on our first game jam.\n\nWe then entered the same game in Indie Game Ignite at COMPFEST, held at Universitas Indonesia, and made the top 12 finalists. As finalists, we exhibited the game to the public at Universitas Indonesia in Jakarta. I went there and set up our booth, and the game was reviewed by people from the industry, including Garena and game studios in Indonesia.",
+                    "imageSide": "left",
+                    "image": {
+                      "src": "/media/fira/exhibition-2-ea80d5.webp",
+                      "alt": "exhibition at University of Indonesia"
+                    }
+                  },
+                  {
+                    "title": "Choosing the idea",
+                    "body": "- Picked the Inner Child theme out of three, because it suited our team.\n- Everyone pitched an idea, and we weighed each one for mobile, fun, and scope.\n- My idea won: a kid who shapeshifts into animals to get past obstacles.\n\nGameSeed offered three themes. We chose Inner Child, because it fit what our team could build.\n\nWe started by having everyone pitch an idea and the mechanics behind it. For each one we asked why it worked on mobile, why it suited this team, what made it fun or not fun, and what we could scope down. The team chose my idea: a kid who can shapeshift into different animals to get through different obstacles.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Designing for two thumbs",
+                    "body": "- Left thumb picks an animal on a radial wheel, right thumb does that animal’s action.\n- Built on the way mobile shooters split movement and action between thumbs.\n- Fast paced, inspired by Block Blast and Flappy Bird.\n\nI designed the controls specifically for mobile, so that both thumbs work independently. In a mobile shooter, your left thumb moves and your right thumb shoots or interacts. Fira’s Pursuit is a 2D platformer that uses the same split: the left thumb picks a form on a radial wheel, and the right thumb does that form’s action.\n\nThat split is also where the challenge comes from. To get through a level, you have to remember which animal to pick, when to act, and in what order, until it becomes muscle memory. We wanted it fast paced, so you have to react quickly, but you can also learn the run and memorize the moves. Our main inspirations were Block Blast and Flappy Bird.",
+                    "image": {
+                      "src": "/media/fira/gameplay.webp",
+                      "alt": "Fira as a green frog gliding between brick platforms, with a frog-form button on the right"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Prototyping and scoping",
+                    "body": "- Started with paper prototypes to test the two-thumb controls at speed.\n- Built a coded prototype in Swift with AI, first on PC and then with mobile controls.\n- Scoped down to Fira plus three animals, each built for its own obstacle.\n\nAlmost every step raised a question whose answer affected the rest of development, so I relied on rapid prototyping. The first prototypes were on paper, to see how players felt moving both thumbs in a certain way while obstacles came at them at a fast pace.\n\nNext, I used AI to build a simple coded prototype in Swift, first on PC and then with mobile controls, to feel how it actually played. Once we found a way to play that worked, we scoped down a lot. The biggest cut was the number of animals: Fira plus three animal forms.\n\n- Fira dashes over obstacles.\n- The frog jumps.\n- The rhino smashes breakable objects.\n- The armadillo shields you from projectiles.\n\nEach form is designed to get past an obstacle unique to it. Fira and the frog are the exception, since they can sometimes be used interchangeably.",
+                    "image": {
+                      "src": "/media/fira/armadillo.webp",
+                      "alt": "Fira curled into an armadillo rolling toward a log, with a roll-form button on the right"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Level design",
+                    "body": "- Designed all three levels myself, and spent most of the two weeks on them.\n- A clean run of a level takes about 60 to 70 seconds, but you fail a lot on the way.\n- Each failure teaches the timing and the form switches, so you improve with every attempt.\n\nLevel one starts with only Fira and then unlocks the frog. The difficulty rises through the levels, and level three unlocks every animal.\n\nThe game looks like a child’s game, with hand-drawn art and cute animals, but it’s harder than people expect. You fail often, and each failure teaches you the timing and the muscle memory of switching forms. That’s the premise of the game: you get better with every attempt, and every level can be finished.\n\nLevel design took most of my two weeks. I had to get the pacing and difficulty right, and lay out each level so it shows players what they can do, so they learn more as they go. Through playtests, I also made sure it never got overwhelming and that everyone understood what each form could do.\n\nThat meant deciding which part of a level to reveal and when the player needs to see it, when things happen, like the falling spikes, and where the stress peaks sit. In one part, for example, you have to switch between three forms just to get through.",
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "A 2D mobile platformer where a kid shapeshifts into animals to get past obstacles. Made in two weeks for GameSeed 2026, where it placed top 10 in mobile, then a top 12 finalist at COMPFEST Indie Game Ignite.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Game Designer & Product Manager"
+                },
+                {
+                  "label": "Made for",
+                  "value": "GameSeed 2026, 2 weeks"
+                },
+                {
+                  "label": "Results",
+                  "value": "Top 10 mobile, COMPFEST finalist"
+                },
+                {
+                  "label": "Genre",
+                  "value": "2D mobile platformer"
+                },
+                {
+                  "label": "Left thumb",
+                  "value": "Pick a form on the wheel"
+                },
+                {
+                  "label": "Right thumb",
+                  "value": "The current form’s action"
+                },
+                {
+                  "label": "Art",
+                  "value": "Crayon and pencil"
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Play on itch.io",
+                  "target": "url",
+                  "url": "https://seedacademy.itch.io/firas-pursuit",
+                  "primary": true
+                }
+              ],
+              "media": [],
+              "background": {
+                "mode": "gradient",
+                "angle": 180,
+                "from": "#1f4a78",
+                "to": "#132436"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "space-opurrator",
+            "name": "Space Opurrator",
+            "type": "folder",
+            "icon": {
+              "src": "/media/space-opurrator/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "video",
+                  "src": "/media/space-opurrator/demo.mp4",
+                  "poster": "/media/space-opurrator/splash.webp",
+                  "alt": "Gameplay demo of Space Opurrator"
+                },
+                "headline": "Space Opurrator",
+                "subheadline": "Two cats, one spaceship, and a control panel split across both phones",
+                "blocks": [
+                  {
+                    "title": "My role",
+                    "body": "- Game designer and product manager.\n- Made for an internal game jam at the Apple Developer Academy. The theme was Compact, and a defining judging criterion was that the game feel Apple-like.\n- For us, Apple-like meant an experience as fluid and polished as Apple's apps, and as inventive as Apple's technology.\n- Team of six: me as game designer, two developers, two artists, and one UI/UX designer.\n- Built in Godot. We looked at doing the haptics in Swift, then kept the whole game in Godot because it was faster for the jam.\n\nI was the game designer and product manager. The jam was internal to the Apple Developer Academy, the theme was Compact, and one thing the judges cared about was whether the game felt Apple-like. We spent a long time on what that meant, and settled on two things: the experience should feel as fluid and polished as Apple's apps, and it should feel as inventive as Apple's technology.\n\nThe team was six people: me as game designer, two developers, two artists, and one UI/UX designer. We built the game in Godot. We looked at doing the haptics in Swift, then kept everything in Godot, because that was faster for the short jam.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "A co-op game you play sitting side by side",
+                    "body": "- Inspired by Family Style and Overcooked.\n- The fun we wanted was the social part: two people who have to talk, get a little frustrated, and still make progress together.\n- We tried player versus player. Sharing one objective was more fun.\n- We wanted that two-phone feeling inside Godot, so both phones join a game room over a local network.\n\nFamily Style was the game that pointed us there. We first thought it used the multiplayer built into iPhones. It runs on its own server. What we took from it was the feeling of two phones playing together.\n\nWe wanted a co-op game in that spirit, combined with something like Overcooked. The two players sit right next to each other, so we designed the whole game around the talking: you have to communicate, you get a bit frustrated with each other, and you progress together.\n\nWe considered making it player versus player. Once we tried the multiplayer concept, sharing one objective and one space was more fun.\n\nWe wanted to mimic that two-phone multiplayer feeling, and we had to deliver it through a game engine. In Godot, the way to do that was a local network: both phones on the same Wi-Fi, or one phone's hotspot, then the same game room.",
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Two cats, one control panel",
+                    "body": "- Two players sit side by side. Each one plays a cat crammed into the same spaceship.\n- One giant control panel runs across both phones, and each player only sees their own side.\n- Swipe on either phone and both screens move together. Both phones join the same game room over a local network: the same Wi-Fi, or one phone's hotspot.\n\nIt started as two characters cramped in front of a control panel in space. We turned them into cats to make it more fun and more absurd.\n\nThe left cat only sees the left of the ship and the right cat only sees the right, but the control panel is one piece running from one screen to the other. That local network is what keeps the two phones in one game room. The players sit next to each other, and the screens stay locked together. Swipe left on one phone and the other phone follows, and the same the other way. Some things only one player can see.",
+                    "image": {
+                      "src": "/media/space-opurrator/splash.webp",
+                      "alt": "Title screen with a cat in a purple spaceship beside the words Space Opurrator and a Play button"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Levels you can only clear by talking",
+                    "body": "- Buttons and obstacles are generated randomly, so a level can't be memorised.\n- One player spots the obstacle, the other decodes it.\n- The buttons sit on both sides, so you swipe to find them, and the big button in the middle clears the obstacle.\n\nBecause the buttons and the obstacles are randomised, the two players have to tell each other where the buttons are, what the obstacle is, and the order the buttons go in.\n\nIn a typical obstacle, player one spots it and player two decodes it. The buttons they need are spread across the left and the right of the panel, so both of them swipe to find the right ones. The biggest button, in the middle, is what clears the obstacle.",
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "The meter is their satisfaction",
+                    "body": "- The cats are evil, and the meter is how satisfied they are. Destroying obstacles is what fills it.\n- Satisfaction drains on its own. Each obstacle destroyed adds some back.\n- Empty satisfaction ends the run: you got really bored and sleepy. Hit the target and the level clears.\n\nWe needed the levels to put pressure on the players while keeping the social part fun. Overcooked puts a timer on each level and rates how you did. Family Style drains a timer and adds time back whenever you clear an obstacle. We took that clock and made it the cats' satisfaction.\n\nThe cats want to destroy the obstacles. Left alone, satisfaction drains. Destroy an obstacle and it climbs. The point of each level is to destroy as many as possible, as fast as possible, so they stay satisfied.\n\nHit the target and the level clears. After a short break you go straight into the next one, harder each time. Drain the meter to empty and the run ends on \"you got really bored and sleepy,\" and the screen counts how many targets you destroyed. Lose and you start again from level one. The score is the number of levels you reach.",
+                    "imageSide": "right",
+                    "image": {
+                      "src": "/media/space-opurrator/game-over.webp",
+                      "alt": "Mission failed screen reading you got really bored and sleepy, with a count of targets destroyed, Play Again, and Exit"
+                    }
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "A two-player co-op for iPhone. Two cats share one spaceship and one control panel split across both phones, and you have to talk to each other to destroy obstacles before their satisfaction runs out.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Game Designer & Product Manager"
+                },
+                {
+                  "label": "Made for",
+                  "value": "Internal Academy game jam"
+                },
+                {
+                  "label": "Theme",
+                  "value": "Compact"
+                },
+                {
+                  "label": "Players",
+                  "value": "2, sitting side by side"
+                },
+                {
+                  "label": "Engine",
+                  "value": "Godot"
+                },
+                {
+                  "label": "Connection",
+                  "value": "Local network, Wi-Fi or hotspot"
+                },
+                {
+                  "label": "Art",
+                  "value": "Pixel"
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Join TestFlight",
+                  "target": "url",
+                  "url": "https://testflight.apple.com/join/NG6KZDCK",
+                  "primary": true
+                }
+              ],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "woohoo-land",
+            "name": "WoohooLand",
+            "type": "folder",
+            "icon": {
+              "src": "/media/woohoo/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "video",
+                  "src": "/media/woohoo/demo.mp4",
+                  "poster": "/media/woohoo/midway.webp",
+                  "alt": "Demo of WoohooLand"
+                },
+                "headline": "WoohooLand",
+                "subheadline": "A hand-drawn puzzle about a spirit who possesses people to wreck a theme park",
+                "blocks": [
+                  {
+                    "title": "My role",
+                    "body": "- Game designer and product manager for Max Squared, a team of six.\n- Our final project at the Apple Developer Academy: eight weeks, from late September to late November 2026.\n- We made a vertical slice in Unity, so everyone could practice how a studio works, from design to art to engineering.\n\nWoohooLand was the final project at the Apple Developer Academy, and I was the game designer and product manager. Max Squared is six people: Amanda Dorotea on game and UI design, Danu Raditya on art, Anthony Martin on sound, and Aulia Agustina and Mark Pardede on programming.\n\nWe gave it close to two months. The decision at the start was to build a vertical slice in Unity rather than a finished game, so the developers, the artists, and I could learn the way a studio actually works.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Finding the game",
+                    "body": "- Three pillars: whimsical, dark, and blurred lines. Blurred lines means the harm always reads as a cartoon.\n- About twenty ideas, cut to four, then to one.\n- The idea we chose was a spirit climbing a food chain through animal sacrifices. The mechanics never worked.\n- George, a pedagogy lead for the Academy across Asia Pacific, pulled us onto the chaos instead. We made that the center of the game.\n\nWe started from what each of us wanted to play, what reaction we wanted from a player, and which mechanics we wanted to try. That settled into three pillars: whimsical, dark, and blurred lines. From there everyone ideated on their own. We had about twenty ideas, sorted them to four, and committed to one.\n\nThat idea was a long way from WoohooLand. You played a spirit that used animal sacrifices to move up a chain of predators. We spent days on the mechanics, the story, the kind of spirit, the animal society, the map, and how any of it would be fun. A lot of it did not hold.\n\nMentors and people from Apple kept telling us where it was stuck, and one session with George settled it. He did not stay on the sacrifice or the animals. He stayed on the chaos: the fantasy of causing it, as a spirit who does not care. That became the center of the game.",
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "One Ferris wheel",
+                    "body": "- George had us reverse engineer a disaster. A Ferris wheel comes off if the screws are loose, the speed is too high, and nobody is watching.\n- A theme park gave us crowds and rides, so one small act hits a lot of people. Final Destination, Untitled Goose Game, and Little Kitty, Big City were the references.\n- Bumper cars and a roller coaster did not fit the time. We shipped one ride.\n- The smaller disasters all feed the Ferris wheel, instead of sitting off to the side.\n\nWe were also stuck on the level. Chaos could live in any setting built on trickery, and a theme park won: there is always something happening, and whatever you do reaches a crowd. George's version of the design was to reverse engineer the disaster. A Ferris wheel falls off its hinges when the screws are loose, the speed is high, and the area is left unguarded. We built the level out of that.\n\nThe first plan had several rides, with the Ferris wheel first, then bumper cars, then a roller coaster, plus small disasters you could find and set off around the park. Our mentor was right that the side disasters did not connect to anything, and the extra rides did not fit the time we had. We cut it to one slice, the Ferris wheel, and reworked every small objective so it feeds the wheel.",
+                    "image": {
+                      "src": "/media/woohoo/midway.webp",
+                      "alt": "Night carnival with a ferris wheel, a crowd, and a unicorn sign spelling Woohoo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Ruckus",
+                    "body": "- Ruckus is a young spirit. In life he was a construction worker on the park.\n- He was sacrificed as tumbal proyek, an Indonesian belief that a project needs a human sacrifice to succeed. The park opened without him, and he came back for revenge.\n- He enjoys the chaos. The disasters are cartoons: no gore, and children are never the target.\n- A spirit cannot touch anything, so he possesses people and uses what they can reach. A visitor can use the park. The electrician can open the electrical box. The ride operator can use the control panel.\n\nTumbal proyek is an Indonesian term, from stories and conspiracies about construction: someone has to be sacrificed for a project to succeed. It fitted a game that was already whimsical, a bit grim, and played for comedy, and it gave the spirit a reason.\n\nRuckus helped build WoohooLand. His colleagues sacrificed him, he came back as a spirit, and the park was already open. He wants revenge, and he has fun doing it. Because he cannot touch an object himself, he possesses someone who can. Who you possess decides what you are allowed to do.",
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "The level",
+                    "body": "- Explosive Diarrhea, the tutorial: pull the out-of-order sign, open the valve, and a visitor sets off the toilet.\n- A-Leak-Tricity: flood the dance floor, drop a live cable in the water, and the electrician comes running. Possess him and cut power to the wheel.\n- Flaming Hot Dogs: propane, a fan, and the hot dog stand. The blast wakes the ride technician. Possess him and loosen the hinges.\n- Stink out the mascot, wreck the staff locker room, and the ride operator runs over. Possess the operator, push the wheel to full speed, and it tears off and rolls through the park.\n\nThe slice is one big level. A short tutorial teaches possession and how objects work, and then three puzzles take down the Ferris wheel. Each puzzle exists to fetch the one person who can do the next step.\n\nExplosive Diarrhea walks you through it. The toilet is out of order. You turn the water valve up, take the sign down, and let a visitor walk in. The toilet bursts.\n\nA-Leak-Tricity is the first real puzzle. The goal is to open the electrical box and cut power to the wheel, and the electrician is nowhere around. A speaker cable is pulled loose and still live, and a drinking fountain nearby is leaking. Pump the fountain until the water covers the dance floor, then drop the cable in. The dancers get a cartoon shock, the electrician comes to fix it, and you possess him and kill the power.\n\nFlaming Hot Dogs wakes the ride technician, who is asleep. Propane, a fan, and the hot dog stand make the blast. Once he is up and headed for the wheel, you possess him and loosen the hinges.\n\nWith the hinges loose and the power back, the last step is speed. You stink out the mascot on the way to wrecking the staff locker room, the ride operator comes running, you possess the operator, and you push the wheel as fast as it goes. It jumps the hinges, rolls off, and flattens the buildings and the crowd on the way out.",
+                    "image": {
+                      "src": "/media/woohoo/frame.webp",
+                      "alt": "A photo frame burning in front of a ferris wheel, with a wide-eyed character in the corner"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "How we spent the two months",
+                    "body": "- Developers new to Unity, and the sound designer, started learning their tools before production. Unity for a 2.5D game, and FMOD for the audio.\n- I decided where everything sat. Amanda laid the map out.\n- One Notion page held the design, the level, the characters, the art and item lists, the map, and the tasks for engineering, art, and sound.\n- All the art is hand-drawn. We used AI only for throwaway prototypes, to test whether an idea was fun. None of it shipped.\n- One of the more popular games at the Academy's final exhibition in Bali. The slice is on TestFlight. It is built for Mac, and an iOS port is underway, because the controls are simple enough for a phone.\n\nTwo months was short for a whole park and long for a single slice, so the schedule had to be deliberate. Before production, the developers who did not know Unity started learning it, especially for 2.5D, and Anthony started on sound design and FMOD. Researching the tools first is what made the project work. While they learned, I could design the game and the level.\n\nI called where things should go on the map, and Amanda, who handles UI, laid it out. Everything else lived in one Notion page: the game design, the level design, every character, the art list, the items, the map, the engineering tasks, the art tasks, and the sound. We kept talking the whole way through.\n\nThe art is entirely hand-drawn. AI was part of development, for quick prototypes we could playtest and for spotting ideas we had missed, and none of that art is in the game. At the Academy's final exhibition in Bali it was one of the more popular games. The slice is on TestFlight, built for Mac, with an iOS version in progress.",
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "A 2.5D possession puzzle. Ruckus, a spirit sacrificed to finish a theme park, possesses the staff and the visitors to bring the Ferris wheel down. Final project at the Apple Developer Academy, with Max Squared.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Game Designer & Product Manager"
+                },
+                {
+                  "label": "Studio",
+                  "value": "Max Squared, team of 6"
+                },
+                {
+                  "label": "Made for",
+                  "value": "Academy capstone, 8 weeks"
+                },
+                {
+                  "label": "Engine",
+                  "value": "Unity, 2.5D"
+                },
+                {
+                  "label": "Platform",
+                  "value": "Mac, iOS in progress"
+                },
+                {
+                  "label": "Status",
+                  "value": "TestFlight"
+                },
+                {
+                  "label": "Art",
+                  "value": "Hand-drawn, no AI"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "software-projects",
+        "name": "Software Projects",
+        "type": "folder",
+        "icon": {
+          "src": "/media/software-projects/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder – 2 items",
+          "summary": "iOS and web products.",
+          "info": [
+            {
+              "label": "Cara",
+              "value": "iOS app"
+            },
+            {
+              "label": "Povvy",
+              "value": "Web app"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": [
+          {
+            "id": "cara",
+            "name": "Cara",
+            "type": "folder",
+            "panel": {
+              "kind": "iOS app",
+              "summary": "My role: product manager and iOS developer.\n\nAn iOS app for the caregiver, not the patient. Post-stroke home care as a daily checklist with plain-language steps and safety rules inside the step itself.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Product Manager & iOS Developer"
+                },
+                {
+                  "label": "Stack",
+                  "value": "SwiftUI, SwiftData, MVVM"
+                },
+                {
+                  "label": "Platform",
+                  "value": "iOS 26+"
+                },
+                {
+                  "label": "Team",
+                  "value": "CH3-PM-Team4"
+                },
+                {
+                  "label": "Context",
+                  "value": "Apple Developer Academy"
+                },
+                {
+                  "label": "Status",
+                  "value": "Academy project, no backend"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "povvy",
+            "name": "Povvy",
+            "type": "folder",
+            "panel": {
+              "kind": "Web app",
+              "summary": "My role: I'm building it on my own, from product and design to code.\n\nMemories, kept warm. Guests leave video messages at a celebration through a QR code, and the family keeps them.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Solo builder"
+                },
+                {
+                  "label": "Stack",
+                  "value": "Next.js, Vite, Cloudflare"
+                },
+                {
+                  "label": "Storage",
+                  "value": "Workers + R2"
+                },
+                {
+                  "label": "Setup",
+                  "value": "One app, configured per event"
+                },
+                {
+                  "label": "Status",
+                  "value": "In progress"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "name": "About Me",
+        "type": "folder",
+        "icon": {
+          "src": "/media/about/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder – 4 items",
+          "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product — Vidio, Tiket.com, then Free Fire Indonesia at Garena — now building the thing myself at the Apple Developer Academy. Talk to users, write the spec, ship with engineering, measure — same loop at every stop.",
+          "info": [
+            {
+              "label": "Full name",
+              "value": "Kennard Mahib Bariumanto"
+            },
+            {
+              "label": "Based in",
+              "value": "Kuta, Bali"
+            },
+            {
+              "label": "Stack",
+              "value": "Swift, React, Godot"
+            },
+            {
+              "label": "Next",
+              "value": "Fully funded master’s"
+            },
+            {
+              "label": "2026–now",
+              "value": "Apple Developer Academy — Game Designer, PM, iOS"
+            },
+            {
+              "label": "2024–26",
+              "value": "Garena, Product & Operations Associate, Free Fire ID"
+            },
+            {
+              "label": "2024",
+              "value": "Tiket.com, PM Intern"
+            },
+            {
+              "label": "2021–22",
+              "value": "Vidio, PM Intern"
+            },
+            {
+              "label": "2022",
+              "value": "Monash University, IISMA exchange"
+            },
+            {
+              "label": "2019–24",
+              "value": "ITS, BSc Information Systems"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": [
+          {
+            "id": "tech-game-background",
+            "name": "Tech & Game Background",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/tech-game-background/me-2-c54a5b.webp",
+                  "alt": "kean at FFWS",
+                  "focus": 44
+                },
+                "headline": "Tech & Game Background",
+                "subheadline": "Free Fire at Garena, game design at the Academy, and product internships before that.",
+                "blocks": [
+                  {
+                    "title": "Garena · Free Fire Indonesia",
+                    "body": "Product & Operations Associate for Free Fire Indonesia at Garena, from 2024 to 2026.\n\nI handled the local side of the game. On product, that was player research, the new-player experience, and patch communications with marketing, community, and the team in Shanghai. On operations, that was the assets going into the game, and cheats in the Indonesian community.\n\nThe projects themselves are on the Free Fire page.",
+                    "image": {
+                      "src": "/media/tech-game-background/me-959a93.webp",
+                      "alt": "Placeholder — Free Fire / Garena work photo or asset still"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Apple Developer Academy",
+                    "body": "At the Apple Developer Academy in Bali I focus on game design and product management, and I build in Swift and Unity.\n\nRobbin, an AR archery game, was showcased at IGDX 2026. Fira’s Pursuit, made with a team of six, placed top 10 in mobile at GameSeed 2026 and was a top 12 finalist at COMPFEST Indie Game Ignite. I also worked on Space Opurrator and WoohooLand.",
+                    "image": {
+                      "src": "/media/tech-game-background/img-5765-cf661b.webp",
+                      "alt": "Placeholder — Academy, Robbin, or team build photo"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Before that",
+                    "body": "Before Garena I did two product internships.\n\nAt Tiket.com in 2024 I was on the Discovery team, on the homepage. I worked on the search bar, homepage optimization, internal tools, and ways to get homepage changes out faster. I also worked on the A/B testing tools.\n\nAt Vidio, from 2021 to 2022, I was on the subscription and payment team. I helped with the CTAs that make it easier to subscribe, especially for freemium users who watch free content and look likely to go premium.",
+                    "image": {
+                      "src": "/media/tech-game-background/img-1104-5d9903.webp",
+                      "alt": "Placeholder — Tiket.com or Vidio era photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Why I ship",
+                    "body": "Whenever I have been part of building something, I have wanted to own the whole build, so I understand what I got out of it.\n\nAs a product manager, that means I understand the whole path of making an app. For myself, it means I am responsible for what I make.\n\nIt fits what I like doing. I like to experiment, and I like exploring until I find something new. I also want a creative idea of mine to end up built.",
+                    "image": {
+                      "src": "/media/tech-game-background/a3517c78-417c-4f46-ba7e-a7816888738f-c6591a.webp",
+                      "alt": "Placeholder — a still that shows you building, not presenting"
+                    },
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "Product and operations for Free Fire Indonesia at Garena, from 2024 to 2026. Now I focus on game design and product management at the Apple Developer Academy, and I build in Swift and Unity. Before that, product internships at Tiket.com and Vidio.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "🖥️"
+            }
+          },
+          {
+            "id": "education-freelance",
+            "name": "Education & Freelance",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/about/placeholder.webp",
+                  "alt": "Placeholder — replace with campus, Melburne, or studio photo"
+                },
+                "headline": "Education & Freelance",
+                "subheadline": "ITS · Monash IISMA · open to scoped work",
+                "blocks": [
+                  {
+                    "title": "Degree",
+                    "body": "BSc Information Systems at ITS Surabaya, 2019–2024. GPA 3.74/4.00.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — ITS campus or graduation photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Exchange",
+                    "body": "Monash University, Melbourne under IISMA, Jul–Nov 2022. GPA 3.50, High Distinction.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Monash / Melbourne exchange photo"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "What’s next",
+                    "body": "IELTS 8.5 in hand. Applying for fully funded international master’s programs. [TODO: name the target field and countries — e.g. HCI / product / game tech · AU / EU / US.]",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — study or application context photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Freelance",
+                    "body": "Open when the scope is clear — web, iOS, and scoped product work. [TODO: list 2–3 offer types you’d actually take, with a rough scope example each — e.g. “landing page + CMS handoff,” “SwiftUI MVP,” “voiceover for a product video.” Drop anything you don’t want.]",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — a shipped freelance deliverable still"
+                    },
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "ITS Information Systems (GPA 3.74), Monash IISMA exchange (High Distinction), IELTS 8.5. Master’s applications and freelance when scope is clear.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "👨‍🏫"
+            }
+          },
+          {
+            "id": "studies",
+            "name": "Studies",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/about/placeholder.webp",
+                  "alt": "Placeholder — replace with TEDx, MUN, or alumni event photo"
+                },
+                "headline": "Studies",
+                "subheadline": "Scholarships, leadership, and what came of them",
+                "blocks": [
+                  {
+                    "title": "Monash · IISMA",
+                    "body": "Courses: Leadership Principles and Practices, Organisations and Society, Managing Intercultural Communication, Media Foundation. Built a platform that connected 1500+ students to scholarship awardees for knowledge transfer.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Monash or IISMA cohort photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "At ITS",
+                    "body": "TEDxITS local speaker (2023). XL Future Leaders by XL Axiata — 190 of 41,000+. Singapore MUN 2021 award. Most Outstanding Delegate, Ethics MUN 2021. International Summit Scholarship. Featured in Kumparan and Jawa Pos.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — TEDxITS or award moment"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Leadership",
+                    "body": "President, ITS Model United Nations Club — 47 staff across six departments, 19 programs, 40+ national and international awards. Community Engagement Director, IISMA Alumni Club — 4500+ alumni, events across 23 cities, 1000+ gathered.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — MUN or IISMA alumni event"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Certificates",
+                    "body": "AWS Cloud Computing Graduate. SAP Introduction S/4HANA.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — certificate or badge still (optional)"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "[TODO] Toward",
+                    "body": "One sentence on what you’re studying toward next — master’s focus, research interest, or the problem space you want depth in.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — image for where you’re headed next"
+                    },
+                    "imageSide": "right"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "IISMA at Monash, TEDxITS, XL Future Leaders, MUN leadership, IISMA alumni community work.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "📚"
+            }
+          },
+          {
+            "id": "out-of-office",
+            "name": "Out Of Office (OOO)",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/about/placeholder.webp",
+                  "alt": "Placeholder — replace with a personal photo from Bali or Jakarta"
+                },
+                "headline": "Out Of Office",
+                "subheadline": "What isn’t on the CV",
+                "blocks": [
+                  {
+                    "title": "Home base",
+                    "body": "Grew up in Jakarta. Live in Kuta, Bali.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Jakarta or Kuta life photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "[TODO] Weekend",
+                    "body": "What a good weekend in Bali or Jakarta actually looks like — specific, not generic.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — a real weekend moment"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "[TODO] Hobby",
+                    "body": "One thing you do weekly: games you play, sport, music, film, cooking. Name it.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — hobby in action"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "[TODO] Away",
+                    "body": "A travel or community thing you’re proud of outside work.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — travel or community still"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "[TODO] Recharge",
+                    "body": "How you reset before a hard week. Keep the voice direct — no “passionate about.” Skip anything you wouldn’t say to a hiring manager. Optional side craft (voiceover, writing) can live here too.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — how you recharge"
+                    },
+                    "imageSide": "right"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "Jakarta-born, based in Kuta. Personal beats still to fill in.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "✈️"
+            }
+          }
+        ]
+      },
+      {
+        "id": "achievements",
+        "name": "Achievements & Certifications",
+        "type": "folder",
+        "panel": {
+          "kind": "Folder",
+          "summary": "",
+          "info": [
+            {
+              "label": "IELTS",
+              "value": "8.5"
+            },
+            {
+              "label": "Duolingo English",
+              "value": "145/160"
+            },
+            {
+              "label": "ITS GPA",
+              "value": "3.74/4.00"
+            },
+            {
+              "label": "IISMA, Monash",
+              "value": "High Distinction"
+            },
+            {
+              "label": "Garena",
+              "value": "Weekly QA 3 days to 1"
+            },
+            {
+              "label": "Tiket.com",
+              "value": "+3% CTR on campaigns"
+            },
+            {
+              "label": "Certificates",
+              "value": "AWS Cloud, SAP S/4HANA"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": []
+      },
+      {
+        "id": "contact",
+        "name": "Contact",
+        "type": "folder",
+        "icon": {
+          "src": "/media/contact/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder",
+          "summary": "Email, LinkedIn, or the CV.",
+          "info": [
+            {
+              "label": "Email",
+              "value": "kennard.mahib@gmail.com"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "kennardmahib"
+            },
+            {
+              "label": "Open to",
+              "value": "Freelance web and iOS"
+            }
+          ],
+          "actions": [
+            {
+              "label": "Get in Touch",
+              "target": "email",
+              "primary": true
+            },
+            {
+              "label": "LinkedIn",
+              "target": "linkedin",
+              "primary": false
+            },
+            {
+              "label": "View CV",
+              "target": "cv",
+              "primary": false
+            }
+          ],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": []
+      }
+    ]
+  }
+}

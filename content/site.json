@@ -76,11 +76,11 @@
           },
           {
             "label": "Space Opurrator",
-            "value": "iOS Multipeer Party Game, 2-players co-op"
+            "value": "2-player co-op, one panel across both phones"
           },
           {
             "label": "WoohooLand",
-            "value": "2.5D Puzzle Game, Comedic & Chaotic"
+            "value": "2.5D possession puzzle, Academy capstone"
           }
         ],
         "actions": [],
@@ -425,50 +425,83 @@
                 "alt": "Gameplay demo of Space Opurrator"
               },
               "headline": "Space Opurrator",
-              "subheadline": "A pixel-art space flight",
+              "subheadline": "Two cats, one spaceship, and a control panel split across both phones",
               "blocks": [
                 {
                   "title": "My role",
-                  "body": "I was the game designer and product manager.",
+                  "body": "- Game designer and product manager.\n- Made for an internal game jam at the Apple Developer Academy. The theme was Compact, and a defining judging criterion was that the game feel Apple-like.\n- For us, Apple-like meant an experience as fluid and polished as Apple's apps, and as inventive as Apple's technology.\n- Team of six: me as game designer, two developers, two artists, and one UI/UX designer.\n- Built in Godot. We looked at doing the haptics in Swift, then kept the whole game in Godot because it was faster for the jam.\n\nI was the game designer and product manager. The jam was internal to the Apple Developer Academy, the theme was Compact, and one thing the judges cared about was whether the game felt Apple-like. We spent a long time on what that meant, and settled on two things: the experience should feel as fluid and polished as Apple's apps, and it should feel as inventive as Apple's technology.\n\nThe team was six people: me as game designer, two developers, two artists, and one UI/UX designer. We built the game in Godot. We looked at doing the haptics in Swift, then kept everything in Godot, because that was faster for the short jam.",
                   "imageSide": "right"
                 },
                 {
-                  "title": "Title screen",
-                  "body": "A cat pilots a purple ship. The button says Play.",
+                  "title": "A co-op game you play sitting side by side",
+                  "body": "- Inspired by Family Style and Overcooked.\n- The fun we wanted was the social part: two people who have to talk, get a little frustrated, and still make progress together.\n- We tried player versus player. Sharing one objective was more fun.\n- We wanted that two-phone feeling inside Godot, so both phones join a game room over a local network.\n\nFamily Style was the game that pointed us there. We first thought it used the multiplayer built into iPhones. It runs on its own server. What we took from it was the feeling of two phones playing together.\n\nWe wanted a co-op game in that spirit, combined with something like Overcooked. The two players sit right next to each other, so we designed the whole game around the talking: you have to communicate, you get a bit frustrated with each other, and you progress together.\n\nWe considered making it player versus player. Once we tried the multiplayer concept, sharing one objective and one space was more fun.\n\nWe wanted to mimic that two-phone multiplayer feeling, and we had to deliver it through a game engine. In Godot, the way to do that was a local network: both phones on the same Wi-Fi, or one phone's hotspot, then the same game room.",
+                  "imageSide": "left"
+                },
+                {
+                  "title": "Two cats, one control panel",
+                  "body": "- Two players sit side by side. Each one plays a cat crammed into the same spaceship.\n- One giant control panel runs across both phones, and each player only sees their own side.\n- Swipe on either phone and both screens move together. Both phones join the same game room over a local network: the same Wi-Fi, or one phone's hotspot.\n\nIt started as two characters cramped in front of a control panel in space. We turned them into cats to make it more fun and more absurd.\n\nThe left cat only sees the left of the ship and the right cat only sees the right, but the control panel is one piece running from one screen to the other. That local network is what keeps the two phones in one game room. The players sit next to each other, and the screens stay locked together. Swipe left on one phone and the other phone follows, and the same the other way. Some things only one player can see.",
                   "image": {
                     "src": "/media/space-opurrator/splash.webp",
                     "alt": "Title screen with a cat in a purple spaceship beside the words Space Opurrator and a Play button"
                   },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Levels you can only clear by talking",
+                  "body": "- Buttons and obstacles are generated randomly, so a level can't be memorised.\n- One player spots the obstacle, the other decodes it.\n- The buttons sit on both sides, so you swipe to find them, and the big button in the middle clears the obstacle.\n\nBecause the buttons and the obstacles are randomised, the two players have to tell each other where the buttons are, what the obstacle is, and the order the buttons go in.\n\nIn a typical obstacle, player one spots it and player two decodes it. The buttons they need are spread across the left and the right of the panel, so both of them swipe to find the right ones. The biggest button, in the middle, is what clears the obstacle.",
                   "imageSide": "left"
                 },
                 {
-                  "title": "Mission failed",
-                  "body": "Nod off and the run ends. The screen says you got really bored and sleepy.",
+                  "title": "The meter is their satisfaction",
+                  "body": "- The cats are evil, and the meter is how satisfied they are. Destroying obstacles is what fills it.\n- Satisfaction drains on its own. Each obstacle destroyed adds some back.\n- Empty satisfaction ends the run: you got really bored and sleepy. Hit the target and the level clears.\n\nWe needed the levels to put pressure on the players while keeping the social part fun. Overcooked puts a timer on each level and rates how you did. Family Style drains a timer and adds time back whenever you clear an obstacle. We took that clock and made it the cats' satisfaction.\n\nThe cats want to destroy the obstacles. Left alone, satisfaction drains. Destroy an obstacle and it climbs. The point of each level is to destroy as many as possible, as fast as possible, so they stay satisfied.\n\nHit the target and the level clears. After a short break you go straight into the next one, harder each time. Drain the meter to empty and the run ends on \"you got really bored and sleepy,\" and the screen counts how many targets you destroyed. Lose and you start again from level one. The score is the number of levels you reach.",
+                  "imageSide": "right",
                   "image": {
                     "src": "/media/space-opurrator/game-over.webp",
-                    "alt": "Mission failed screen reading you got really bored and sleepy, with Play Again and Exit"
-                  },
-                  "imageSide": "right"
+                    "alt": "Mission failed screen reading you got really bored and sleepy, with a count of targets destroyed, Play Again, and Exit"
+                  }
                 }
               ]
             },
             "kind": "Document",
-            "summary": "A cat pilots a purple ship and shoots targets. Nod off, and the mission fails.",
+            "summary": "A two-player co-op for iPhone. Two cats share one spaceship and one control panel split across both phones, and you have to talk to each other to destroy obstacles before their satisfaction runs out.",
             "info": [
               {
                 "label": "Role",
                 "value": "Game Designer & Product Manager"
               },
               {
-                "label": "Art",
-                "value": "Pixel"
+                "label": "Made for",
+                "value": "Internal Academy game jam"
               },
               {
-                "label": "Fail state",
-                "value": "Bored and sleepy"
+                "label": "Theme",
+                "value": "Compact"
+              },
+              {
+                "label": "Players",
+                "value": "2, sitting side by side"
+              },
+              {
+                "label": "Engine",
+                "value": "Godot"
+              },
+              {
+                "label": "Connection",
+                "value": "Local network, Wi-Fi or hotspot"
+              },
+              {
+                "label": "Art",
+                "value": "Pixel"
               }
             ],
-            "actions": [],
+            "actions": [
+              {
+                "label": "Join TestFlight",
+                "target": "url",
+                "url": "https://testflight.apple.com/join/NG6KZDCK",
+                "primary": true
+              }
+            ],
             "media": [],
             "background": {
               "mode": "default"
@@ -493,50 +526,88 @@
                 "alt": "Demo of WoohooLand"
               },
               "headline": "WoohooLand",
-              "subheadline": "A hand-drawn park at night",
+              "subheadline": "A hand-drawn puzzle game about a spirit who possesses people to wreck a theme park",
               "blocks": [
                 {
                   "title": "My role",
-                  "body": "I was the game designer and product manager.",
+                  "body": "- I was the game designer and product manager for Max Squared, a team of six.\n- WoohooLand was our final project at the Apple Developer Academy. It ran eight weeks, from late September to late November 2026.\n- We built a vertical slice in Unity so the whole team could practice the way a game studio works.\n\nWoohooLand was our final project at the Apple Developer Academy, and I was the game designer and product manager. Max Squared has six people, covering game and UI design, art, sound, and programming.\n\nThe project ran close to two months. At the start, we decided to build a vertical slice in Unity instead of a finished game. That way the developers, the artists, and I could learn the way a game studio works.",
                   "imageSide": "right"
                 },
                 {
-                  "title": "The midway",
-                  "body": "A ferris wheel, a Woohoo unicorn, and a crowd under the lights.",
+                  "title": "Finding the game",
+                  "body": "- We set three pillars: whimsical, dark, and blurred lines. Blurred lines means the harm always looks like a cartoon.\n- We had about twenty ideas, cut them to four, and then picked one.\n- The first idea we picked was a spirit that climbs a food chain through animal sacrifices. We could not make its mechanics work.\n- George, a pedagogy lead for the Academy across Asia Pacific, told us to focus on the chaos. We made chaos the center of the game.\n\nWe started with the games each of us wanted to play, the reaction we wanted from players, and the mechanics we wanted to try. Those became the three pillars. Then everyone came up with ideas on their own. We had about twenty ideas, cut them to four, and committed to one.\n\nThat idea was very different from WoohooLand. You played a spirit that used animal sacrifices to move up a chain of predators. We spent days on the mechanics, the story, the kind of spirit, the animal society, and the map, and on how to make it fun. Most of it did not work.\n\nMentors and people from Apple kept pointing out where we were stuck. A session with George decided it. He was not interested in the sacrifice or the animals. He was interested in the chaos, and the fantasy of causing it as a spirit who does not care. Chaos became the center of the game.",
+                  "imageSide": "left"
+                },
+                {
+                  "title": "One Ferris wheel",
+                  "body": "- George had us reverse engineer a disaster. A Ferris wheel comes off its hinges if the screws are loose, the speed is too high, and nobody is watching.\n- A theme park has crowds around every ride, so one small action affects many people. Our references were Final Destination, Untitled Goose Game, and Little Kitty, Big City.\n- We did not have time for bumper cars and a roller coaster, so we shipped one ride.\n- Every smaller disaster leads to the Ferris wheel.\n\nWe were also stuck on the setting. Chaos could happen in any place full of tricks, and we chose a theme park because something is always happening there and every action reaches a crowd. George suggested we reverse engineer the disaster. A Ferris wheel falls off its hinges when the screws are loose, the speed is high, and nobody guards the area. We built the level around those three conditions.\n\nThe first plan had three rides: the Ferris wheel, then bumper cars, then a roller coaster. It also had small disasters around the park for players to find. Our mentor pointed out that those small disasters did not connect to anything, and the extra rides did not fit our schedule. We cut the plan to one ride, the Ferris wheel, and redesigned every small objective so it leads to the wheel.",
                   "image": {
                     "src": "/media/woohoo/midway.webp",
                     "alt": "Night carnival with a ferris wheel, a crowd, and a unicorn sign spelling Woohoo"
                   },
+                  "imageSide": "right"
+                },
+                {
+                  "title": "Ruckus",
+                  "body": "- Ruckus is a young spirit. When he was alive, he was a construction worker who built the park.\n- His colleagues sacrificed him as tumbal proyek, an Indonesian belief that a project needs a human sacrifice to succeed. The park opened, and he came back for revenge.\n- He enjoys the chaos. The disasters are cartoons, with no gore, and children are never the target.\n- A spirit cannot touch objects, so Ruckus possesses people and uses what they can reach. A visitor can use the park. The electrician can open the electrical box. The ride operator can use the control panel.\n\nTumbal proyek is an Indonesian term from stories and conspiracies about construction. It means someone has to be sacrificed for a project to succeed. It fit a game that was whimsical, a bit grim, and comedic, and it gave Ruckus a reason to wreck the park.\n\nRuckus helped build WoohooLand. His colleagues sacrificed him, and when he came back as a spirit, the park was already open. He wants revenge, and he has fun getting it. He cannot touch objects himself, so he possesses someone who can. The person you possess decides what you can do.",
                   "imageSide": "left"
                 },
                 {
-                  "title": "Photo frame",
-                  "body": "A frame burns in front of the wheel.",
+                  "title": "The level",
+                  "body": "- The level starts with a tutorial, Explosive Diarrhea, followed by three puzzles: A-Leak-Tricity, Flaming Hot Dogs, and the ride operator.\n- Each puzzle brings in the one person who can do the next step.\n- At the end, the Ferris wheel tears off and rolls through the park.\n\nThe vertical slice is one large level. A short tutorial teaches possession and how objects work. Then three puzzles take down the Ferris wheel, and each puzzle brings in the one person who can do the next step.",
                   "image": {
                     "src": "/media/woohoo/frame.webp",
                     "alt": "A photo frame burning in front of a ferris wheel, with a wide-eyed character in the corner"
                   },
                   "imageSide": "right"
+                },
+                {
+                  "title": "How we spent the two months",
+                  "body": "- Before production, the developers who were new to Unity learned it for a 2.5D game, and the sound designer learned FMOD.\n- I decided where everything goes on the map, and a teammate on UI laid it out.\n- One Notion page held the game design, the level design, the characters, the art and item lists, the map, and the tasks for engineering, art, and sound.\n- All the art is hand-drawn. We used AI only for quick prototypes to test whether an idea was fun, and none of that work is in the game.\n- WoohooLand was one of the more popular games at the Academy's final exhibition in Bali. It is on TestFlight for Mac, and an iOS version is in progress because the controls are simple enough for a phone.\n\nTwo months was short for a whole park and long for a single vertical slice, so I planned the schedule carefully. Before production, the developers who did not know Unity learned it, with a focus on 2.5D, and the sound designer learned sound design and FMOD. I think starting that research early is the main reason the project worked. While they learned, I designed the game and the level.\n\nI decided where things go on the map, and a teammate on UI laid it out. Everything else was on one Notion page: the game design, the level design, every character, the art list, the items, the map, and the tasks for engineering, art, and sound. The team stayed in constant contact.\n\nAll the art is hand-drawn. We used AI during development for quick prototypes we could playtest and to find ideas we had missed, and none of that work is in the game. WoohooLand was one of the more popular games at the Academy's final exhibition in Bali. It is on TestFlight for Mac, with an iOS version in progress.",
+                  "imageSide": "left"
                 }
               ]
             },
             "kind": "Document",
-            "summary": "A hand-drawn amusement park at night. Ferris wheel, a Woohoo unicorn, and a crowd on the midway.",
+            "summary": "A 2.5D possession puzzle game. Ruckus, a spirit who was sacrificed so a theme park would succeed, possesses staff and visitors to bring the Ferris wheel down. WoohooLand was our final project at the Apple Developer Academy, made by Max Squared.",
             "info": [
               {
                 "label": "Role",
                 "value": "Game Designer & Product Manager"
               },
               {
-                "label": "Art",
-                "value": "Hand-drawn"
+                "label": "Studio",
+                "value": "Max Squared, team of 6"
               },
               {
-                "label": "Setting",
-                "value": "A park at night"
+                "label": "Made for",
+                "value": "Academy capstone, 8 weeks"
+              },
+              {
+                "label": "Engine",
+                "value": "Unity, 2.5D"
+              },
+              {
+                "label": "Platform",
+                "value": "Mac, iOS in progress"
+              },
+              {
+                "label": "Status",
+                "value": "TestFlight"
+              },
+              {
+                "label": "Art",
+                "value": "Hand-drawn, no AI"
               }
             ],
-            "actions": [],
+            "actions": [
+              {
+                "label": "Join TestFlight",
+                "target": "url",
+                "url": "https://testflight.apple.com/join/TJRMGmkY",
+                "primary": true
+              }
+            ],
             "media": [],
             "background": {
               "mode": "default"
