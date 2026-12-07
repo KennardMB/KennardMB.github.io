@@ -721,44 +721,45 @@
             "story": {
               "hero": {
                 "type": "image",
-                "src": "/media/about/placeholder.webp",
-                "alt": "Placeholder — replace with a photo or still from your work"
+                "src": "/media/tech-game-background/me-2-c54a5b.webp",
+                "alt": "kean at FFWS",
+                "focus": 44
               },
               "headline": "Tech & Game Background",
-              "subheadline": "PM who codes — Free Fire ops to Academy builds",
+              "subheadline": "Free Fire at Garena, game design at the Academy, and product internships before that.",
               "blocks": [
                 {
                   "title": "Garena · Free Fire Indonesia",
-                  "body": "Product & Operations Associate, Free Fire Indonesia. Moved weekly asset QA into one Notion workspace with automation, cutting it from 3 days to 1 (−66%) for up to 150 assets a week, with 70% fewer human errors on the asset pipeline. Focus groups and research on new-player churn, and an AI tips bot for new players. Anti-cheat for the Indonesian community: hundreds of hacks stopped and hundreds of cheat-promoting accounts taken down.",
+                  "body": "Product & Operations Associate for Free Fire Indonesia at Garena, from 2024 to 2026.\n\nI handled the local side of the game. On product, that was player research, the new-player experience, and patch communications with marketing, community, and the team in Shanghai. On operations, that was the assets going into the game, and cheats in the Indonesian community.\n\nThe projects themselves are on the Free Fire page.",
                   "image": {
-                    "src": "/media/about/placeholder.webp",
+                    "src": "/media/tech-game-background/me-959a93.webp",
                     "alt": "Placeholder — Free Fire / Garena work photo or asset still"
                   },
                   "imageSide": "right"
                 },
                 {
                   "title": "Apple Developer Academy",
-                  "body": "Game designer, product manager, and iOS developer in Bali. Stack: Swift / SwiftUI, React, Godot. Robbin, an AR archery game, was showcased at IGDX 2026. Fira’s Pursuit, made with a team of six, placed top 10 in mobile at GameSeed 2026 and was a top 12 finalist at COMPFEST Indie Game Ignite. Also built Space Opurrator and WoohooLand.",
+                  "body": "At the Apple Developer Academy in Bali I focus on game design and product management, and I build in Swift and Unity.\n\nRobbin, an AR archery game, was showcased at IGDX 2026. Fira’s Pursuit, made with a team of six, placed top 10 in mobile at GameSeed 2026 and was a top 12 finalist at COMPFEST Indie Game Ignite. I also worked on Space Opurrator and WoohooLand.",
                   "image": {
-                    "src": "/media/about/placeholder.webp",
+                    "src": "/media/tech-game-background/img-5765-cf661b.webp",
                     "alt": "Placeholder — Academy, Robbin, or team build photo"
                   },
                   "imageSide": "left"
                 },
                 {
                   "title": "Before that",
-                  "body": "Tiket.com PM Intern: homepage and campaign CTR (+3%, Rp 7.8B through landing pages), internal tools for A/B testing. Vidio PM Intern: 8+ products including referral, CTA, and gamification.",
+                  "body": "Before Garena I did two product internships.\n\nAt Tiket.com in 2024 I was on the Discovery team, on the homepage. I worked on the search bar, homepage optimization, internal tools, and ways to get homepage changes out faster. I also worked on the A/B testing tools.\n\nAt Vidio, from 2021 to 2022, I was on the subscription and payment team. I helped with the CTAs that make it easier to subscribe, especially for freemium users who watch free content and look likely to go premium.",
                   "image": {
-                    "src": "/media/about/placeholder.webp",
+                    "src": "/media/tech-game-background/img-1104-5d9903.webp",
                     "alt": "Placeholder — Tiket.com or Vidio era photo"
                   },
                   "imageSide": "right"
                 },
                 {
-                  "title": "[TODO] Why ship",
-                  "body": "One sentence on why you moved from writing PRDs to shipping builds — e.g. the first time shipping code felt better than handing off a spec.",
+                  "title": "Why I ship",
+                  "body": "Whenever I have been part of building something, I have wanted to own the whole build, so I understand what I got out of it.\n\nAs a product manager, that means I understand the whole path of making an app. For myself, it means I am responsible for what I make.\n\nIt fits what I like doing. I like to experiment, and I like exploring until I find something new. I also want a creative idea of mine to end up built.",
                   "image": {
-                    "src": "/media/about/placeholder.webp",
+                    "src": "/media/tech-game-background/a3517c78-417c-4f46-ba7e-a7816888738f-c6591a.webp",
                     "alt": "Placeholder — a still that shows you building, not presenting"
                   },
                   "imageSide": "left"
@@ -766,7 +767,7 @@
               ]
             },
             "kind": "Document",
-            "summary": "From Free Fire ops at Garena to shipping games and iOS at the Apple Developer Academy. Same loop: talk to users, write the spec, ship, measure.",
+            "summary": "Product and operations for Free Fire Indonesia at Garena, from 2024 to 2026. Now I focus on game design and product management at the Apple Developer Academy, and I build in Swift and Unity. Before that, product internships at Tiket.com and Vidio.",
             "info": [],
             "actions": [],
             "media": [],
