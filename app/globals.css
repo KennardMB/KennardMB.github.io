@@ -525,6 +525,59 @@ button {
   color: var(--label);
 }
 
+.preview-summary p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.preview-summary p + p,
+.preview-summary p + ul,
+.preview-summary p + ol,
+.preview-summary ul + p,
+.preview-summary ol + p,
+.preview-summary ul + ol,
+.preview-summary ol + ul {
+  margin-top: 0.625rem;
+}
+
+.preview-summary ul,
+.preview-summary ol {
+  margin: 0.625rem 0 0;
+  padding-left: 1.25rem;
+  list-style-position: outside;
+}
+
+.preview-summary ul {
+  list-style-type: disc;
+}
+
+.preview-summary ol {
+  list-style-type: decimal;
+}
+
+.preview-summary li + li {
+  margin-top: 0.25rem;
+}
+
+.preview-summary strong {
+  font-weight: 590;
+}
+
+.preview-summary em {
+  font-style: italic;
+}
+
+.preview-summary code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.preview-summary a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .preview-info {
   margin-top: 1.375rem;
 }
@@ -816,12 +869,84 @@ button {
   margin-bottom: 0.45rem;
 }
 
-.content-copy p {
+.content-copy h4 {
+  margin: 1.15rem 0 0.4rem;
+  color: var(--label);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.016em;
+}
+
+.content-copy h3 + div > h4:first-child {
+  margin-top: 0.9rem;
+}
+
+.content-copy > div > h4:first-child {
+  margin-top: 0;
+}
+
+.content-copy p,
+.content-copy ul,
+.content-copy ol {
   color: var(--secondary);
   font-size: 0.9375rem;
   line-height: 1.45;
   letter-spacing: -0.011em;
+}
+
+.content-copy p {
+  margin: 0;
   white-space: pre-wrap;
+}
+
+.content-copy p + p,
+.content-copy p + ul,
+.content-copy p + ol,
+.content-copy ul + p,
+.content-copy ol + p,
+.content-copy ul + ol,
+.content-copy ol + ul {
+  margin-top: 0.75rem;
+}
+
+.content-copy ul,
+.content-copy ol {
+  margin: 0.75rem 0 0;
+  padding-left: 1.35rem;
+  list-style-position: outside;
+}
+
+.content-copy ul {
+  list-style-type: disc;
+}
+
+.content-copy ol {
+  list-style-type: decimal;
+}
+
+.content-copy li + li {
+  margin-top: 0.3rem;
+}
+
+.content-copy strong {
+  font-weight: 590;
+  color: var(--label);
+}
+
+.content-copy em {
+  font-style: italic;
+}
+
+.content-copy code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.content-copy a {
+  color: var(--label);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .content-block-media {

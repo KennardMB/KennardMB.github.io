@@ -131,7 +131,11 @@ export function PanelEditor({
             <Row label="Kind" hint="The grey line under the name, like “Folder – 3 items”.">
               {(id) => <TextField id={id} value={panel.kind} onChange={(v) => set("kind", v)} placeholder="Folder" />}
             </Row>
-            <Row label="Summary" stacked>
+            <Row
+              label="Summary"
+              stacked
+              hint="Markdown: ## smaller heading, **bold**, *italic*, `code`, [label](https://…), - bullets, 1. numbers."
+            >
               {(id) => (
                 <TextArea
                   id={id}
@@ -394,7 +398,11 @@ function BlocksEditor({
               />
             )}
           </Row>
-          <Row label="Text" stacked>
+          <Row
+            label="Text"
+            stacked
+            hint="Markdown: ## smaller heading, **bold**, *italic*, `code`, [label](https://…), - bullets, 1. numbers."
+          >
             {(id) => (
               <TextArea
                 id={id}

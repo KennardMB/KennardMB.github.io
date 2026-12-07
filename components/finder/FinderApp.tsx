@@ -17,6 +17,7 @@ import {
 } from "@/lib/content/helpers";
 import type { MediaItem, PanelAction, Profile, SiteContent, StoryBlock, TreeNode } from "@/lib/content/types";
 import { IconArrowUpRight, IconDisclosure, IconDownload } from "../Icons";
+import { RichText } from "../RichText";
 import { BranchGroup } from "./BranchLines";
 import "./BranchedMenu.css";
 import { FolderIcon, ItemIcon } from "./FolderIcon";
@@ -109,7 +110,7 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
       <h2 className="preview-name">{name}</h2>
       <p className="preview-kind">{panel?.kind || "Folder"}</p>
 
-      {panel?.summary ? <p className="preview-summary">{panel.summary}</p> : null}
+      {panel?.summary ? <RichText className="preview-summary" text={panel.summary} /> : null}
 
       {panel?.info.length ? (
         <section className="preview-info" aria-labelledby="preview-info-title">
@@ -233,7 +234,7 @@ function StoryRow({ block }: { block: StoryBlock }) {
     <article className={`content-block${block.image ? ` is-image-${block.imageSide}` : " is-text"}`}>
       <div className="content-copy">
         {block.title ? <h3>{block.title}</h3> : null}
-        {block.body ? <p>{block.body}</p> : null}
+        {block.body ? <RichText text={block.body} /> : null}
       </div>
       {block.image ? (
         <figure className="content-block-media">
