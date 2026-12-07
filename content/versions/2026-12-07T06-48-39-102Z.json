@@ -1,0 +1,1059 @@
+{
+  "id": "2026-12-07T06-48-39-102Z",
+  "publishedAt": "2026-12-07T06:48:39.102Z",
+  "note": "Robbin page: role, concept, tech, game feel",
+  "content": {
+    "schema": 1,
+    "profile": {
+      "name": "Kennard Mahib",
+      "tagline": "Product, Games, Operations",
+      "email": "kennard.mahib@gmail.com",
+      "linkedin": "https://linkedin.com/in/kennardmahib",
+      "cv": "https://drive.google.com/file/d/1fMgmD4GvrZ4NC-ddOPu26cWVl_d72qD4/view?usp=sharing"
+    },
+    "root": {
+      "kind": "Folder – 5 items",
+      "summary": "Hi! You can call me Kean. I am a Product Manager who also builds. Developed games and apps using Swift, and game engines such as Godot, and Unity.\n\n**Product & Live-Ops**: Scaled game operations at Garena Indonesia.\n**Hands-On Dev**: Developed apps and games in Swift, Unity, and Godot via the Apple Developer Academy. Shipped a game on App Store.\n**Communication**: TEDx Speaker (2023). Former English Teacher & MUN Debate Mentor. \n\nExplore more about me in these folders.",
+      "info": [
+        {
+          "label": "Based in",
+          "value": "Jakarta & Bali"
+        },
+        {
+          "label": "Now",
+          "value": "Apple Developer Academy @ Binus, Bali"
+        },
+        {
+          "label": "Before",
+          "value": "Garena, Tiket.com, Vidio.com"
+        },
+        {
+          "label": "Open to",
+          "value": "Product Management & Game Design Roles"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Get in Touch",
+          "target": "email",
+          "primary": false
+        },
+        {
+          "label": "LinkedIn",
+          "target": "linkedin",
+          "primary": true
+        },
+        {
+          "label": "View CV",
+          "target": "cv",
+          "primary": false
+        }
+      ],
+      "media": [],
+      "background": {
+        "mode": "default"
+      }
+    },
+    "tree": [
+      {
+        "id": "game-projects",
+        "name": "Game Projects",
+        "type": "folder",
+        "icon": {
+          "src": "/media/game-projects/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder – 5 items",
+          "summary": "Worked professionally as Product & Operations for a major international game company.\n\nContinued to build 4 other games, that became finalist for competitions and showcased at the biggest game exchange event in Indonesia. ",
+          "info": [
+            {
+              "label": "Free Fire",
+              "value": "Garena, Product & Ops"
+            },
+            {
+              "label": "Robbin",
+              "value": "AR Game, showcased at IGDX"
+            },
+            {
+              "label": "Fira’s Pursuit",
+              "value": "Top 10 Mobile Gameseed 2026, Finalist & showcased Compfest 2026"
+            },
+            {
+              "label": "Space Opurrator",
+              "value": "iOS Multipeer Party Game, 2-players co-op"
+            },
+            {
+              "label": "WoohooLand",
+              "value": "2.5D Puzzle Game, Comedic & Chaotic"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": [
+          {
+            "id": "free-fire",
+            "name": "Free Fire",
+            "type": "folder",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "headline": "Free Fire Product & Operations Associate, Garena Indonesia",
+                "subheadline": "Product and operations for one of Indonesia's biggest mobile games, played by tens of millions of people every month.",
+                "blocks": [
+                  {
+                    "title": "What I owned",
+                    "body": "I worked on the Product & Operations team for Free Fire Indonesia. The team owned the local game end to end: gameplay, live operations, and the numbers behind them, including monthly and daily active users, retention, and churn. I worked on both the product and the operations side.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Product side",
+                    "body": "- Ran player research: focus groups, user interviews, and talking to players at tournaments.\n- Gave local input on features coming from HQ in Shanghai.\n- Supported difficulty that adjusts to each new player's skill, from research through launch.\n- Tested rewards for new players and worked on an AI tips bot.\n- Ran quarterly patch communications across marketing, community, and the global dev team.\n\nWorked daily with regional Product and Developer team at HQ in Shanghai. Before launch, I found out how they would land with Indonesian players and brought what I learned back to HQ. I ran focus groups and user interviews, talked to players in person at competitions and tournaments, and stayed in touch with players constantly. Feature proposals ran on a quarterly cycle, and each one started from the data: who was churning, who was coming back, and where players dropped off. This included features with IP collab, new map, new meta changes, and others.",
+                    "imageSide": "left",
+                    "image": {
+                      "src": "/media/free-fire/img-6729-2d7918.webp",
+                      "alt": "Flame Arena Patch Update for Free Fire"
+                    }
+                  },
+                  {
+                    "title": "",
+                    "body": "I was heavily involved in research for the new-player experience. The data showed when new players churned, and the focus groups showed why. New players were leaving for opposite reasons. Some weren't challenged enough, while others were overwhelmed by how many mechanics there are to learn, so a single fixed difficulty couldn't work for both groups.\n\nThat research fed into difficulty that adjusts to each player's skill, so beginners aren't crushed and strong players aren't bored. It wasn't my proposal, but I supported it from research through launch. I also tested which rewards work for new players, to make the first days feel rewarding, and worked on an AI tips bot that helps new players learn the game.\n\nEvery quarter, I ran communications for the patch update, so local marketing, community, and the global dev team told players the same thing on update day.\n\n\n",
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Operations side",
+                    "body": "- Did QA on every asset that went into the game, up to 150 a week.\n- Cut weekly QA from 3 days to 1 with a Notion workspace and automation.\n- Cut human errors on the asset pipeline by 70%.\n- Collected bugs every day and after every patch, and keeping communication for hotfixes.\n- Stopped hundreds of hacks and took down hundreds of social media accounts promoting cheats.\n\nI did quality assurance on every asset that went into the game, from my first week to my last. Each one had to match what marketing needed, what players expected, and the release schedule.\n\nWhen I joined, weekly QA took 3 days, and most of that time went to miscommunication. Teams worked across different platforms and schedules and expected different things, so assets shipped with errors, and some weren't checked at all.",
+                    "imageSide": "right",
+                    "image": {
+                      "src": "/media/free-fire/img-5835-733629.webp",
+                      "alt": "Did QA for Naruto IP Collab implementation in FF Indonesia"
+                    }
+                  },
+                  {
+                    "title": "",
+                    "body": "I interviewed people from every team involved to find where the waiting happened. Then I moved the whole process into one Notion workspace that holds the schedule, marketing's requirements, and QA status. I added automation that made assets easier to download, organize, and check one by one, and that followed up with anyone running late. Weekly QA dropped to 1 day, which left time to catch errors before release, and human errors on the asset pipeline fell by 70%.\n\nAlongside QA, I collected bugs every day and before every patch, and got them to the developers. For anti-cheat, I tracked which hacks were spreading in Indonesia and which loopholes they used. I built a team to collect these hacks and cheats, and sent each finding to the developers to fix as fast as possible. I stopped hundreds of hacks from reaching the game, got existing ones removed, and took down hundreds of social media accounts promoting Free Fire cheats.\n\n",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "",
+                    "body": "",
+                    "imageSide": "left",
+                    "image": {
+                      "src": "/media/free-fire/img-7106-aad837.webp",
+                      "alt": "Local tournament meet up"
+                    }
+                  }
+                ],
+                "hero": {
+                  "type": "image",
+                  "src": "/media/free-fire/headline-720320.webp",
+                  "alt": "Free Fire World Series 2025 in Jakarta, Indonesia, where I worked on the activation booths."
+                }
+              },
+              "kind": "Document",
+              "summary": "Product and operations for Free Fire Indonesia at Garena: player research, the new-player experience, weekly asset QA, and anti-cheat.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Product & Operations Associate"
+                },
+                {
+                  "label": "Team",
+                  "value": "Game Operation, Free Fire ID"
+                },
+                {
+                  "label": "Company",
+                  "value": "Garena"
+                },
+                {
+                  "label": "When",
+                  "value": "2024–26"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "🎮"
+            }
+          },
+          {
+            "id": "robbin",
+            "name": "Robbin",
+            "type": "folder",
+            "icon": {
+              "src": "/media/robbin/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "headline": "Robbin",
+                "subheadline": "AR archery where your real hand draws the bow",
+                "blocks": [
+                  {
+                    "title": "My role",
+                    "body": "- Game designer and iOS developer, with some product management.\n- Owned the core bow mechanic on the development side.\n- Wrote the game design document and the game's setting.\n\nI joined Robbin as a Swift developer. As the project grew, my role shifted to a mix of game design and development, with some product management along the way. By the end, I was responsible for the core mechanic of the game in development.",
+                    "image": {
+                      "src": "/media/robbin/icon.webp",
+                      "alt": "App icon of a red apple pierced by an arrow, ringed with leaves"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "From an AR experiment to a bow",
+                    "body": "- Started as a challenge to experiment with AR, VR, and mixed reality.\n- Found that iPhones can capture from both cameras at once and read hand gestures on the front camera.\n- Landed on drawing a bow, a motion that uses the space in front of the phone and behind it.\n\nThe project began as a challenge to experiment with mixed reality, AR, and VR. My first prototypes were small tests of what felt fun, like shooting a box at a circle flying around in AR, or using LiDAR on iPad to place virtual objects among real ones.\n\nWe then looked at the newest features we could build on. iPhones can capture from the front and back cameras at the same time, and the front camera can recognize hand gestures. That gave us the idea of gesturing at the front camera while looking at the world through the back one. Pulling a bow fit: it's fun, and the hand that draws the string sits in front of the phone while the target sits behind it. Gusti, Lilo, and I then built the first bow prototypes.",
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Making the bow work",
+                    "body": "- Cut multiplayer, because phones had no shared reference point, and made the phone itself the reference point.\n- Built the gameplay on RealityKit and Vision, because ARKit couldn't run alongside dual-camera capture.\n- Pinch to grab the bowstring, pull back to draw.\n\nOur first plan was multiplayer, with several people sharing one AR space and shooting at each other. That isn't possible yet, because the devices have no shared reference point. We scaled down to single player and used the phone itself as the reference point, instead of scanning the room with LiDAR.\n\nAfter a lot of iteration and several pivots between technologies, we settled on gesture recognition with the front camera and surface detection with the back camera. ARKit couldn't run alongside dual-camera capture, so the gameplay runs on RealityKit and Vision. The back camera still shows the world around you and detects surfaces, but objects fly around you rather than disappearing behind real objects.\n\nOn the front camera, hand tracking reads your palm and finger joints. When your index finger touches your thumb, you grab the bowstring, and pulling further draws the bow. It takes a little practice, but it feels like grabbing a real string and pulling it back.",
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Game feel, story, and onboarding",
+                    "body": "- Built the haptics, the bow animation, scoring, spawn rate, and difficulty.\n- Changed the setting from fighting demons to stealing from a magical kingdom.\n- Turned the slideshow tutorial into an interactive one, and built a practice mode.\n\nOnce the bow worked, I moved on to the rest of the game. I put a lot of work into haptics, including the pull of the bow and the hit on a target. I also animated the bow in code, and experimented with the scoring system, the spawn rate, and the difficulty.\n\nI wrote the game design document and the game's scenarios. The first version had an archer fighting demons. We later changed it to a magical kingdom that you steal from, which explains the crows and apples flying around you.\n\nLater in the project, I took over the tutorial. It started as a slideshow, and I turned it into an interactive tutorial where you shoot targets and try the gesture for yourself. I also built a practice mode with stationary targets, alongside the main mode's moving targets.",
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "AR archery on iPhone. Pinch the air to grab an invisible bowstring, pull back to draw, and shoot the targets flying around your room.",
+              "info": [
+                {
+                  "label": "Role",
+                  "value": "Game Designer & iOS Developer"
+                },
+                {
+                  "label": "Stack",
+                  "value": "RealityKit, Vision, Swift"
+                },
+                {
+                  "label": "Loop",
+                  "value": "Aim, draw, release, score"
+                },
+                {
+                  "label": "Team",
+                  "value": "Aileen, Brent, Lilo, Gusti, Kean"
+                },
+                {
+                  "label": "Status",
+                  "value": "TestFlight beta"
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Join TestFlight",
+                  "target": "url",
+                  "url": "https://testflight.apple.com/join/Qn7sf9zg",
+                  "primary": true
+                },
+                {
+                  "label": "Learn More",
+                  "target": "url",
+                  "url": "https://deverman.org/archery/",
+                  "primary": false
+                }
+              ],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "fira",
+            "name": "Fira’s Pursuit",
+            "type": "folder",
+            "icon": {
+              "src": "/media/fira/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "video",
+                  "src": "/media/fira/demo.mp4",
+                  "poster": "/media/fira/gameplay.webp",
+                  "alt": "Gameplay demo of Fira’s Pursuit"
+                },
+                "headline": "Fira’s Pursuit",
+                "subheadline": "A fast auto-runner",
+                "blocks": [
+                  {
+                    "title": "The run",
+                    "body": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
+                    "image": {
+                      "src": "/media/fira/gameplay.webp",
+                      "alt": "Fira as a green frog gliding between brick platforms, with a frog-form button on the right"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "How you play",
+                    "body": "Hold with the left thumb to open the form wheel. The right thumb triggers the current form’s action. The world is drawn in crayon and pencil.",
+                    "image": {
+                      "src": "/media/fira/armadillo.webp",
+                      "alt": "Fira curled into an armadillo rolling toward a log, with a roll-form button on the right"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Logo",
+                    "body": "The wooden title sign.",
+                    "image": {
+                      "src": "/media/fira/logo.webp",
+                      "alt": "Wooden sign reading Fira’s Pursuit"
+                    },
+                    "imageSide": "right"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "Fira runs on her own. Terrain and obstacles demand a different animal form, so the game is about reading what’s coming and transforming in time.",
+              "info": [
+                {
+                  "label": "Genre",
+                  "value": "2D auto-runner"
+                },
+                {
+                  "label": "Left thumb",
+                  "value": "Hold for the form wheel"
+                },
+                {
+                  "label": "Right thumb",
+                  "value": "The current form’s action"
+                },
+                {
+                  "label": "Art",
+                  "value": "Crayon and pencil"
+                }
+              ],
+              "actions": [
+                {
+                  "label": "Play on itch.io",
+                  "target": "url",
+                  "url": "https://seedacademy.itch.io/firas-pursuit",
+                  "primary": true
+                }
+              ],
+              "media": [],
+              "background": {
+                "mode": "gradient",
+                "angle": 180,
+                "from": "#1f4a78",
+                "to": "#132436"
+              }
+            },
+            "children": [
+              {
+                "id": "fira-role",
+                "name": "Role in the project",
+                "type": "page",
+                "panel": {
+                  "kind": "Document",
+                  "summary": "Game Designer: the feel of transform-and-act under pressure, readable threats in each level, and the childhood-notebook framing.",
+                  "info": [
+                    {
+                      "label": "Game Designer",
+                      "value": "Kennard Mahib"
+                    },
+                    {
+                      "label": "Game Artist",
+                      "value": "Danu Raditya"
+                    },
+                    {
+                      "label": "UI/UX & Art",
+                      "value": "Marleen Pangestu"
+                    },
+                    {
+                      "label": "Narrative",
+                      "value": "Anabel Oklana"
+                    },
+                    {
+                      "label": "Developers",
+                      "value": "Owen Limantoro, Mark Lorens"
+                    }
+                  ],
+                  "actions": [],
+                  "media": [],
+                  "background": {
+                    "mode": "gradient",
+                    "angle": 180,
+                    "from": "#1f4a78",
+                    "to": "#132436"
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "space-opurrator",
+            "name": "Space Opurrator",
+            "type": "folder",
+            "icon": {
+              "src": "/media/space-opurrator/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "video",
+                  "src": "/media/space-opurrator/demo.mp4",
+                  "poster": "/media/space-opurrator/splash.webp",
+                  "alt": "Gameplay demo of Space Opurrator"
+                },
+                "headline": "Space Opurrator",
+                "subheadline": "A pixel-art space flight",
+                "blocks": [
+                  {
+                    "title": "Title screen",
+                    "body": "A cat pilots a purple ship. The button says Play.",
+                    "image": {
+                      "src": "/media/space-opurrator/splash.webp",
+                      "alt": "Title screen with a cat in a purple spaceship beside the words Space Opurrator and a Play button"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Mission failed",
+                    "body": "Nod off and the run ends. The screen says you got really bored and sleepy.",
+                    "image": {
+                      "src": "/media/space-opurrator/game-over.webp",
+                      "alt": "Mission failed screen reading you got really bored and sleepy, with Play Again and Exit"
+                    },
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "A cat pilots a purple ship and shoots targets. Nod off, and the mission fails.",
+              "info": [
+                {
+                  "label": "Art",
+                  "value": "Pixel"
+                },
+                {
+                  "label": "Fail state",
+                  "value": "Bored and sleepy"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "woohoo-land",
+            "name": "WoohooLand",
+            "type": "folder",
+            "icon": {
+              "src": "/media/woohoo/icon.webp"
+            },
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "video",
+                  "src": "/media/woohoo/demo.mp4",
+                  "poster": "/media/woohoo/midway.webp",
+                  "alt": "Demo of WoohooLand"
+                },
+                "headline": "WoohooLand",
+                "subheadline": "A hand-drawn park at night",
+                "blocks": [
+                  {
+                    "title": "The midway",
+                    "body": "A ferris wheel, a Woohoo unicorn, and a crowd under the lights.",
+                    "image": {
+                      "src": "/media/woohoo/midway.webp",
+                      "alt": "Night carnival with a ferris wheel, a crowd, and a unicorn sign spelling Woohoo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Photo frame",
+                    "body": "A frame burns in front of the wheel.",
+                    "image": {
+                      "src": "/media/woohoo/frame.webp",
+                      "alt": "A photo frame burning in front of a ferris wheel, with a wide-eyed character in the corner"
+                    },
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "A hand-drawn amusement park at night. Ferris wheel, a Woohoo unicorn, and a crowd on the midway.",
+              "info": [
+                {
+                  "label": "Art",
+                  "value": "Hand-drawn"
+                },
+                {
+                  "label": "Setting",
+                  "value": "A park at night"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "software-projects",
+        "name": "Software Projects",
+        "type": "folder",
+        "icon": {
+          "src": "/media/software-projects/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder – 2 items",
+          "summary": "iOS and web products.",
+          "info": [
+            {
+              "label": "Cara",
+              "value": "iOS app"
+            },
+            {
+              "label": "Povvy",
+              "value": "Web app"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": [
+          {
+            "id": "cara",
+            "name": "Cara",
+            "type": "folder",
+            "panel": {
+              "kind": "iOS app",
+              "summary": "An iOS app for the caregiver, not the patient. Post-stroke home care as a daily checklist with plain-language steps and safety rules inside the step itself.",
+              "info": [
+                {
+                  "label": "Stack",
+                  "value": "SwiftUI, SwiftData, MVVM"
+                },
+                {
+                  "label": "Platform",
+                  "value": "iOS 26+"
+                },
+                {
+                  "label": "Team",
+                  "value": "CH3-PM-Team4"
+                },
+                {
+                  "label": "Context",
+                  "value": "Apple Developer Academy"
+                },
+                {
+                  "label": "Status",
+                  "value": "Academy project, no backend"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "povvy",
+            "name": "Povvy",
+            "type": "folder",
+            "panel": {
+              "kind": "Web app",
+              "summary": "Memories, kept warm. Guests leave video messages at a celebration through a QR code, and the family keeps them.",
+              "info": [
+                {
+                  "label": "Stack",
+                  "value": "Next.js, Vite, Cloudflare"
+                },
+                {
+                  "label": "Storage",
+                  "value": "Workers + R2"
+                },
+                {
+                  "label": "Setup",
+                  "value": "One app, configured per event"
+                },
+                {
+                  "label": "Status",
+                  "value": "In progress"
+                }
+              ],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "name": "About Me",
+        "type": "folder",
+        "icon": {
+          "src": "/media/about/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder – 4 items",
+          "summary": "People call me Kean. I grew up in Jakarta and live in Kuta, Bali. About three years in product — Vidio, Tiket.com, then Free Fire Indonesia at Garena — now building the thing myself at the Apple Developer Academy. Talk to users, write the spec, ship with engineering, measure — same loop at every stop.",
+          "info": [
+            {
+              "label": "Full name",
+              "value": "Kennard Mahib Bariumanto"
+            },
+            {
+              "label": "Based in",
+              "value": "Kuta, Bali"
+            },
+            {
+              "label": "Stack",
+              "value": "Swift, React, Godot"
+            },
+            {
+              "label": "Next",
+              "value": "Fully funded master’s"
+            },
+            {
+              "label": "2026–now",
+              "value": "Apple Developer Academy — Game Designer, PM, iOS"
+            },
+            {
+              "label": "2024–26",
+              "value": "Garena, Product & Operations Associate, Free Fire ID"
+            },
+            {
+              "label": "2024",
+              "value": "Tiket.com, PM Intern"
+            },
+            {
+              "label": "2021–22",
+              "value": "Vidio, PM Intern"
+            },
+            {
+              "label": "2022",
+              "value": "Monash University, IISMA exchange"
+            },
+            {
+              "label": "2019–24",
+              "value": "ITS, BSc Information Systems"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": [
+          {
+            "id": "tech-game-background",
+            "name": "Tech & Game Background",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/about/placeholder.webp",
+                  "alt": "Placeholder — replace with a photo or still from your work"
+                },
+                "headline": "Tech & Game Background",
+                "subheadline": "PM who codes — Free Fire ops to Academy builds",
+                "blocks": [
+                  {
+                    "title": "Garena · Free Fire Indonesia",
+                    "body": "Product & Operations Associate, Free Fire Indonesia. Moved weekly asset QA into one Notion workspace with automation, cutting it from 3 days to 1 (−66%) for up to 150 assets a week, with 70% fewer human errors on the asset pipeline. Focus groups and research on new-player churn, and an AI tips bot for new players. Anti-cheat for the Indonesian community: hundreds of hacks stopped and hundreds of cheat-promoting accounts taken down.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Free Fire / Garena work photo or asset still"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Apple Developer Academy",
+                    "body": "Game designer, product manager, and iOS developer in Bali. Stack: Swift / SwiftUI, React, Godot. Robbin — AR + Vision archery, showcased at IGDE 2026. With a team of six: Fira’s Pursuit, Space Opurrator, and WoohooLand — Compfest 2026 finalist.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Academy, Robbin, or team build photo"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Before that",
+                    "body": "Tiket.com PM Intern: homepage and campaign CTR (+3%, Rp 7.8B through landing pages), internal tools for A/B testing. Vidio PM Intern: 8+ products including referral, CTA, and gamification.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Tiket.com or Vidio era photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "[TODO] Why ship",
+                    "body": "One sentence on why you moved from writing PRDs to shipping builds — e.g. the first time shipping code felt better than handing off a spec.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — a still that shows you building, not presenting"
+                    },
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "From Free Fire ops at Garena to shipping games and iOS at the Apple Developer Academy. Same loop: talk to users, write the spec, ship, measure.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "🖥️"
+            }
+          },
+          {
+            "id": "education-freelance",
+            "name": "Education & Freelance",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/about/placeholder.webp",
+                  "alt": "Placeholder — replace with campus, Melburne, or studio photo"
+                },
+                "headline": "Education & Freelance",
+                "subheadline": "ITS · Monash IISMA · open to scoped work",
+                "blocks": [
+                  {
+                    "title": "Degree",
+                    "body": "BSc Information Systems at ITS Surabaya, 2019–2024. GPA 3.74/4.00.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — ITS campus or graduation photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Exchange",
+                    "body": "Monash University, Melbourne under IISMA, Jul–Nov 2022. GPA 3.50, High Distinction.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Monash / Melbourne exchange photo"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "What’s next",
+                    "body": "IELTS 8.5 in hand. Applying for fully funded international master’s programs. [TODO: name the target field and countries — e.g. HCI / product / game tech · AU / EU / US.]",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — study or application context photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Freelance",
+                    "body": "Open when the scope is clear — web, iOS, and scoped product work. [TODO: list 2–3 offer types you’d actually take, with a rough scope example each — e.g. “landing page + CMS handoff,” “SwiftUI MVP,” “voiceover for a product video.” Drop anything you don’t want.]",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — a shipped freelance deliverable still"
+                    },
+                    "imageSide": "left"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "ITS Information Systems (GPA 3.74), Monash IISMA exchange (High Distinction), IELTS 8.5. Master’s applications and freelance when scope is clear.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "👨‍🏫"
+            }
+          },
+          {
+            "id": "studies",
+            "name": "Studies",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/about/placeholder.webp",
+                  "alt": "Placeholder — replace with TEDx, MUN, or alumni event photo"
+                },
+                "headline": "Studies",
+                "subheadline": "Scholarships, leadership, and what came of them",
+                "blocks": [
+                  {
+                    "title": "Monash · IISMA",
+                    "body": "Courses: Leadership Principles and Practices, Organisations and Society, Managing Intercultural Communication, Media Foundation. Built a platform that connected 1500+ students to scholarship awardees for knowledge transfer.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Monash or IISMA cohort photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "At ITS",
+                    "body": "TEDxITS local speaker (2023). XL Future Leaders by XL Axiata — 190 of 41,000+. Singapore MUN 2021 award. Most Outstanding Delegate, Ethics MUN 2021. International Summit Scholarship. Featured in Kumparan and Jawa Pos.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — TEDxITS or award moment"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "Leadership",
+                    "body": "President, ITS Model United Nations Club — 47 staff across six departments, 19 programs, 40+ national and international awards. Community Engagement Director, IISMA Alumni Club — 4500+ alumni, events across 23 cities, 1000+ gathered.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — MUN or IISMA alumni event"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "Certificates",
+                    "body": "AWS Cloud Computing Graduate. SAP Introduction S/4HANA.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — certificate or badge still (optional)"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "[TODO] Toward",
+                    "body": "One sentence on what you’re studying toward next — master’s focus, research interest, or the problem space you want depth in.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — image for where you’re headed next"
+                    },
+                    "imageSide": "right"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "IISMA at Monash, TEDxITS, XL Future Leaders, MUN leadership, IISMA alumni community work.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "📚"
+            }
+          },
+          {
+            "id": "out-of-office",
+            "name": "Out Of Office (OOO)",
+            "type": "page",
+            "panel": {
+              "layout": "content",
+              "story": {
+                "hero": {
+                  "type": "image",
+                  "src": "/media/about/placeholder.webp",
+                  "alt": "Placeholder — replace with a personal photo from Bali or Jakarta"
+                },
+                "headline": "Out Of Office",
+                "subheadline": "What isn’t on the CV",
+                "blocks": [
+                  {
+                    "title": "Home base",
+                    "body": "Grew up in Jakarta. Live in Kuta, Bali.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — Jakarta or Kuta life photo"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "[TODO] Weekend",
+                    "body": "What a good weekend in Bali or Jakarta actually looks like — specific, not generic.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — a real weekend moment"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "[TODO] Hobby",
+                    "body": "One thing you do weekly: games you play, sport, music, film, cooking. Name it.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — hobby in action"
+                    },
+                    "imageSide": "right"
+                  },
+                  {
+                    "title": "[TODO] Away",
+                    "body": "A travel or community thing you’re proud of outside work.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — travel or community still"
+                    },
+                    "imageSide": "left"
+                  },
+                  {
+                    "title": "[TODO] Recharge",
+                    "body": "How you reset before a hard week. Keep the voice direct — no “passionate about.” Skip anything you wouldn’t say to a hiring manager. Optional side craft (voiceover, writing) can live here too.",
+                    "image": {
+                      "src": "/media/about/placeholder.webp",
+                      "alt": "Placeholder — how you recharge"
+                    },
+                    "imageSide": "right"
+                  }
+                ]
+              },
+              "kind": "Document",
+              "summary": "Jakarta-born, based in Kuta. Personal beats still to fill in.",
+              "info": [],
+              "actions": [],
+              "media": [],
+              "background": {
+                "mode": "default"
+              }
+            },
+            "children": [],
+            "icon": {
+              "glyph": "✈️"
+            }
+          }
+        ]
+      },
+      {
+        "id": "achievements",
+        "name": "Achievements & Certifications",
+        "type": "folder",
+        "panel": {
+          "kind": "Folder",
+          "summary": "",
+          "info": [
+            {
+              "label": "IELTS",
+              "value": "8.5"
+            },
+            {
+              "label": "Duolingo English",
+              "value": "145/160"
+            },
+            {
+              "label": "ITS GPA",
+              "value": "3.74/4.00"
+            },
+            {
+              "label": "IISMA, Monash",
+              "value": "High Distinction"
+            },
+            {
+              "label": "Garena",
+              "value": "Weekly QA 3 days to 1"
+            },
+            {
+              "label": "Tiket.com",
+              "value": "+3% CTR on campaigns"
+            },
+            {
+              "label": "Certificates",
+              "value": "AWS Cloud, SAP S/4HANA"
+            }
+          ],
+          "actions": [],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": []
+      },
+      {
+        "id": "contact",
+        "name": "Contact",
+        "type": "folder",
+        "icon": {
+          "src": "/media/contact/icon.webp"
+        },
+        "panel": {
+          "kind": "Folder",
+          "summary": "Email, LinkedIn, or the CV.",
+          "info": [
+            {
+              "label": "Email",
+              "value": "kennard.mahib@gmail.com"
+            },
+            {
+              "label": "LinkedIn",
+              "value": "kennardmahib"
+            },
+            {
+              "label": "Open to",
+              "value": "Freelance web and iOS"
+            }
+          ],
+          "actions": [
+            {
+              "label": "Get in Touch",
+              "target": "email",
+              "primary": true
+            },
+            {
+              "label": "LinkedIn",
+              "target": "linkedin",
+              "primary": false
+            },
+            {
+              "label": "View CV",
+              "target": "cv",
+              "primary": false
+            }
+          ],
+          "media": [],
+          "background": {
+            "mode": "default"
+          }
+        },
+        "children": []
+      }
+    ]
+  }
+}
