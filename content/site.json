@@ -886,7 +886,7 @@
                 },
                 {
                   "title": "What’s next",
-                  "body": "IELTS 8.5 in hand. Applying for fully funded international master’s programs. [TODO: name the target field and countries — e.g. HCI / product / game tech · AU / EU / US.]",
+                  "body": "IELTS 8.5 in hand. Applying for fully funded international master’s programs.",
                   "image": {
                     "src": "/media/about/placeholder.webp",
                     "alt": "Placeholder — study or application context photo"
@@ -895,7 +895,7 @@
                 },
                 {
                   "title": "Freelance",
-                  "body": "Open when the scope is clear — web, iOS, and scoped product work. [TODO: list 2–3 offer types you’d actually take, with a rough scope example each — e.g. “landing page + CMS handoff,” “SwiftUI MVP,” “voiceover for a product video.” Drop anything you don’t want.]",
+                  "body": "Open when the scope is clear — web, iOS, and scoped product work.",
                   "image": {
                     "src": "/media/about/placeholder.webp",
                     "alt": "Placeholder — a shipped freelance deliverable still"
@@ -968,15 +968,6 @@
                     "alt": "Placeholder — certificate or badge still (optional)"
                   },
                   "imageSide": "left"
-                },
-                {
-                  "title": "[TODO] Toward",
-                  "body": "One sentence on what you’re studying toward next — master’s focus, research interest, or the problem space you want depth in.",
-                  "image": {
-                    "src": "/media/about/placeholder.webp",
-                    "alt": "Placeholder — image for where you’re headed next"
-                  },
-                  "imageSide": "right"
                 }
               ]
             },
@@ -1017,47 +1008,11 @@
                     "alt": "Placeholder — Jakarta or Kuta life photo"
                   },
                   "imageSide": "right"
-                },
-                {
-                  "title": "[TODO] Weekend",
-                  "body": "What a good weekend in Bali or Jakarta actually looks like — specific, not generic.",
-                  "image": {
-                    "src": "/media/about/placeholder.webp",
-                    "alt": "Placeholder — a real weekend moment"
-                  },
-                  "imageSide": "left"
-                },
-                {
-                  "title": "[TODO] Hobby",
-                  "body": "One thing you do weekly: games you play, sport, music, film, cooking. Name it.",
-                  "image": {
-                    "src": "/media/about/placeholder.webp",
-                    "alt": "Placeholder — hobby in action"
-                  },
-                  "imageSide": "right"
-                },
-                {
-                  "title": "[TODO] Away",
-                  "body": "A travel or community thing you’re proud of outside work.",
-                  "image": {
-                    "src": "/media/about/placeholder.webp",
-                    "alt": "Placeholder — travel or community still"
-                  },
-                  "imageSide": "left"
-                },
-                {
-                  "title": "[TODO] Recharge",
-                  "body": "How you reset before a hard week. Keep the voice direct — no “passionate about.” Skip anything you wouldn’t say to a hiring manager. Optional side craft (voiceover, writing) can live here too.",
-                  "image": {
-                    "src": "/media/about/placeholder.webp",
-                    "alt": "Placeholder — how you recharge"
-                  },
-                  "imageSide": "right"
                 }
               ]
             },
             "kind": "Document",
-            "summary": "Jakarta-born, based in Kuta. Personal beats still to fill in.",
+            "summary": "Grew up in Jakarta. Live in Kuta, Bali.",
             "info": [],
             "actions": [],
             "media": [],
