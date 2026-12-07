@@ -26,9 +26,13 @@ export type PanelAction = {
   primary: boolean;
 };
 
+/**
+ * `focus` is the vertical crop inside a fixed frame (the content header).
+ * 0 shows the top of the image, 100 shows the bottom. Omitted means centered.
+ */
 export type MediaItem =
-  | { type: "image"; src: string; alt: string; caption?: string }
-  | { type: "video"; src: string; alt: string; poster?: string; caption?: string }
+  | { type: "image"; src: string; alt: string; caption?: string; focus?: number }
+  | { type: "video"; src: string; alt: string; poster?: string; caption?: string; focus?: number }
   /** YouTube, Vimeo or Cloudflare Stream link. */
   | { type: "embed"; url: string; alt: string; caption?: string };
 

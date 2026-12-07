@@ -593,6 +593,90 @@
   font-size: 16px;
 }
 
+/* Header crop. Same 2.35:1 frame as .content-hero on the site. */
+.adm-hero-stage {
+  padding: 10px 12px 0;
+}
+
+.adm-hero-crop {
+  position: relative;
+  aspect-ratio: 2.35 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.adm-hero-crop img,
+.adm-hero-crop video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.adm-hero-crop.is-reposition {
+  cursor: grab;
+  touch-action: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.adm-hero-crop.is-dragging {
+  cursor: grabbing;
+}
+
+.adm-hero-crop:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.adm-hero-bar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+}
+
+.adm-hero-bar .adm-button {
+  background: rgba(28, 28, 28, 0.78);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.adm-hero-bar .adm-button:hover:not(:disabled) {
+  background: rgba(48, 48, 48, 0.88);
+}
+
+.adm-hero-hint,
+.adm-hero-note {
+  color: var(--secondary);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.adm-hero-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.adm-hero-note {
+  margin: 6px 2px 0;
+}
+
 .adm-iconwell {
   display: inline-grid;
   place-items: center;

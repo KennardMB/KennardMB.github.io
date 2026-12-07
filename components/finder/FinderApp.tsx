@@ -144,7 +144,15 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
 
 /* ---------- Media column (scrolling images and videos) ---------- */
 
+/** Vertical crop for a framed image or video. Omitted when the item stays centered. */
+function frameStyle(item: MediaItem): React.CSSProperties | undefined {
+  if (item.type === "embed" || item.focus == null) return;
+  const y = Math.min(100, Math.max(0, item.focus));
+  return { objectPosition: `center ${y}%` };
+}
+
 function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: string }) {
+  const crop = frameStyle(item);
   let body: React.ReactNode;
   if (item.type === "video") {
     body = (
@@ -157,6 +165,7 @@ function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: str
         muted
         loop
         preload="none"
+        style={crop}
       />
     );
   } else if (item.type === "embed") {
@@ -173,7 +182,7 @@ function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: str
     ) : null;
   } else {
     // eslint-disable-next-line @next/next/no-img-element
-    body = <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />;
+    body = <img src={item.src} alt={item.alt} loading="lazy" decoding="async" style={crop} />;
   }
   if (!body) return null;
   return (
