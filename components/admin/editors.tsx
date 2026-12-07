@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { formatDate } from "@/lib/admin/client";
 import { mediaSlug } from "@/lib/admin/media-slug";
 import {
@@ -131,7 +131,11 @@ export function PanelEditor({
             <Row label="Kind" hint="The grey line under the name, like “Folder – 3 items”.">
               {(id) => <TextField id={id} value={panel.kind} onChange={(v) => set("kind", v)} placeholder="Folder" />}
             </Row>
-            <Row label="Summary" stacked>
+            <Row
+              label="Summary"
+              stacked
+              hint="Markdown: ## smaller heading, **bold**, *italic*, `code`, [label](https://…), - bullets, 1. numbers."
+            >
               {(id) => (
                 <TextArea
                   id={id}
@@ -241,6 +245,177 @@ function StoryEditor({
   );
 }
 
+function withHeroFocus(hero: Exclude<MediaItem, { type: "embed" }>, focus: number): MediaItem {
+  const next = Math.min(100, Math.max(0, Math.round(focus)));
+  if (next === 50) {
+    const { focus: _removed, ...rest } = hero;
+    return rest;
+  }
+  return { ...hero, focus: next };
+}
+
+/** How many pixels of the image sit outside the frame. 0 means a vertical drag can't reveal more. */
+function verticalOverflow(frame: HTMLElement, media: HTMLImageElement | HTMLVideoElement): number {
+  const natW = media instanceof HTMLVideoElement ? media.videoWidth : media.naturalWidth;
+  const natH = media instanceof HTMLVideoElement ? media.videoHeight : media.naturalHeight;
+  if (!natW || !natH || !frame.clientWidth || !frame.clientHeight) return 0;
+  const scale = Math.max(frame.clientWidth / natW, frame.clientHeight / natH);
+  return Math.max(0, natH * scale - frame.clientHeight);
+}
+
+function framedMedia(frame: HTMLElement | null): HTMLImageElement | HTMLVideoElement | null {
+  const el = frame?.querySelector("img, video");
+  return el instanceof HTMLImageElement || el instanceof HTMLVideoElement ? el : null;
+}
+
+function HeroReposition({
+  src,
+  poster,
+  kind,
+  focus,
+  onFocus,
+}: {
+  src: string;
+  poster?: string;
+  kind: "image" | "video";
+  focus: number;
+  onFocus: (focus: number) => void;
+}) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ y: number; focus: number; overflow: number } | null>(null);
+  const liveRef = useRef(focus);
+  const focusRef = useRef(focus);
+  focusRef.current = focus;
+  const [mode, setMode] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [live, setLive] = useState<number | null>(null);
+  const [overflow, setOverflow] = useState<number | null>(null);
+  const shown = live ?? focus;
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const measure = () => {
+      const media = framedMedia(frame);
+      if (media) setOverflow(verticalOverflow(frame, media));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    const media = framedMedia(frame);
+    media?.addEventListener("load", measure);
+    media?.addEventListener("loadedmetadata", measure);
+    return () => {
+      observer.disconnect();
+      media?.removeEventListener("load", measure);
+      media?.removeEventListener("loadedmetadata", measure);
+    };
+  }, [src, kind]);
+
+  useEffect(() => {
+    if (mode) frameRef.current?.focus();
+  }, [mode]);
+
+  const commit = (value: number) => {
+    const next = Math.min(100, Math.max(0, Math.round(value)));
+    setLive(null);
+    if (next !== focusRef.current) {
+      focusRef.current = next;
+      onFocus(next);
+    }
+  };
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (!mode || (e.target as HTMLElement).closest("button")) return;
+    const frame = frameRef.current;
+    const media = framedMedia(frame);
+    if (!frame || !media) return;
+    const room = verticalOverflow(frame, media);
+    if (room < 1) return;
+    drag.current = { y: e.clientY, focus: shown, overflow: room };
+    liveRef.current = shown;
+    // A real pointer can be captured so the drag continues outside the frame.
+    // Synthetic events have no active pointer id and throw here.
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* keep tracking moves that still hit the frame */
+    }
+    setDragging(true);
+  };
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const next = Math.min(100, Math.max(0, d.focus - ((e.clientY - d.y) / d.overflow) * 100));
+    liveRef.current = next;
+    setLive(next);
+  };
+
+  const onPointerUp = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    setDragging(false);
+    commit(liveRef.current);
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!mode) return;
+    if (e.key === "Escape") {
+      drag.current = null;
+      setDragging(false);
+      setLive(null);
+      setMode(false);
+      return;
+    }
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    // ArrowUp moves the image up, so the frame shows lower in the picture.
+    commit(focusRef.current + (e.key === "ArrowUp" ? 1 : -1));
+  };
+
+  const fitted = overflow !== null && overflow < 1;
+
+  return (
+    <div className="adm-hero-stage">
+      <div
+        ref={frameRef}
+        className={`adm-hero-crop${mode ? " is-reposition" : ""}${dragging ? " is-dragging" : ""}`}
+        tabIndex={mode ? 0 : -1}
+        aria-label={
+          mode
+            ? `Header image. Drag to reposition. Currently ${Math.round(shown)} percent from the top.`
+            : "Header image"
+        }
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onKeyDown={onKeyDown}
+      >
+        {kind === "video" ? (
+          <video src={src} poster={poster} muted playsInline preload="metadata" style={{ objectPosition: `center ${shown}%` }} />
+        ) : (
+          <img src={src} alt="" draggable={false} style={{ objectPosition: `center ${shown}%` }} />
+        )}
+        <div className="adm-hero-bar">
+          <Button
+            disabled={fitted && !mode}
+            onClick={() => {
+              setLive(null);
+              setMode((on) => !on);
+            }}
+          >
+            {mode ? "Done" : "Reposition"}
+          </Button>
+        </div>
+        {mode ? <span className="adm-hero-hint">Drag image to reposition</span> : null}
+      </div>
+      {fitted ? <p className="adm-hero-note">This image already fits the header from top to bottom.</p> : null}
+    </div>
+  );
+}
+
 function HeroEditor({
   story,
   patch,
@@ -257,9 +432,23 @@ function HeroEditor({
   const hero = story.hero;
 
   return (
-    <Group title="Hero" footer="The wide image or video at the top. One is enough.">
+    <Group
+      title="Hero"
+      footer="The wide image or video at the top. Reposition drags it inside the frame, the same way a Notion cover does."
+    >
       {hero ? (
         <>
+          {hero.type !== "embed" ? (
+            <HeroReposition
+              src={hero.src}
+              poster={hero.type === "video" ? hero.poster : undefined}
+              kind={hero.type}
+              focus={hero.focus ?? 50}
+              onFocus={(focus) =>
+                patch((s) => (s.hero && s.hero.type !== "embed" ? { ...s, hero: withHeroFocus(s.hero, focus) } : s))
+              }
+            />
+          ) : null}
           <div className="adm-row adm-media-row">
             <Thumb src={hero.type === "embed" ? undefined : hero.src} kind={hero.type} />
             <div className="adm-media-fields">
@@ -394,7 +583,11 @@ function BlocksEditor({
               />
             )}
           </Row>
-          <Row label="Text" stacked>
+          <Row
+            label="Text"
+            stacked
+            hint="Markdown: ## smaller heading, **bold**, *italic*, `code`, [label](https://…), - bullets, 1. numbers."
+          >
             {(id) => (
               <TextArea
                 id={id}

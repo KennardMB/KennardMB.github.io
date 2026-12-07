@@ -39,6 +39,12 @@ function checkMedia(m: unknown, path: string): void {
   if (m.type === "embed") str(m.url, `${path}.url`);
   else str(m.src, `${path}.src`);
   if (m.type === "video") str(m.poster, `${path}.poster`, true);
+  if (m.focus !== undefined) {
+    if (m.type === "embed") throw new ShapeError(`${path}.focus is only for images and videos`);
+    if (typeof m.focus !== "number" || !Number.isFinite(m.focus) || m.focus < 0 || m.focus > 100) {
+      throw new ShapeError(`${path}.focus must be a number from 0 to 100`);
+    }
+  }
 }
 
 function checkPanel(p: unknown, path: string): void {

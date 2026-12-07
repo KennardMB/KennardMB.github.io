@@ -17,6 +17,7 @@ import {
 } from "@/lib/content/helpers";
 import type { MediaItem, PanelAction, Profile, SiteContent, StoryBlock, TreeNode } from "@/lib/content/types";
 import { IconArrowUpRight, IconDisclosure, IconDownload } from "../Icons";
+import { RichText } from "../RichText";
 import { BranchGroup } from "./BranchLines";
 import "./BranchedMenu.css";
 import { FolderIcon, ItemIcon } from "./FolderIcon";
@@ -109,7 +110,7 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
       <h2 className="preview-name">{name}</h2>
       <p className="preview-kind">{panel?.kind || "Folder"}</p>
 
-      {panel?.summary ? <p className="preview-summary">{panel.summary}</p> : null}
+      {panel?.summary ? <RichText className="preview-summary" text={panel.summary} /> : null}
 
       {panel?.info.length ? (
         <section className="preview-info" aria-labelledby="preview-info-title">
@@ -143,7 +144,15 @@ function Preview({ content, id }: { content: SiteContent; id: string }) {
 
 /* ---------- Media column (scrolling images and videos) ---------- */
 
+/** Vertical crop for a framed image or video. Omitted when the item stays centered. */
+function frameStyle(item: MediaItem): React.CSSProperties | undefined {
+  if (item.type === "embed" || item.focus == null) return;
+  const y = Math.min(100, Math.max(0, item.focus));
+  return { objectPosition: `center ${y}%` };
+}
+
 function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: string }) {
+  const crop = frameStyle(item);
   let body: React.ReactNode;
   if (item.type === "video") {
     body = (
@@ -156,6 +165,7 @@ function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: str
         muted
         loop
         preload="none"
+        style={crop}
       />
     );
   } else if (item.type === "embed") {
@@ -172,7 +182,7 @@ function MediaFigure({ item, figureClass }: { item: MediaItem; figureClass?: str
     ) : null;
   } else {
     // eslint-disable-next-line @next/next/no-img-element
-    body = <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />;
+    body = <img src={item.src} alt={item.alt} loading="lazy" decoding="async" style={crop} />;
   }
   if (!body) return null;
   return (
@@ -233,7 +243,7 @@ function StoryRow({ block }: { block: StoryBlock }) {
     <article className={`content-block${block.image ? ` is-image-${block.imageSide}` : " is-text"}`}>
       <div className="content-copy">
         {block.title ? <h3>{block.title}</h3> : null}
-        {block.body ? <p>{block.body}</p> : null}
+        {block.body ? <RichText text={block.body} /> : null}
       </div>
       {block.image ? (
         <figure className="content-block-media">

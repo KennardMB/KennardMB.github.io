@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "apple color emoji",
+        "createdAt": "2026-12-06T10:01:16.554Z",
+        "reason": "Intentional for .icon-glyph: emoji and pasted SF Symbols need a color-emoji stack, not body typography."
+      }
+    ]
+  }
+}
